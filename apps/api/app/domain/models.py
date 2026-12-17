@@ -19,6 +19,11 @@ Channel = Literal["email", "instagram", "push"]
 CHANNELS: tuple[Channel, ...] = ("email", "instagram", "push")
 AudienceId = Literal["mrt-commuter", "student", "young-professional", "fitness", "frequent-flyer"]
 Tone = Literal["playful-premium", "calm-premium", "energetic", "informative"]
+# Output length target in words (email body and Instagram caption; push uses its
+# 90-character limit instead). Single-select in the composer, default 150.
+WordTarget = Literal[50, 100, 150, 250, 400]
+WORD_TARGETS: tuple[WordTarget, ...] = (50, 100, 150, 250, 400)
+DEFAULT_WORD_TARGET: WordTarget = 150
 RunStatus = Literal[
     "queued",
     "running",
@@ -52,6 +57,7 @@ class CampaignControls(CamelModel):
     channels: list[Channel] = Field(min_length=1, max_length=3)
     audience: AudienceId
     tone: Tone
+    word_target: WordTarget = DEFAULT_WORD_TARGET
 
 
 GoalText = Annotated[

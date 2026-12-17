@@ -1,4 +1,5 @@
 import { Calculator, FileCheck2 } from "lucide-react";
+import { formatLengthTarget } from "@/lib/contracts/campaign";
 import { formatEstimateLine } from "@/lib/contracts/estimate";
 import type { RunDetail } from "@/lib/contracts/run";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -30,6 +31,9 @@ export function RunSummary({ detail }: { detail: RunDetail }) {
               </time>
             </>
           )}
+        </p>
+        <p className="text-xs text-muted-foreground" data-testid="length-target">
+          Length target: {formatLengthTarget(run.controls.wordTarget)}
         </p>
         {estimate && <EstimateLine detail={detail} />}
       </CardContent>

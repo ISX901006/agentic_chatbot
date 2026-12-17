@@ -69,7 +69,7 @@ describe("useCampaignChatViewModel", () => {
     act(() => result.current.actions.submit());
     await waitFor(() => expect(result.current.selectedRunId).toBe(fixtureRunDetail.run.id));
     expect(client.createRun).toHaveBeenCalledWith(
-      { goal: ex.brief, controls: ex.controls },
+      { goal: ex.brief, controls: { ...ex.controls, wordTarget: 150 } },
       expect.any(AbortSignal),
     );
     expect(result.current.composer.brief).toBe("");

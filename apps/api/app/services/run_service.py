@@ -73,7 +73,9 @@ class RunService:
             run.id,
             MARKETER,
             "run.created",
-            f"Brief submitted ({len(data.goal)} chars), channels: {channels}",
+            f"Brief submitted ({len(data.goal)} chars), channels: {channels}, "
+            f"length target: {data.controls.word_target} words (Email, Instagram; "
+            "Push <= 90 characters)",
         )
         if self._background:
             threading.Thread(target=self._execute, args=(run.id, None), daemon=True).start()

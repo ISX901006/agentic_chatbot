@@ -6,8 +6,11 @@ import {
   AUDIENCES,
   CHANNEL_LABELS,
   CHANNELS,
+  DEFAULT_WORD_TARGET,
+  PUSH_MAX_CHARS,
   TONE_LABELS,
   TONES,
+  WORD_TARGETS,
 } from "@/lib/contracts/campaign";
 import type { ComposerAction, ComposerState } from "@/features/campaign-chat/composer-state";
 import { briefCounter, EXAMPLE_BRIEFS } from "@/features/campaign-chat/composer-state";
@@ -131,41 +134,73 @@ function QuickControls({
           );
         })}
       </div>
-      <Label className="flex items-center gap-1">
-        Audience
-        <NativeSelect
-          value={state.controls.audience}
-          disabled={disabled}
-          onChange={(e) =>
-            dispatch({
-              type: "setAudience",
-              audience: e.target.value as ComposerState["controls"]["audience"],
-            })
-          }
-        >
-          {AUDIENCES.map((a) => (
-            <option key={a} value={a}>
-              {AUDIENCE_LABELS[a]}
-            </option>
-          ))}
-        </NativeSelect>
-      </Label>
-      <Label className="flex items-center gap-1">
-        Tone
-        <NativeSelect
-          value={state.controls.tone}
-          disabled={disabled}
-          onChange={(e) =>
-            dispatch({ type: "setTone", tone: e.target.value as ComposerState["controls"]["tone"] })
-          }
-        >
-          {TONES.map((t) => (
-            <option key={t} value={t}>
-              {TONE_LABELS[t]}
-            </option>
-          ))}
-        </NativeSelect>
-      </Label>
+      <ControlSelect
+        label="Audience"
+        value={state.controls.audience}
+        options={AUDIENCES}
+        format={(a) => AUDIENCE_LABELS[a]}
+        disabled={disabled}
+        onChange={(audience) => dispatch({ type: "setAudience", audience })}
+      />
+      <ControlSelect
+        label="Tone"
+        value={state.controls.tone}
+        options={TONES}
+        format={(t) => TONE_LABELS[t]}
+        disabled={disabled}
+        onChange={(tone) => dispatch({ type: "setTone", tone })}
+      />
+      <ControlSelect
+        label="Length"
+        value={state.controls.wordTarget}
+        options={WORD_TARGETS}
+        format={(w) => `${w} words${w === DEFAULT_WORD_TARGET ? " (default)" : ""}`}
+        description={`Word target for Email and Instagram. Push stays within ${PUSH_MAX_CHARS} characters.`}
+        disabled={disabled}
+        onChange={(wordTarget) => dispatch({ type: "setWordTarget", wordTarget })}
+      />
     </div>
+  );
+}
+
+interface ControlSelectProps<T extends string | number> {
+  label: string;
+  value: T;
+  options: readonly T[];
+  format: (option: T) => string;
+  description?: string;
+  disabled: boolean;
+  onChange: (next: T) => void;
+}
+
+/** Labelled single-select. Maps the DOM string back to a typed option, so no casts. */
+function ControlSelect<T extends string | number>(props: ControlSelectProps<T>) {
+  const { label, value, options, format, description, disabled, onChange } = props;
+  const descriptionId = description ? `${label.toLowerCase()}-help` : undefined;
+  return (
+    <Label className="flex items-center gap-1">
+      {label}
+      <NativeSelect
+        value={String(value)}
+        disabled={disabled}
+        aria-describedby={descriptionId}
+        title={description}
+        onChange={(e) => {
+          const next = options.find((o) => String(o) === e.target.value);
+          if (next !== undefined) onChange(next);
+        }}
+      >
+        {options.map((o) => (
+          <option key={String(o)} value={String(o)}>
+            {format(o)}
+          </option>
+        ))}
+      </NativeSelect>
+      {description && (
+        <span id={descriptionId} className="sr-only">
+          {description}
+        </span>
+      )}
+    </Label>
   );
 }

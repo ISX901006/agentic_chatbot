@@ -36,7 +36,25 @@ describe("composerReducer (ViewModel state transitions)", () => {
       controls: ex.controls,
     });
     expect(s.brief).toBe(ex.brief);
-    expect(s.controls).toEqual(ex.controls);
+    expect(s.controls).toEqual({ ...ex.controls, wordTarget: 150 });
+  });
+
+  it("defaults the length target to 150 words and sets a new one", () => {
+    expect(initialComposerState.controls.wordTarget).toBe(150);
+    const s = composerReducer(initialComposerState, { type: "setWordTarget", wordTarget: 400 });
+    expect(s.controls.wordTarget).toBe(400);
+  });
+
+  it("keeps the chosen length when an example brief is applied", () => {
+    const s50 = composerReducer(initialComposerState, { type: "setWordTarget", wordTarget: 50 });
+    const ex = EXAMPLE_BRIEFS[2];
+    const s = composerReducer(s50, {
+      type: "applyExample",
+      brief: ex.brief,
+      controls: ex.controls,
+    });
+    expect(s.controls.wordTarget).toBe(50);
+    expect(s.controls.channels).toEqual(ex.controls.channels);
   });
 
   it("reset clears the brief but keeps the chosen controls", () => {
@@ -69,5 +87,23 @@ describe("validateComposer", () => {
       brief: `  ${EXAMPLE_BRIEFS[0].brief}  `,
     });
     expect(r.ok && r.input.goal).toBe(EXAMPLE_BRIEFS[0].brief);
+  });
+
+  it("sends the length target with the brief", () => {
+    const s = composerReducer(
+      { ...initialComposerState, brief: EXAMPLE_BRIEFS[0].brief },
+      { type: "setWordTarget", wordTarget: 250 },
+    );
+    const r = validateComposer(s);
+    expect(r.ok && r.input.controls.wordTarget).toBe(250);
+  });
+
+  it("rejects a length target outside the five options", () => {
+    const r = validateComposer({
+      ...initialComposerState,
+      brief: EXAMPLE_BRIEFS[0].brief,
+      controls: { ...initialComposerState.controls, wordTarget: 120 as never },
+    });
+    expect(r.ok).toBe(false);
   });
 });

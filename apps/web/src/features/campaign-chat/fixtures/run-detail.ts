@@ -76,7 +76,12 @@ export const fixtureRunDetail: RunDetail = {
   run: {
     id: RUN_ID,
     goal: "Promote AirPods 5 to young professionals commuting on the MRT in Singapore for Chinese New Year. Email, Instagram and push. Playful but premium.",
-    controls: { channels: ["push"], audience: "mrt-commuter", tone: "playful-premium" },
+    controls: {
+      channels: ["push"],
+      audience: "mrt-commuter",
+      tone: "playful-premium",
+      wordTarget: 150,
+    },
     status: "awaiting_approval",
     providerMode: "demo",
     revisionCount: 1,

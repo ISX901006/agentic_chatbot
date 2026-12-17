@@ -28,7 +28,7 @@ No Apple marketing copy, logos or photography are used; illustrations are CSS/SV
 | **Application Architecture** | [`docs/architecture.md`](docs/architecture.md), [`apps/api/app/agents/graph.py`](apps/api/app/agents/graph.py) | MVVM on the frontend (View → ViewModel hook → typed API client); layered backend (router → service → LangGraph → agents → tools/RAG/providers → repositories); Mermaid diagrams and one fully traced request |
 | **Project Structure** | [Folder tree](#project-structure) · [`apps/web/eslint.config.mjs`](apps/web/eslint.config.mjs) | One responsibility per folder; boundaries **enforced in code** (ESLint `no-restricted-imports` / `no-restricted-globals`: Views cannot `fetch` or import the API client; contracts cannot import React) |
 | **Code Quality** | [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [`apps/api/scripts/check_function_length.py`](apps/api/scripts/check_function_length.py) | 70-line function limit enforced in CI on both sides (ESLint `max-lines-per-function`, Python AST script); TS strict + no `any`; mypy `--strict`; ruff; typed errors with one `{error:{code,message}}` shape |
-| **Unit Testing** | [`apps/api/tests/`](apps/api/tests), [`apps/web/tests/`](apps/web/tests), [Testing section](#testing) | 94 pytest + 44 Vitest tests: claim checker ("30 hours battery" fails), grounding, channel rules, permission gate, revision-loop termination, approval interrupt, schema repair/fallback, retrieval ranking/fusion, analyst maths, ViewModel transitions, cross-language contract |
+| **Unit Testing** | [`apps/api/tests/`](apps/api/tests), [`apps/web/tests/`](apps/web/tests), [Testing section](#testing) | 118 pytest + 52 Vitest tests: claim checker ("30 hours battery" fails), grounding, channel rules, output length (incl. the push cap case), permission gate, revision-loop termination, approval interrupt, schema repair/fallback, retrieval ranking/fusion, analyst maths, ViewModel transitions, cross-language contract |
 | **AI-Assisted Development** | [`AGENTS.md`](AGENTS.md), [`docs/AI_WORKFLOW.md`](docs/AI_WORKFLOW.md), [`docs/decisions/`](docs/decisions), git history | Maintained project context for AI tools, phase-by-phase instructions, review checklist, validation evidence; one commit per phase |
 
 Responsible AI mapping (Accenture principles → feature → test/doc): [`docs/RESPONSIBLE_AI.md`](docs/RESPONSIBLE_AI.md).
@@ -113,7 +113,7 @@ What the tests prove:
 
 - **Claims are checked against facts.** "30 hours battery" fails. "Up to 5 hours … Wireless Charging Case" passes. The USB-C model's figure attached to the wrong model fails. Wrong prices, SGD prices, IP rating, chip, weight, Bluetooth version and percentages all fail.
 - **Grounding holds.** Citations must belong to this run's evidence. Every number must be backed by a cited chunk that contains it.
-- **Policy rules fire.** These cover banned claims, inclusive language and the channel rules: push ≤ 90 characters, email subject ≤ 60, an Instagram hook, and a CTA.
+- **Policy rules fire.** These cover banned claims, inclusive language and the channel rules: push ≤ 90 characters, email subject ≤ 60, an Instagram hook, and a CTA. The Length selector (50–400 words, default 150) sets a word target for the email body and Instagram caption, checked at ±30% and capped by the channel maximum; push keeps its 90-character limit instead.
 - **The judge never overrides a hard failure.**
 - **The graph behaves as specified.**
   - The revision loop stops after 2 revisions and escalates.
@@ -248,6 +248,7 @@ How they were adapted rather than pasted:
 - [ADR-005](docs/decisions/ADR-005-knowledge-verification.md): knowledge verification when live sources were unreachable
 - [ADR-006](docs/decisions/ADR-006-persistence.md): repository protocol, in-memory by default, Postgres optional
 - [ADR-007](docs/decisions/ADR-007-monorepo-python-backend.md): TypeScript frontend + Python backend monorepo; reuse of the UI layer
+- [ADR-008](docs/decisions/ADR-008-output-length-target.md): output length target and the Guardian length rule
 
 ## Known limitations
 

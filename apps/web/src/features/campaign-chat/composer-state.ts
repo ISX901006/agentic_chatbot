@@ -5,6 +5,8 @@ import {
   type Channel,
   type CreateRunInput,
   createRunInputSchema,
+  DEFAULT_WORD_TARGET,
+  type WordTarget,
 } from "@/lib/contracts/campaign";
 
 /** Pure composer state machine. No business rules: validation is the shared Zod schema. */
@@ -19,9 +21,13 @@ export type ComposerAction =
   | { type: "toggleChannel"; channel: Channel }
   | { type: "setAudience"; audience: CampaignControls["audience"] }
   | { type: "setTone"; tone: CampaignControls["tone"] }
-  | { type: "applyExample"; brief: string; controls: CampaignControls }
+  | { type: "setWordTarget"; wordTarget: WordTarget }
+  | { type: "applyExample"; brief: string; controls: ExampleControls }
   | { type: "setError"; error: string | null }
   | { type: "reset" };
+
+/** Example briefs set channels, audience and tone; the chosen length is kept. */
+export type ExampleControls = Omit<CampaignControls, "wordTarget">;
 
 export const initialComposerState: ComposerState = {
   brief: "",
@@ -29,6 +35,7 @@ export const initialComposerState: ComposerState = {
     channels: ["email", "instagram", "push"],
     audience: "mrt-commuter",
     tone: "playful-premium",
+    wordTarget: DEFAULT_WORD_TARGET,
   },
   error: null,
 };
@@ -53,8 +60,14 @@ export function composerReducer(state: ComposerState, action: ComposerAction): C
       return { ...state, controls: { ...state.controls, audience: action.audience } };
     case "setTone":
       return { ...state, controls: { ...state.controls, tone: action.tone } };
+    case "setWordTarget":
+      return { ...state, controls: { ...state.controls, wordTarget: action.wordTarget } };
     case "applyExample":
-      return { brief: action.brief, controls: action.controls, error: null };
+      return {
+        brief: action.brief,
+        controls: { ...action.controls, wordTarget: state.controls.wordTarget },
+        error: null,
+      };
     case "setError":
       return { ...state, error: action.error };
     case "reset":
@@ -76,7 +89,7 @@ export const briefCounter = (brief: string) => ({
   tooShort: brief.trim().length < BRIEF_MIN_CHARS,
 });
 
-export const EXAMPLE_BRIEFS: { label: string; brief: string; controls: CampaignControls }[] = [
+export const EXAMPLE_BRIEFS: { label: string; brief: string; controls: ExampleControls }[] = [
   {
     label: "CNY on the MRT",
     brief:

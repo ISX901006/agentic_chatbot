@@ -31,3 +31,9 @@ PRODUCT_NAME = re.compile(r"\bAirPods(?:\s+Pro)?\s+\d+\b", re.IGNORECASE)
 def numbers_in(text: str) -> list[str]:
     """Numbers stated in copy, ignoring product names such as "AirPods 5"."""
     return NUMBER.findall(PRODUCT_NAME.sub("AirPods", text))
+
+
+def word_count(text: str) -> int:
+    """Whitespace-separated tokens that contain a letter or digit (dashes and
+    bullets on their own are not words)."""
+    return sum(1 for token in text.split() if any(ch.isalnum() for ch in token))

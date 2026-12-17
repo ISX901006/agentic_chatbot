@@ -35,14 +35,15 @@ def make_deps(
     )
 
 
-def brief(channels: list[str] | None = None) -> CreateRunInput:
-    controls = CampaignControls.model_validate(
-        {
-            "channels": channels or ["email", "instagram", "push"],
-            "audience": "mrt-commuter",
-            "tone": "playful-premium",
-        }
-    )
+def brief(channels: list[str] | None = None, word_target: int | None = None) -> CreateRunInput:
+    raw: dict[str, Any] = {
+        "channels": channels or ["email", "instagram", "push"],
+        "audience": "mrt-commuter",
+        "tone": "playful-premium",
+    }
+    if word_target is not None:
+        raw["wordTarget"] = word_target
+    controls = CampaignControls.model_validate(raw)
     return CreateRunInput(goal=GOAL, controls=controls)
 
 

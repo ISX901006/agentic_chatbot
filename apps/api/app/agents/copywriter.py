@@ -14,6 +14,7 @@ from app.agents.recorder import recorded_step
 from app.agents.researcher import format_evidence
 from app.agents.schemas import CopyDraft, EmailDraft, InstagramDraft, PushDraft
 from app.agents.structured import call_structured
+from app.domain.compliance.length_rules import length_brief
 from app.domain.models import (
     CampaignControls,
     Channel,
@@ -76,6 +77,7 @@ def _variables(
         "channel_plan": json.dumps(channel_plan),
         "evidence": format_evidence(evidence),
         "key_facts": json.dumps([k.model_dump() for k in evidence.key_facts]),
+        "length_rules": length_brief(channels, controls.word_target),
         "feedback": json.dumps(feedback) if feedback else "none",
     }
 
@@ -94,6 +96,7 @@ def run_copywriter(
     step_input = {
         "channels": channels,
         "attempt": attempt,
+        "wordTarget": controls.word_target,
         "feedback": feedback,
         "promptVersion": prompt.VERSION,
     }
