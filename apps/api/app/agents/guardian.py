@@ -29,7 +29,7 @@ from app.domain.models import (
 )
 from app.prompts import judge as prompt
 
-STATUS_RANK = {"fail": 3, "warn": 2, "pass": 1, "skipped": 0}
+STATUS_RANK = {"fail": 3, "warn": 2, "pass": 1, "pending": 0, "skipped": 0}
 
 
 def _judge(

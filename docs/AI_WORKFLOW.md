@@ -58,6 +58,7 @@ documented fallback when blocked.
 | Guardian fix | Negation-aware `implied_endorsement` so the required disclaimer passes | `51e6879` (ISX901006/agentic_chatbot#2) |
 | Length + scroll | Output length dropdown with Guardian length rule; viewport-locked shell so only the message and conversation lists scroll | `fix/length-and-scroll` |
 | Docs | Deployment URLs and this collaboration record | `fix/length-and-scroll` |
+| Edit, channels, border, refine | Reviewer edits re-validated before approval; Channels dropdown; 2px copy-card frame; refinement instruction at the gate; L5 "pending" | `fix/edit-copy-ui` (one commit per item) |
 
 Prompting patterns that worked: give the exact acceptance test ("30 hours battery must fail");
 name the file/layer where code belongs; ask for verification against **installed** library
@@ -76,7 +77,7 @@ and LangGraph `interrupt()` re-running the node on resume).
 - [ ] Dependencies: reputable, permissive licence, pinned.
 
 ## 4. How output was validated
-- **Automated**: pytest (128), Vitest (57), mypy strict, ruff, ESLint (incl. boundaries and
+- **Automated**: pytest (142), Vitest (83), mypy strict, ruff, ESLint (incl. boundaries and
   70-line rule), `tsc`, AST function-length script, `next build`. CI runs all on every push.
 - **Contract**: real backend responses exported to `apps/web/tests/fixtures` and parsed by the web
   Zod schemas.
@@ -86,7 +87,9 @@ and LangGraph `interrupt()` re-running the node on resume).
 - **Things the AI caught and fixed during validation** (examples): `S$` price regex matching
   inside `US$129`; BM25 IDF collapsing when filtering to a single-category subset (moved the
   filter after scoring); a cancel race overwriting a skipped step; double punctuation in the
-  estimate line; "AirPods 5" being treated as a numeric claim.
+  estimate line; "AirPods 5" being treated as a numeric claim; CORS allowing only GET/POST, which
+  blocked the new `PUT` edit endpoint in the browser although every unit test passed (found by the
+  Playwright run, fixed with a preflight regression test).
 
 ## 5. Final verification (phase 6, 2026-12-17)
 - GitHub Actions CI green on `13fa9c2` (web: lint, typecheck, 44 tests, build; api: ruff,

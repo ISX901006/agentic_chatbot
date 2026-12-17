@@ -1,5 +1,6 @@
 import type { ZodType } from "zod";
-import type { CreateRunInput } from "@/lib/contracts/campaign";
+import { type CreateRunInput, refineInputSchema } from "@/lib/contracts/campaign";
+import { type ChannelCopy, editVariantInputSchema } from "@/lib/contracts/copy";
 import {
   apiErrorSchema,
   appInfoSchema,
@@ -31,6 +32,8 @@ export interface ApiClient {
   approveRun(id: string): Promise<RunDetail>;
   rejectRun(id: string, reason: string): Promise<RunDetail>;
   cancelRun(id: string): Promise<RunDetail>;
+  editVariant(runId: string, variantId: string, copy: ChannelCopy): Promise<RunDetail>;
+  refineRun(id: string, instruction: string): Promise<RunDetail>;
 }
 
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
@@ -100,6 +103,13 @@ export function createApiClient(
     approveRun: (id) => request(`${run(id)}/approve`, runDetailSchema, post()),
     rejectRun: (id, reason) => request(`${run(id)}/reject`, runDetailSchema, post({ reason })),
     cancelRun: (id) => request(`${run(id)}/cancel`, runDetailSchema, post()),
+    refineRun: (id, instruction) =>
+      request(`${run(id)}/refine`, runDetailSchema, post(refineInputSchema.parse({ instruction }))),
+    editVariant: (runId, variantId, copy) =>
+      request(`${run(runId)}/variants/${encodeURIComponent(variantId)}`, runDetailSchema, {
+        method: "PUT",
+        body: JSON.stringify(editVariantInputSchema.parse({ copy })),
+      }),
   };
 }
 

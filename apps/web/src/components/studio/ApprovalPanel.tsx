@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { RefineForm } from "./RefineForm";
 
 export interface ApprovalPanelProps {
   escalated: boolean;
@@ -13,6 +14,7 @@ export interface ApprovalPanelProps {
   busy: boolean;
   onApprove: () => void;
   onReject: (reason: string) => void;
+  onRefine: (instruction: string) => void;
   onRegenerate: () => void;
 }
 
@@ -38,7 +40,7 @@ export function ApprovalPanel(props: ApprovalPanelProps) {
       <CardContent className="flex flex-col gap-3 text-sm">
         <p className="text-muted-foreground">
           {props.escalated
-            ? "Drafts still fail hard checks after 2 revisions, so approval is blocked. Reject with a reason or regenerate."
+            ? "Some drafts fail hard checks, so approval is blocked. Edit the copy or refine it to fix the findings, reject with a reason, or regenerate."
             : "AI drafted these variants; you decide. Approving issues a one-time approval token and runs the simulated publish."}
         </p>
         {rejecting ? (
@@ -69,6 +71,7 @@ export function ApprovalPanel(props: ApprovalPanelProps) {
             </Button>
           </div>
         )}
+        {!rejecting && <RefineForm busy={props.busy} onRefine={props.onRefine} />}
       </CardContent>
     </Card>
   );

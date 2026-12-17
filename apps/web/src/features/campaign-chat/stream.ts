@@ -8,7 +8,7 @@ import { latestByChannel } from "@/lib/contracts/variants";
 export type StreamItem =
   | { kind: "brief"; key: string; goal: string; createdAt: string }
   | { kind: "step"; key: string; step: RunStep }
-  | { kind: "variants"; key: string; variants: Variant[] }
+  | { kind: "variants"; key: string; variants: Variant[]; editable: boolean }
   | { kind: "approval"; key: string; canApprove: boolean }
   | { kind: "summary"; key: string };
 
@@ -24,9 +24,11 @@ export function buildStreamItems(detail: RunDetail): StreamItem[] {
   const visibleSteps = detail.steps.filter((s) => s.name !== "approval" && s.name !== "publish");
   for (const s of visibleSteps) items.push({ kind: "step", key: s.id, step: s });
   const latest = latestVariants(detail.variants);
-  if (latest.length > 0) items.push({ kind: "variants", key: "variants", variants: latest });
   const status = detail.run.status;
-  if (status === "awaiting_approval" || status === "escalated") {
+  const atGate = status === "awaiting_approval" || status === "escalated";
+  if (latest.length > 0)
+    items.push({ kind: "variants", key: "variants", variants: latest, editable: atGate });
+  if (atGate) {
     items.push({
       kind: "approval",
       key: "approval",
@@ -49,7 +51,7 @@ export function liveStatusText(detail: RunDetail | undefined): string {
     case "awaiting_approval":
       return "Drafts are ready and awaiting your approval.";
     case "escalated":
-      return "Drafts still fail hard checks after two revisions. Human review needed.";
+      return "Some drafts fail hard checks, so approval is blocked. Edit, refine or reject.";
     case "published":
       return "Campaign approved and published (simulated).";
     case "rejected":

@@ -27,6 +27,7 @@ from app.domain.models import (
     EvidencePack,
     KeyFact,
     Plan,
+    Variant,
 )
 from app.providers.mock_length import FactUnit, fit_to_target, paragraphs
 
@@ -229,14 +230,27 @@ def _push(ctx: dict[str, Any], ids: set[str]) -> PushDraft:
     return PushDraft(title=title, body=body, cta="Open", claims=claims)
 
 
+def _keep_current(ctx: dict[str, Any], channel: Channel) -> Any:
+    """On a refinement the mock cannot follow free text: it keeps a passing current
+    version (reviewer edits included) and re-templates a failing one."""
+    current: Variant | None = ctx.get("current", {}).get(channel)
+    if current is None or current.status == "failed":
+        return None
+    fields = current.copy_.model_dump(exclude={"channel"})
+    drafts = {"email": EmailDraft, "instagram": InstagramDraft, "push": PushDraft}
+    return drafts[channel](**fields, claims=current.claims)
+
+
 def build_copy(ctx: dict[str, Any]) -> CopyDraft:
     evidence: EvidencePack = ctx["evidence"]
     ids = {c.chunk_id for c in evidence.citations}
     channels: list[Channel] = ctx["channels"]
     return CopyDraft(
-        email=_email(ctx, ids) if "email" in channels else None,
-        instagram=_instagram(ctx, ids) if "instagram" in channels else None,
-        push=_push(ctx, ids) if "push" in channels else None,
+        email=(_keep_current(ctx, "email") or _email(ctx, ids)) if "email" in channels else None,
+        instagram=(_keep_current(ctx, "instagram") or _instagram(ctx, ids))
+        if "instagram" in channels
+        else None,
+        push=(_keep_current(ctx, "push") or _push(ctx, ids)) if "push" in channels else None,
     )
 
 

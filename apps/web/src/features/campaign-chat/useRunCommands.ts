@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { CreateRunInput } from "@/lib/contracts/campaign";
+import type { ChannelCopy } from "@/lib/contracts/copy";
 import type { RunDetail } from "@/lib/contracts/run";
 import { useApiClient } from "@/features/api-context";
 import { queryKeys } from "./query-keys";
@@ -34,6 +35,15 @@ export function useRunCommands(onCreated: (detail: RunDetail) => void) {
     onSuccess: store,
   });
   const cancel = useMutation({ mutationFn: (id: string) => api.cancelRun(id), onSuccess: store });
+  const refine = useMutation({
+    mutationFn: (v: { id: string; instruction: string }) => api.refineRun(v.id, v.instruction),
+    onSuccess: store,
+  });
+  const edit = useMutation({
+    mutationFn: (v: { runId: string; variantId: string; copy: ChannelCopy }) =>
+      api.editVariant(v.runId, v.variantId, v.copy),
+    onSuccess: store,
+  });
 
   /** Stop: abort the in-flight request client-side AND cancel the server run. */
   const stop = (runId: string | null) => {
@@ -41,5 +51,5 @@ export function useRunCommands(onCreated: (detail: RunDetail) => void) {
     if (runId) cancel.mutate(runId);
   };
 
-  return { create, approve, reject, cancel, stop };
+  return { create, approve, reject, cancel, edit, refine, stop };
 }

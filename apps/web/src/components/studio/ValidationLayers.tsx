@@ -6,6 +6,7 @@ const VARIANT: Record<ValidationLayerResult["status"], BadgeProps["variant"]> = 
   fail: "danger",
   warn: "warning",
   skipped: "default",
+  pending: "accent",
 };
 
 /** The five validation layers, each with its outcome and reasons. */

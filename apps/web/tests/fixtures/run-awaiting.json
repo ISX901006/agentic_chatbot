@@ -1,6 +1,6 @@
 {
  "run": {
-  "id": "ca318e246724",
+  "id": "887fc19d39f5",
   "goal": "Promote AirPods 5 to MRT commuters in Singapore for Chinese New Year.",
   "controls": {
    "channels": [
@@ -15,21 +15,21 @@
   "status": "awaiting_approval",
   "providerMode": "demo",
   "revisionCount": 1,
-  "createdAt": "2026-12-17T13:03:50.068137+00:00",
-  "updatedAt": "2026-12-17T13:03:50.125675+00:00",
+  "createdAt": "2026-12-17T13:36:44.937555+00:00",
+  "updatedAt": "2026-12-17T13:36:44.988524+00:00",
   "error": null
  },
  "steps": [
   {
-   "id": "1e39d9055b00484086f6706660d4a725",
-   "runId": "ca318e246724",
+   "id": "e7a1fe5dbc0d41ffb5bf0e5287f8d629",
+   "runId": "887fc19d39f5",
    "name": "plan",
    "agent": "Planner",
    "attempt": 1,
    "status": "succeeded",
-   "startedAt": "2026-12-17T13:03:50.072804+00:00",
-   "finishedAt": "2026-12-17T13:03:50.073387+00:00",
-   "durationMs": 1,
+   "startedAt": "2026-12-17T13:36:44.942566+00:00",
+   "finishedAt": "2026-12-17T13:36:44.943046+00:00",
+   "durationMs": 0,
    "input": {
     "goal": "Promote AirPods 5 to MRT commuters in Singapore for Chinese New Year.",
     "controls": {
@@ -94,15 +94,15 @@
    ]
   },
   {
-   "id": "daac647ea2ce4f5888c0a741f0629cdc",
-   "runId": "ca318e246724",
+   "id": "8ec4c9503bb44bd0b9ba86f88fe15142",
+   "runId": "887fc19d39f5",
    "name": "research",
    "agent": "Researcher",
    "attempt": 1,
    "status": "succeeded",
-   "startedAt": "2026-12-17T13:03:50.074446+00:00",
-   "finishedAt": "2026-12-17T13:03:50.081887+00:00",
-   "durationMs": 7,
+   "startedAt": "2026-12-17T13:36:44.944046+00:00",
+   "finishedAt": "2026-12-17T13:36:44.953040+00:00",
+   "durationMs": 9,
    "input": {
     "queries": [
      "mrt commuter persona needs",
@@ -131,7 +131,7 @@
       "k": 6
      },
      "outputSummary": "6 hits (bm25): airpods5-features#battery-and-quick-charge, airpods5-specs#quick-charge, airpods5-specs#battery, airpods5-specs#models-and-price, airpods5-specs#case-differences, airpods5-product#two-ways-to-buy",
-     "durationMs": 2
+     "durationMs": 1
     },
     {
      "tool": "search_knowledge",
@@ -171,7 +171,7 @@
       "k": 3
      },
      "outputSummary": "3 hits (bm25): channel-playbooks#overview, channel-playbooks#all-channels, channel-playbooks#push-notification",
-     "durationMs": 0
+     "durationMs": 1
     },
     {
      "tool": "search_knowledge",
@@ -200,7 +200,7 @@
       "section": "models"
      },
      "outputSummary": "Fact table version 2026-12-16",
-     "durationMs": 0
+     "durationMs": 1
     }
    ],
    "validation": [
@@ -223,15 +223,15 @@
    ]
   },
   {
-   "id": "9157b7eb64bb4f828a693e3b3d555109",
-   "runId": "ca318e246724",
+   "id": "9a6d35ce688f4934adb2e2ffb0c6c9d3",
+   "runId": "887fc19d39f5",
    "name": "draft",
    "agent": "Copywriter",
    "attempt": 1,
    "status": "succeeded",
-   "startedAt": "2026-12-17T13:03:50.084747+00:00",
-   "finishedAt": "2026-12-17T13:03:50.090623+00:00",
-   "durationMs": 5,
+   "startedAt": "2026-12-17T13:36:44.957134+00:00",
+   "finishedAt": "2026-12-17T13:36:44.959029+00:00",
+   "durationMs": 1,
    "input": {
     "channels": [
      "email",
@@ -241,13 +241,14 @@
     "attempt": 1,
     "wordTarget": 150,
     "feedback": {},
-    "promptVersion": "copywriter/v2"
+    "instruction": null,
+    "promptVersion": "copywriter/v3"
    },
    "output": {
     "variants": [
      {
-      "id": "0be2c5f32503",
-      "runId": "ca318e246724",
+      "id": "8b0774b320e8",
+      "runId": "887fc19d39f5",
       "channel": "email",
       "revision": 1,
       "copy": {
@@ -282,11 +283,13 @@
       "status": "failed",
       "violations": [],
       "judge": null,
-      "validation": []
+      "validation": [],
+      "editedBy": null,
+      "editedAt": null
      },
      {
-      "id": "19f88a679ff9",
-      "runId": "ca318e246724",
+      "id": "371317f9c8ce",
+      "runId": "887fc19d39f5",
       "channel": "instagram",
       "revision": 1,
       "copy": {
@@ -312,11 +315,13 @@
       "status": "failed",
       "violations": [],
       "judge": null,
-      "validation": []
+      "validation": [],
+      "editedBy": null,
+      "editedAt": null
      },
      {
-      "id": "0b576e574188",
-      "runId": "ca318e246724",
+      "id": "acd029b278f4",
+      "runId": "887fc19d39f5",
       "channel": "push",
       "revision": 1,
       "copy": {
@@ -337,7 +342,9 @@
       "status": "failed",
       "violations": [],
       "judge": null,
-      "validation": []
+      "validation": [],
+      "editedBy": null,
+      "editedAt": null
      }
     ]
    },
@@ -355,20 +362,20 @@
    ]
   },
   {
-   "id": "a3d6f26aaa3a4884917d3e2e81b35e1d",
-   "runId": "ca318e246724",
+   "id": "33b90b71255f4729a3dcd61ca7e1ebcc",
+   "runId": "887fc19d39f5",
    "name": "guard",
    "agent": "Brand Guardian",
    "attempt": 1,
    "status": "succeeded",
-   "startedAt": "2026-12-17T13:03:50.093970+00:00",
-   "finishedAt": "2026-12-17T13:03:50.098697+00:00",
-   "durationMs": 4,
+   "startedAt": "2026-12-17T13:36:44.961035+00:00",
+   "finishedAt": "2026-12-17T13:36:44.964954+00:00",
+   "durationMs": 3,
    "input": {
     "variants": [
-     "0be2c5f32503",
-     "19f88a679ff9",
-     "0b576e574188"
+     "8b0774b320e8",
+     "371317f9c8ce",
+     "acd029b278f4"
     ],
     "wordTarget": 150,
     "promptVersion": "judge/v1"
@@ -427,14 +434,14 @@
    ]
   },
   {
-   "id": "db00f37796a849b3b4d7142772f29843",
-   "runId": "ca318e246724",
+   "id": "a1b3aeac70254bf5bc2ec2efe88a4272",
+   "runId": "887fc19d39f5",
    "name": "draft",
    "agent": "Copywriter",
    "attempt": 2,
    "status": "succeeded",
-   "startedAt": "2026-12-17T13:03:50.104049+00:00",
-   "finishedAt": "2026-12-17T13:03:50.106033+00:00",
+   "startedAt": "2026-12-17T13:36:44.969678+00:00",
+   "finishedAt": "2026-12-17T13:36:44.971441+00:00",
    "durationMs": 1,
    "input": {
     "channels": [
@@ -447,13 +454,14 @@
       "unsupported_superlative: Unsupported superlative"
      ]
     },
-    "promptVersion": "copywriter/v2"
+    "instruction": null,
+    "promptVersion": "copywriter/v3"
    },
    "output": {
     "variants": [
      {
-      "id": "382f086459b6",
-      "runId": "ca318e246724",
+      "id": "6741dd7324b2",
+      "runId": "887fc19d39f5",
       "channel": "instagram",
       "revision": 2,
       "copy": {
@@ -479,7 +487,9 @@
       "status": "failed",
       "violations": [],
       "judge": null,
-      "validation": []
+      "validation": [],
+      "editedBy": null,
+      "editedAt": null
      }
     ]
    },
@@ -497,18 +507,18 @@
    ]
   },
   {
-   "id": "97adc0af64b74741bd6df5f9228bd625",
-   "runId": "ca318e246724",
+   "id": "d098f5da78374a78b072a4ec03bec0b3",
+   "runId": "887fc19d39f5",
    "name": "guard",
    "agent": "Brand Guardian",
    "attempt": 2,
    "status": "succeeded",
-   "startedAt": "2026-12-17T13:03:50.110097+00:00",
-   "finishedAt": "2026-12-17T13:03:50.113891+00:00",
-   "durationMs": 3,
+   "startedAt": "2026-12-17T13:36:44.974850+00:00",
+   "finishedAt": "2026-12-17T13:36:44.978278+00:00",
+   "durationMs": 2,
    "input": {
     "variants": [
-     "382f086459b6"
+     "6741dd7324b2"
     ],
     "wordTarget": 150,
     "promptVersion": "judge/v1"
@@ -557,14 +567,14 @@
    ]
   },
   {
-   "id": "5a51e174185b41ba8f7e74a205dcb058",
-   "runId": "ca318e246724",
+   "id": "7fe83ff98ec74c45bfc57a894cd8f03d",
+   "runId": "887fc19d39f5",
    "name": "estimate",
    "agent": "Analyst",
    "attempt": 1,
    "status": "succeeded",
-   "startedAt": "2026-12-17T13:03:50.119029+00:00",
-   "finishedAt": "2026-12-17T13:03:50.122553+00:00",
+   "startedAt": "2026-12-17T13:36:44.981938+00:00",
+   "finishedAt": "2026-12-17T13:36:44.985054+00:00",
    "durationMs": 2,
    "input": {
     "channels": [
@@ -610,13 +620,13 @@
    "validation": []
   },
   {
-   "id": "ca318e246724-approval",
-   "runId": "ca318e246724",
+   "id": "887fc19d39f5-approval-1",
+   "runId": "887fc19d39f5",
    "name": "approval",
    "agent": "Human reviewer",
    "attempt": 1,
    "status": "waiting",
-   "startedAt": "2026-12-17T13:03:50.125690+00:00",
+   "startedAt": "2026-12-17T13:36:44.988539+00:00",
    "finishedAt": null,
    "durationMs": null,
    "input": {
@@ -889,8 +899,8 @@
  },
  "variants": [
   {
-   "id": "0be2c5f32503",
-   "runId": "ca318e246724",
+   "id": "8b0774b320e8",
+   "runId": "887fc19d39f5",
    "channel": "email",
    "revision": 1,
    "copy": {
@@ -968,16 +978,18 @@
     {
      "layer": 5,
      "name": "Human approval",
-     "status": "skipped",
+     "status": "pending",
      "details": [
       "Awaiting reviewer decision"
      ]
     }
-   ]
+   ],
+   "editedBy": null,
+   "editedAt": null
   },
   {
-   "id": "19f88a679ff9",
-   "runId": "ca318e246724",
+   "id": "371317f9c8ce",
+   "runId": "887fc19d39f5",
    "channel": "instagram",
    "revision": 1,
    "copy": {
@@ -1046,16 +1058,18 @@
     {
      "layer": 5,
      "name": "Human approval",
-     "status": "skipped",
+     "status": "pending",
      "details": [
       "Awaiting reviewer decision"
      ]
     }
-   ]
+   ],
+   "editedBy": null,
+   "editedAt": null
   },
   {
-   "id": "0b576e574188",
-   "runId": "ca318e246724",
+   "id": "acd029b278f4",
+   "runId": "887fc19d39f5",
    "channel": "push",
    "revision": 1,
    "copy": {
@@ -1119,16 +1133,18 @@
     {
      "layer": 5,
      "name": "Human approval",
-     "status": "skipped",
+     "status": "pending",
      "details": [
       "Awaiting reviewer decision"
      ]
     }
-   ]
+   ],
+   "editedBy": null,
+   "editedAt": null
   },
   {
-   "id": "382f086459b6",
-   "runId": "ca318e246724",
+   "id": "6741dd7324b2",
+   "runId": "887fc19d39f5",
    "channel": "instagram",
    "revision": 2,
    "copy": {
@@ -1197,12 +1213,14 @@
     {
      "layer": 5,
      "name": "Human approval",
-     "status": "skipped",
+     "status": "pending",
      "details": [
       "Awaiting reviewer decision"
      ]
     }
-   ]
+   ],
+   "editedBy": null,
+   "editedAt": null
   }
  ],
  "estimate": {
@@ -1240,36 +1258,36 @@
  "approval": null,
  "audit": [
   {
-   "id": "8ddfa178ed9a48bba3b069c1519fdad5",
-   "runId": "ca318e246724",
+   "id": "899afc3063f04b8dbad064ff28eedf51",
+   "runId": "887fc19d39f5",
    "actor": "demo-marketer (unauthenticated)",
    "action": "run.created",
    "detail": "Brief submitted (69 chars), channels: email, instagram, push, length target: 150 words (Email, Instagram; Push <= 90 characters)",
-   "createdAt": "2026-12-17T13:03:50.068270+00:00"
+   "createdAt": "2026-12-17T13:36:44.937696+00:00"
   },
   {
-   "id": "67ea8862047449b5862e4e410f5bc2a4",
-   "runId": "ca318e246724",
+   "id": "34ec9379f148450bb627d426c449b385",
+   "runId": "887fc19d39f5",
    "actor": "Researcher",
    "action": "tools.read",
    "detail": "8 read-only tool calls; 16 chunks in evidence",
-   "createdAt": "2026-12-17T13:03:50.082373+00:00"
+   "createdAt": "2026-12-17T13:36:44.954085+00:00"
   },
   {
-   "id": "52759da8e3cf4b09ab9a466e1c3c18fe",
-   "runId": "ca318e246724",
+   "id": "3eb2b97c870c4c4fa9ed60224c3e4059",
+   "runId": "887fc19d39f5",
    "actor": "Brand Guardian",
    "action": "guardian.hard_failure",
    "detail": "Attempt 1: hard failures in instagram",
-   "createdAt": "2026-12-17T13:03:50.100013+00:00"
+   "createdAt": "2026-12-17T13:36:44.965952+00:00"
   },
   {
-   "id": "2571e729e6a145a586345f7dc51e28bf",
-   "runId": "ca318e246724",
+   "id": "a91d8ef9f5294349b8a062102eb59676",
+   "runId": "887fc19d39f5",
    "actor": "system",
    "action": "run.awaiting_approval",
    "detail": "Waiting for a human decision",
-   "createdAt": "2026-12-17T13:03:50.126344+00:00"
+   "createdAt": "2026-12-17T13:36:44.989157+00:00"
   }
  ]
 }

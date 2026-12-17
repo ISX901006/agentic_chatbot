@@ -44,7 +44,7 @@ export type ToolCallRecord = z.infer<typeof toolCallSchema>;
 export const validationLayerSchema = z.object({
   layer: z.number().int().min(1).max(5),
   name: z.string(),
-  status: z.enum(["pass", "fail", "warn", "skipped"]),
+  status: z.enum(["pass", "fail", "warn", "skipped", "pending"]),
   details: z.array(z.string()),
 });
 export type ValidationLayerResult = z.infer<typeof validationLayerSchema>;
@@ -87,6 +87,9 @@ export const variantSchema = z.object({
   violations: z.array(violationSchema),
   judge: judgeScoreSchema.nullable(),
   validation: z.array(validationLayerSchema),
+  /** Set when a human reviewer edited this version. */
+  editedBy: z.string().nullish(),
+  editedAt: z.string().nullish(),
 });
 export type Variant = z.infer<typeof variantSchema>;
 

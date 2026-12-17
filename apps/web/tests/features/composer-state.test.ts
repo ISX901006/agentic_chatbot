@@ -15,6 +15,14 @@ describe("composerReducer (ViewModel state transitions)", () => {
     expect(on.controls.channels).toContain("push");
   });
 
+  it("never removes the last selected channel (at least one is required)", () => {
+    let s = composerReducer(initialComposerState, { type: "toggleChannel", channel: "push" });
+    s = composerReducer(s, { type: "toggleChannel", channel: "instagram" });
+    expect(s.controls.channels).toEqual(["email"]);
+    s = composerReducer(s, { type: "toggleChannel", channel: "email" });
+    expect(s.controls.channels).toEqual(["email"]);
+  });
+
   it("caps the brief at the shared max length", () => {
     const s = composerReducer(initialComposerState, {
       type: "setBrief",

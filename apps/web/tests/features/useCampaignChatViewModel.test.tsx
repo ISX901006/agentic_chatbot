@@ -29,6 +29,8 @@ function fakeClient(over: Partial<ApiClient> = {}): ApiClient {
     approveRun: vi.fn(async () => withStatus("published")),
     rejectRun: vi.fn(async () => withStatus("rejected")),
     cancelRun: vi.fn(async () => withStatus("cancelled")),
+    editVariant: vi.fn(async () => withStatus("awaiting_approval")),
+    refineRun: vi.fn(async () => withStatus("running")),
     ...over,
   };
 }
@@ -107,5 +109,51 @@ describe("useCampaignChatViewModel", () => {
     act(() => result.current.dispatch({ type: "setBrief", brief: EXAMPLE_BRIEFS[0].brief }));
     act(() => result.current.actions.submit());
     await waitFor(() => expect(result.current.error).toBe("Too many requests"));
+  });
+});
+
+describe("useCampaignChatViewModel: reviewer edits and refinement", () => {
+  it("refine continues the same run and resumes polling while it redrafts", async () => {
+    const getRun = vi
+      .fn()
+      .mockResolvedValueOnce(withStatus("awaiting_approval"))
+      .mockResolvedValue(withStatus("awaiting_approval"));
+    const client = fakeClient({ getRun });
+    const { result } = setup(client);
+    act(() => result.current.actions.selectRun(fixtureRunDetail.run.id));
+    await waitFor(() => expect(result.current.detail?.run.status).toBe("awaiting_approval"));
+    act(() => void result.current.actions.refine("Make the push warmer."));
+    await waitFor(() =>
+      expect(client.refineRun).toHaveBeenCalledWith(
+        fixtureRunDetail.run.id,
+        "Make the push warmer.",
+      ),
+    );
+    await waitFor(() => expect(result.current.selectedRunId).toBe(fixtureRunDetail.run.id));
+    await waitFor(() => expect(getRun.mock.calls.length).toBeGreaterThan(1)); // polled again
+  });
+
+  it("saves a reviewer edit and reports failure without throwing", async () => {
+    const editVariant = vi
+      .fn()
+      .mockResolvedValueOnce(withStatus("escalated"))
+      .mockRejectedValueOnce(new Error("Run is published"));
+    const client = fakeClient({ editVariant });
+    const { result } = setup(client);
+    act(() => result.current.actions.selectRun(fixtureRunDetail.run.id));
+    await waitFor(() => expect(result.current.detail).toBeDefined());
+    const push = fixtureRunDetail.variants.find((v) => v.channel === "push")!;
+    let ok: boolean | undefined;
+    await act(async () => {
+      ok = await result.current.actions.editVariant(push.id, push.copy);
+    });
+    expect(ok).toBe(true);
+    expect(editVariant).toHaveBeenCalledWith(fixtureRunDetail.run.id, push.id, push.copy);
+    await waitFor(() => expect(result.current.detail?.run.status).toBe("escalated"));
+    await act(async () => {
+      ok = await result.current.actions.editVariant(push.id, push.copy);
+    });
+    expect(ok).toBe(false);
+    await waitFor(() => expect(result.current.error).toBe("Run is published"));
   });
 });

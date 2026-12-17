@@ -67,3 +67,27 @@ describe("API client", () => {
     });
   });
 });
+
+describe("API client: edit and refine requests", () => {
+  it("sends a reviewer edit as PUT with the copy body", async () => {
+    const fetchImpl = respond(200, fixtureRunDetail);
+    const push = fixtureRunDetail.variants.find((v) => v.channel === "push")!;
+    await createApiClient("http://api.test", fetchImpl).editVariant("run 1", "v/2", push.copy);
+    expect(fetchImpl).toHaveBeenCalledWith(
+      "http://api.test/api/runs/run%201/variants/v%2F2",
+      expect.objectContaining({ method: "PUT", body: JSON.stringify({ copy: push.copy }) }),
+    );
+  });
+
+  it("posts a refinement instruction to the same run", async () => {
+    const fetchImpl = respond(200, fixtureRunDetail);
+    await createApiClient("http://api.test", fetchImpl).refineRun("run_abc", " Warmer push ");
+    expect(fetchImpl).toHaveBeenCalledWith(
+      "http://api.test/api/runs/run_abc/refine",
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({ instruction: "Warmer push" }),
+      }),
+    );
+  });
+});

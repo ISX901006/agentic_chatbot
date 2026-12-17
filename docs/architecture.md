@@ -24,7 +24,7 @@ flowchart TB
   end
   subgraph VM["ViewModel (hooks)"]
     CVM[useCampaignChatViewModel] --> Q[useRunQueries<br/>poll 1s while active]
-    CVM --> Cmd[useRunCommands<br/>create / approve / reject / cancel]
+    CVM --> Cmd[useRunCommands<br/>create / approve / reject / cancel / edit]
   end
   Client["api-client.ts + Zod contracts"]
   View -- props / commands --> VM
@@ -54,6 +54,7 @@ stateDiagram-v2
   guard --> estimate: all pass, or escalate after 2 revisions
   estimate --> approval
   approval --> publish: human approved (token)
+  approval --> draft: refine (reviewer instruction)
   approval --> [*]: rejected / cancelled
   publish --> [*]
 ```
@@ -76,7 +77,9 @@ stateDiagram-v2
 | 2 Grounding | `domain/compliance/grounding.py` | citation IDs must be in this run's evidence; every number in the copy must be in a cited claim whose cited chunk contains it |
 | 3 Facts and policy | `facts_check.py`, `banned.py`, `channel_rules.py` | model-aware battery/price/spec check vs `facts.json`; banned claims; channel limits |
 | 4 Judge | `agents/guardian.py` + `guardian_rules.judge_layer` | one rubric call for clean drafts; skipped on hard failure; below 3.5 = soft warning |
-| 5 Human | `agents/approval.py` | approve/reject with reason; recorded with actor and time |
+| 5 Human | `agents/approval.py` | `pending` while the gate is open; approve/reject with reason, or refine with an instruction; recorded with actor and time |
+| Refinement | `agents/graph.py` (`_refine_state`), `RunService.refine` | `POST /api/runs/{id}/refine` resumes the gate with `decision=refine`: all channels go back to the Copywriter (prompt v3) with the brief, current copy incl. reviewer edits, Guardian findings and the instruction, under a fresh 2-revision budget; every layer re-runs and a new gate opens. Audited as `run.refine_requested` and `copy.revised`; publishing still needs a new approval |
+| Reviewer edit | `domain/edits.py`, `RunService.edit_variant` | `PUT /api/runs/{id}/variants/{variantId}` stores the edit as a new version, re-runs layers 2-3 on it (judge not re-run), resets layer 5 to pending, audits `variant.edited`; approval is refused server-side while any latest version fails a hard check |
 
 Hard failures loop back to the Copywriter (max 2 revisions); then the run is **escalated**:
 visible to the reviewer, reject or regenerate only.

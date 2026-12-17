@@ -13,19 +13,33 @@ from typing import Any
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
 
+from app.agents.approval import latest_variants
 from app.agents.deps import AgentDeps
 from app.agents.graph import build_graph
 from app.agents.recorder import RunCancelledError, audit, now_iso, safe_error
+from app.domain.compliance.guardian_rules import check_variant
+from app.domain.edits import blocking_channels, edit_summary, edited_variant, gate_status
 from app.domain.models import (
     Approval,
     CampaignRun,
+    ChannelCopy,
     CreateRunInput,
+    EvidencePack,
     RunDetail,
     RunSummary,
+    Variant,
 )
-from app.errors import ConflictError, NotFoundError
+from app.errors import AppError, ConflictError, NotFoundError
 
 logger = logging.getLogger(__name__)
+GATE_STATUSES = ("awaiting_approval", "escalated")
+
+
+class ChannelMismatchError(AppError):
+    status_code = 422
+    code = "validation_error"
+
+
 REVIEWER = "demo-reviewer (unauthenticated)"
 MARKETER = "demo-marketer (unauthenticated)"
 
@@ -132,13 +146,16 @@ class RunService:
 
     def approve(self, run_id: str) -> RunDetail:
         with self._decision_lock:
-            status = self.get(run_id).run.status
-            if status == "escalated":
-                raise ConflictError(
-                    "Hard compliance failures remain after 2 revisions: reject or regenerate"
-                )
-            if status != "awaiting_approval":
+            detail = self.get(run_id)
+            status = detail.run.status
+            if status not in GATE_STATUSES:
                 raise ConflictError(f"Run is {status}, not awaiting approval")
+            blocked = blocking_channels(latest_variants(detail))
+            if status == "escalated" or blocked:
+                raise ConflictError(
+                    f"Hard compliance failures remain in: {', '.join(blocked) or 'drafts'}. "
+                    "Edit or refine the copy, or reject."
+                )
             token = secrets.token_urlsafe(32)
             self.repo.store_approval_token(run_id, token)
             self._record_decision(run_id, "approved", None)
@@ -152,6 +169,74 @@ class RunService:
                 raise ConflictError(f"Run is {status}, not awaiting approval")
             self._record_decision(run_id, "rejected", reason)
             self._execute(run_id, {"decision": "rejected"})
+        return self.get(run_id)
+
+    def refine(self, run_id: str, instruction: str) -> RunDetail:
+        """Continue the same run: the Copywriter revises with the instruction, every
+        layer re-runs, and the run returns to the approval gate (never auto-publishes)."""
+        with self._decision_lock:
+            status = self.get(run_id).run.status
+            if status not in GATE_STATUSES:
+                raise ConflictError(f"Run is {status}; refine is available at the approval gate")
+
+            def mutate(d: RunDetail) -> None:
+                d.run.status = "running"
+                d.run.updated_at = now_iso()
+
+            self.repo.update(run_id, mutate)
+            audit(
+                self.repo, run_id, REVIEWER, "run.refine_requested", f"Instruction: {instruction}"
+            )
+        resume = {"decision": "refine", "instruction": instruction}
+        if self._background:
+            threading.Thread(target=self._execute, args=(run_id, resume), daemon=True).start()
+        else:
+            self._execute(run_id, resume)
+        return self.get(run_id)
+
+    def _editable(self, detail: RunDetail, variant_id: str) -> Variant:
+        if detail.run.status not in GATE_STATUSES:
+            raise ConflictError(
+                f"Run is {detail.run.status}; copy can only be edited before a decision"
+            )
+        previous = next((v for v in latest_variants(detail) if v.id == variant_id), None)
+        if previous is not None:
+            return previous
+        if any(v.id == variant_id for v in detail.variants):
+            raise ConflictError("Only the latest version of a variant can be edited")
+        raise NotFoundError(f"Variant {variant_id} not found")
+
+    def edit_variant(self, run_id: str, variant_id: str, copy: ChannelCopy) -> RunDetail:
+        """Store a reviewer edit as the newest version and re-run layers 2-3 on it."""
+        with self._decision_lock:
+            detail = self.get(run_id)
+            previous = self._editable(detail, variant_id)
+            if copy.channel != previous.channel:
+                raise ChannelMismatchError(
+                    f"Edited copy is for {copy.channel}, variant is {previous.channel}"
+                )
+            evidence = detail.evidence or EvidencePack(queries=[], citations=[], key_facts=[])
+            report = check_variant(
+                copy, previous.claims, evidence, self._deps.facts, detail.run.controls.word_target
+            )
+            revision = 1 + max(v.revision for v in detail.variants if v.channel == copy.channel)
+            new = edited_variant(
+                previous,
+                copy,
+                report,
+                new_id=uuid.uuid4().hex[:12],
+                revision=revision,
+                actor=REVIEWER,
+                at=now_iso(),
+            )
+
+            def mutate(d: RunDetail) -> None:
+                d.variants.append(new)
+                d.run.status = gate_status(latest_variants(d))
+                d.run.updated_at = now_iso()
+
+            self.repo.update(run_id, mutate)
+            audit(self.repo, run_id, REVIEWER, "variant.edited", edit_summary(new))
         return self.get(run_id)
 
     def cancel(self, run_id: str) -> RunDetail:

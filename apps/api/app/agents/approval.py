@@ -24,24 +24,29 @@ def latest_variants(d: RunDetail) -> list[Variant]:
     return list(latest.values())
 
 
+def _gate_open(d: RunDetail) -> bool:
+    return any(s.name == "approval" and s.status == "waiting" for s in d.steps)
+
+
 def _open_gate(deps: AgentDeps, run_id: str, escalated: bool) -> None:
     detail = deps.repo.get(run_id)
-    if detail is not None and any(s.name == "approval" for s in detail.steps):
+    if detail is not None and _gate_open(detail):
         return  # resumed after interrupt(): gate already open
 
     def mutate(d: RunDetail) -> None:
-        if any(s.name == "approval" for s in d.steps):
+        if _gate_open(d):
             return
+        round_no = 1 + sum(1 for s in d.steps if s.name == "approval")
         d.run.status = "escalated" if escalated else "awaiting_approval"
         d.run.updated_at = now_iso()
         note = "Escalated: hard failures remain after 2 revisions" if escalated else "Ready"
         d.steps.append(
             RunStep(
-                id=f"{run_id}-approval",
+                id=f"{run_id}-approval-{round_no}",
                 run_id=run_id,
                 name="approval",
                 agent="Human reviewer",
-                attempt=1,
+                attempt=round_no,
                 status="waiting",
                 started_at=now_iso(),
                 input={"note": note},
@@ -53,8 +58,19 @@ def _open_gate(deps: AgentDeps, run_id: str, escalated: bool) -> None:
     audit(deps.repo, run_id, "system", action, "Waiting for a human decision")
 
 
+def _close_step(d: RunDetail, decision: str) -> None:
+    for s in d.steps:
+        if s.name == "approval" and s.status == "waiting":
+            s.status = "succeeded"
+            s.finished_at = now_iso()
+            s.output = {"decision": decision}
+
+
 def _close_gate(deps: AgentDeps, run_id: str, decision: str) -> None:
     approved = decision == "approved"
+    if decision == "refine":  # back to the Copywriter: no verdict on the variants
+        deps.repo.update(run_id, lambda d: _close_step(d, decision))
+        return
 
     def mutate(d: RunDetail) -> None:
         latest = {v.id for v in latest_variants(d)}
@@ -63,11 +79,7 @@ def _close_gate(deps: AgentDeps, run_id: str, decision: str) -> None:
                 v.status = "approved" if approved else "rejected"
                 detail = f"{decision.capitalize()} by reviewer"
                 v.validation = [*v.validation[:4], human_layer(decision, detail)]
-        for s in d.steps:
-            if s.name == "approval" and s.status == "waiting":
-                s.status = "succeeded"
-                s.finished_at = now_iso()
-                s.output = {"decision": decision}
+        _close_step(d, decision)
         if not approved:
             d.run.status = "rejected"
         d.run.updated_at = now_iso()
