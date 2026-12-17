@@ -33,8 +33,8 @@ documented fallback when blocked.
 | 2 | Knowledge docs + chunker + hybrid retriever + tests | `f3ccba5` |
 | 3 | Domain, compliance, tool gate, agents, LangGraph, routers, tests | `286c976` |
 | 4 | Wire UI to real API; approval, stop, regenerate; browser check | `2cba093` |
-| 5 | Docs, CI, deploy config, builds | this commit |
-| 6 | End-to-end check, blockers only | final commit |
+| 5 | Docs, CI, deploy config, builds | `13fa9c2` |
+| 6 | End-to-end check, blockers only | final commit (no blockers found) |
 
 Prompting patterns that worked: give the exact acceptance test ("30 hours battery must fail");
 name the file/layer where code belongs; ask for verification against **installed** library
@@ -65,7 +65,17 @@ and LangGraph `interrupt()` re-running the node on resume).
   filter after scoring); a cancel race overwriting a skipped step; double punctuation in the
   estimate line; "AirPods 5" being treated as a numeric claim.
 
-## 5. Limits of AI assistance (disclosed)
+## 5. Final verification (phase 6, 2026-12-17)
+- GitHub Actions CI green on `13fa9c2` (web: lint, typecheck, 44 tests, build; api: ruff,
+  format, mypy, function length, 92 tests).
+- Production build (`next start`) + API started as on Render (`uv run --no-dev uvicorn ...`):
+  demo brief → revision → approval → simulated publish → audit reference, no console errors;
+  CSP and X-Frame-Options headers present.
+- OpenAI mode booted with a dummy key: `/api/info` reports `openai`; the planner builds the
+  prompt + structured-output chain and, with the network blocked in the sandbox, the run fails
+  visibly with `OpenAIConnectionError` (no fake text, no key in logs, one transport retry).
+
+## 6. Limits of AI assistance (disclosed)
 - Live verification against apple.com / support.apple.com / macrumors.com was blocked by the
   sandbox network (ADR-005); facts rely on the owner-supplied verified list.
 - The OpenAI path was not executed with a real key in the build environment.
