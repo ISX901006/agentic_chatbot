@@ -8,8 +8,9 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.errors import register_error_handlers
+from app.rate_limit import RateLimiter
 from app.routers import health, runs
-from app.services.fixture_service import FixtureRunService
+from app.services.container import build_service
 from app.settings import get_settings
 
 SECURITY_HEADERS = {
@@ -20,10 +21,11 @@ SECURITY_HEADERS = {
 }
 
 
-def create_app() -> FastAPI:
+def create_app(run_in_background: bool = True) -> FastAPI:
     settings = get_settings()
     app = FastAPI(title="Campaign Agent Studio API", version="0.1.0")
-    app.state.run_service = FixtureRunService()
+    app.state.run_service = build_service(settings, run_in_background)
+    app.state.rate_limiter = RateLimiter(settings.rate_limit_per_minute)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,

@@ -13,7 +13,7 @@ BRIEF = {
 
 
 def _client() -> TestClient:
-    return TestClient(create_app())
+    return TestClient(create_app(run_in_background=False))
 
 
 def test_health_reports_demo_mode_without_key() -> None:
@@ -48,7 +48,9 @@ def test_create_run_returns_camel_case_run_detail() -> None:
         "audit",
     }
     assert {"providerMode", "revisionCount", "createdAt"} <= set(body["run"])
-    assert body["variants"][0]["copy"]["channel"] == "push"
+    assert body["run"]["status"] == "awaiting_approval"
+    assert body["variants"][-1]["copy"]["channel"] == "push"
+    assert "token" not in res.text.lower()
 
 
 def test_validation_errors_use_consistent_error_shape() -> None:

@@ -5,6 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter
 
 from app.domain.models import AppInfo, Health
+from app.rag.knowledge import get_retriever
 from app.settings import get_settings
 
 router = APIRouter()
@@ -22,6 +23,6 @@ async def info() -> AppInfo:
     return AppInfo(
         provider_mode="demo" if s.demo_mode else "openai",
         model=None if s.demo_mode else s.openai_model,
-        retrieval="bm25" if s.demo_mode else "hybrid",
-        persistence="postgres" if s.database_url else "memory",
+        retrieval=get_retriever().mode,
+        persistence="postgres" if s.database_url.strip() else "memory",
     )
