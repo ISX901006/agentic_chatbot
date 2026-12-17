@@ -1,0 +1,1329 @@
+{
+ "run": {
+  "id": "5b3719a0d787",
+  "goal": "Promote AirPods 5 to MRT commuters in Singapore for Chinese New Year.",
+  "controls": {
+   "channels": [
+    "email",
+    "instagram",
+    "push"
+   ],
+   "audience": "mrt-commuter",
+   "tone": "playful-premium"
+  },
+  "status": "published",
+  "providerMode": "demo",
+  "revisionCount": 1,
+  "createdAt": "2026-12-17T11:17:54.083784+00:00",
+  "updatedAt": "2026-12-17T11:17:54.152330+00:00",
+  "error": null
+ },
+ "steps": [
+  {
+   "id": "67d94a2ba5694b99954d4e473f7741f5",
+   "runId": "5b3719a0d787",
+   "name": "plan",
+   "agent": "Planner",
+   "attempt": 1,
+   "status": "succeeded",
+   "startedAt": "2026-12-17T11:17:54.087741+00:00",
+   "finishedAt": "2026-12-17T11:17:54.088172+00:00",
+   "durationMs": 0,
+   "input": {
+    "goal": "Promote AirPods 5 to MRT commuters in Singapore for Chinese New Year.",
+    "controls": {
+     "channels": [
+      "email",
+      "instagram",
+      "push"
+     ],
+     "audience": "mrt-commuter",
+     "tone": "playful-premium"
+    },
+    "promptVersion": "planner/v1"
+   },
+   "output": {
+    "tasks": [
+     "Clarify audience angle",
+     "Gather cited product facts",
+     "Draft channel copy",
+     "Check claims and channel rules",
+     "Estimate reach",
+     "Request human approval"
+    ],
+    "audienceAngle": "Reclaim a calmer ride: quieter MRT commutes without a sealed-in feel.",
+    "channelPlan": [
+     {
+      "channel": "email",
+      "objective": "Explain and convert",
+      "keyMessage": "Calmer everyday listening this Chinese New Year, grounded in cited product facts."
+     },
+     {
+      "channel": "instagram",
+      "objective": "Spark interest",
+      "keyMessage": "Calmer everyday listening this Chinese New Year, grounded in cited product facts."
+     },
+     {
+      "channel": "push",
+      "objective": "Prompt a timely visit",
+      "keyMessage": "Calmer everyday listening this Chinese New Year, grounded in cited product facts."
+     }
+    ],
+    "researchQueries": [
+     "mrt commuter persona needs",
+     "Chinese New Year seasonal campaign",
+     "noise cancellation open-fit design",
+     "email channel playbook rules",
+     "instagram channel playbook rules",
+     "push channel playbook rules"
+    ]
+   },
+   "error": null,
+   "toolCalls": [],
+   "validation": [
+    {
+     "layer": 1,
+     "name": "Schema",
+     "status": "pass",
+     "details": [
+      "Plan parsed and validated"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "544ba45911c44645bd309ffa7bd0ccb7",
+   "runId": "5b3719a0d787",
+   "name": "research",
+   "agent": "Researcher",
+   "attempt": 1,
+   "status": "succeeded",
+   "startedAt": "2026-12-17T11:17:54.089019+00:00",
+   "finishedAt": "2026-12-17T11:17:54.094569+00:00",
+   "durationMs": 5,
+   "input": {
+    "queries": [
+     "mrt commuter persona needs",
+     "Chinese New Year seasonal campaign",
+     "noise cancellation open-fit design",
+     "email channel playbook rules",
+     "instagram channel playbook rules",
+     "push channel playbook rules"
+    ],
+    "promptVersion": "researcher/v1"
+   },
+   "output": {
+    "citations": 16,
+    "keyFacts": 5,
+    "retrievalMode": "bm25",
+    "fallbackReason": "Demo Mode: BM25-only retrieval"
+   },
+   "error": null,
+   "toolCalls": [
+    {
+     "tool": "search_knowledge",
+     "permission": "read",
+     "input": {
+      "query": "AirPods 5 battery hours models price quick charge",
+      "category": "product",
+      "k": 6
+     },
+     "outputSummary": "6 hits (bm25): airpods5-features#battery-and-quick-charge, airpods5-specs#quick-charge, airpods5-specs#battery, airpods5-specs#models-and-price, airpods5-specs#case-differences, airpods5-product#two-ways-to-buy",
+     "durationMs": 1
+    },
+    {
+     "tool": "search_knowledge",
+     "permission": "read",
+     "input": {
+      "query": "mrt commuter persona needs",
+      "k": 3
+     },
+     "outputSummary": "3 hits (bm25): audience-personas-sg#mrt-commuter, audience-personas-sg#overview, audience-personas-sg#student",
+     "durationMs": 1
+    },
+    {
+     "tool": "search_knowledge",
+     "permission": "read",
+     "input": {
+      "query": "Chinese New Year seasonal campaign",
+      "k": 3
+     },
+     "outputSummary": "3 hits (bm25): seasonal-campaigns#chinese-new-year, seasonal-campaigns#year-end-travel, seasonal-campaigns#back-to-school",
+     "durationMs": 1
+    },
+    {
+     "tool": "search_knowledge",
+     "permission": "read",
+     "input": {
+      "query": "noise cancellation open-fit design",
+      "k": 3
+     },
+     "outputSummary": "3 hits (bm25): faq-objections#is-noise-cancellation-as-strong-as-in-ear-models, faq-objections#will-they-fall-out-without-ear-tips, airpods5-features#active-noise-cancellation",
+     "durationMs": 0
+    },
+    {
+     "tool": "search_knowledge",
+     "permission": "read",
+     "input": {
+      "query": "email channel playbook rules",
+      "k": 3
+     },
+     "outputSummary": "3 hits (bm25): channel-playbooks#overview, channel-playbooks#all-channels, channel-playbooks#push-notification",
+     "durationMs": 0
+    },
+    {
+     "tool": "search_knowledge",
+     "permission": "read",
+     "input": {
+      "query": "instagram channel playbook rules",
+      "k": 3
+     },
+     "outputSummary": "3 hits (bm25): channel-playbooks#overview, channel-playbooks#all-channels, channel-playbooks#push-notification",
+     "durationMs": 0
+    },
+    {
+     "tool": "search_knowledge",
+     "permission": "read",
+     "input": {
+      "query": "push channel playbook rules",
+      "k": 3
+     },
+     "outputSummary": "3 hits (bm25): channel-playbooks#overview, channel-playbooks#push-notification, channel-playbooks#all-channels",
+     "durationMs": 0
+    },
+    {
+     "tool": "get_fact_table",
+     "permission": "read",
+     "input": {
+      "section": "models"
+     },
+     "outputSummary": "Fact table version 2026-12-16",
+     "durationMs": 0
+    }
+   ],
+   "validation": [
+    {
+     "layer": 1,
+     "name": "Schema",
+     "status": "pass",
+     "details": [
+      "ResearchNotes parsed and validated"
+     ]
+    },
+    {
+     "layer": 2,
+     "name": "Grounding",
+     "status": "pass",
+     "details": [
+      "5 key facts kept, 0 dropped for citing chunks outside the evidence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e56a7bc54b554fd0b9a27e6e4142509b",
+   "runId": "5b3719a0d787",
+   "name": "draft",
+   "agent": "Copywriter",
+   "attempt": 1,
+   "status": "succeeded",
+   "startedAt": "2026-12-17T11:17:54.096959+00:00",
+   "finishedAt": "2026-12-17T11:17:54.098273+00:00",
+   "durationMs": 1,
+   "input": {
+    "channels": [
+     "email",
+     "instagram",
+     "push"
+    ],
+    "attempt": 1,
+    "feedback": {},
+    "promptVersion": "copywriter/v1"
+   },
+   "output": {
+    "variants": [
+     {
+      "id": "006f91cbdfec",
+      "runId": "5b3719a0d787",
+      "channel": "email",
+      "revision": 1,
+      "copy": {
+       "channel": "email",
+       "subject": "A calmer commute this Chinese New Year",
+       "preheader": "Quiet when you want it, aware when you need it.",
+       "headline": "Make room for calm this Chinese New Year",
+       "body": "AirPods 5 pairs Active Noise Cancellation with an open-fit, tipless design.\n\nWith the Wireless Charging Case model you get up to 5 hours of listening with ANC on and up to 22 hours with the case.\n\nShort on time? 5 minutes in the case gives about 1 hour of listening.\n\nThe USB-C Charging Case model is US$129.\n\nThe Wireless Charging Case model is US$149.",
+       "cta": "Explore AirPods 5"
+      },
+      "claims": [
+       {
+        "text": "up to 5 hours of listening with ANC on and up to 22 hours with the case (Wireless Charging Case model)",
+        "citations": [
+         "airpods5-specs#battery"
+        ]
+       },
+       {
+        "text": "5 minutes in the case gives about 1 hour of listening",
+        "citations": [
+         "airpods5-specs#quick-charge"
+        ]
+       },
+       {
+        "text": "USB-C Charging Case model is US$129; Wireless Charging Case model is US$149",
+        "citations": [
+         "airpods5-specs#models-and-price"
+        ]
+       }
+      ],
+      "complianceScore": 0,
+      "status": "failed",
+      "violations": [],
+      "judge": null,
+      "validation": []
+     },
+     {
+      "id": "305189dede50",
+      "runId": "5b3719a0d787",
+      "channel": "instagram",
+      "revision": 1,
+      "copy": {
+       "channel": "instagram",
+       "caption": "The best AirPods ever for your commute.\nActive Noise Cancellation meets an open-fit design, so the train hum fades while you stay comfortable. Up to 5 hours of listening with ANC on (Wireless Charging Case model).",
+       "hashtags": [
+        "#AirPods5",
+        "#CommuteCalm",
+        "#NewYearNewSound"
+       ],
+       "altText": "Illustration of open-fit earbuds and a charging case beside a train window",
+       "cta": "Tap to explore"
+      },
+      "claims": [
+       {
+        "text": "Up to 5 hours of listening with ANC on (Wireless Charging Case model)",
+        "citations": [
+         "airpods5-specs#battery"
+        ]
+       }
+      ],
+      "complianceScore": 0,
+      "status": "failed",
+      "violations": [],
+      "judge": null,
+      "validation": []
+     },
+     {
+      "id": "2ae45f347c58",
+      "runId": "5b3719a0d787",
+      "channel": "push",
+      "revision": 1,
+      "copy": {
+       "channel": "push",
+       "title": "Quiet the commute",
+       "body": "Up to 5 hours with ANC on (Wireless Charging Case model). See AirPods 5.",
+       "cta": "Open"
+      },
+      "claims": [
+       {
+        "text": "Up to 5 hours with ANC on (Wireless Charging Case model)",
+        "citations": [
+         "airpods5-specs#battery"
+        ]
+       }
+      ],
+      "complianceScore": 0,
+      "status": "failed",
+      "violations": [],
+      "judge": null,
+      "validation": []
+     }
+    ]
+   },
+   "error": null,
+   "toolCalls": [],
+   "validation": [
+    {
+     "layer": 1,
+     "name": "Schema",
+     "status": "pass",
+     "details": [
+      "CopyDraft parsed and validated"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e0e4467c21ba4b2780ac41e69070837f",
+   "runId": "5b3719a0d787",
+   "name": "guard",
+   "agent": "Brand Guardian",
+   "attempt": 1,
+   "status": "succeeded",
+   "startedAt": "2026-12-17T11:17:54.100839+00:00",
+   "finishedAt": "2026-12-17T11:17:54.103937+00:00",
+   "durationMs": 3,
+   "input": {
+    "variants": [
+     "006f91cbdfec",
+     "305189dede50",
+     "2ae45f347c58"
+    ],
+    "promptVersion": "judge/v1"
+   },
+   "output": {
+    "failing": [
+     "instagram"
+    ],
+    "scores": {
+     "email": 100,
+     "instagram": 70,
+     "push": 100
+    }
+   },
+   "error": null,
+   "toolCalls": [],
+   "validation": [
+    {
+     "layer": 1,
+     "name": "Schema",
+     "status": "pass",
+     "details": [
+      "JudgeReport parsed and validated"
+     ]
+    },
+    {
+     "layer": 2,
+     "name": "Grounding",
+     "status": "pass",
+     "details": [
+      "email: All checks passed",
+      "instagram: All checks passed",
+      "push: All checks passed"
+     ]
+    },
+    {
+     "layer": 3,
+     "name": "Facts, banned claims and channel rules",
+     "status": "fail",
+     "details": [
+      "email: All checks passed",
+      "instagram: unsupported_superlative: Unsupported superlative",
+      "push: All checks passed"
+     ]
+    },
+    {
+     "layer": 4,
+     "name": "LLM judge",
+     "status": "pass",
+     "details": [
+      "email: Average 4.17 (threshold 3.5)",
+      "instagram: Skipped: hard failure in layers 1-3",
+      "push: Average 4.17 (threshold 3.5)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6b7354ad2002422a8e5277ae7e2c5a49",
+   "runId": "5b3719a0d787",
+   "name": "draft",
+   "agent": "Copywriter",
+   "attempt": 2,
+   "status": "succeeded",
+   "startedAt": "2026-12-17T11:17:54.108490+00:00",
+   "finishedAt": "2026-12-17T11:17:54.110101+00:00",
+   "durationMs": 1,
+   "input": {
+    "channels": [
+     "instagram"
+    ],
+    "attempt": 2,
+    "feedback": {
+     "instagram": [
+      "unsupported_superlative: Unsupported superlative"
+     ]
+    },
+    "promptVersion": "copywriter/v1"
+   },
+   "output": {
+    "variants": [
+     {
+      "id": "3b8773c93a19",
+      "runId": "5b3719a0d787",
+      "channel": "instagram",
+      "revision": 2,
+      "copy": {
+       "channel": "instagram",
+       "caption": "Quieter rides, brighter starts.\nActive Noise Cancellation meets an open-fit design, so the train hum fades while you stay comfortable. Up to 5 hours of listening with ANC on (Wireless Charging Case model).",
+       "hashtags": [
+        "#AirPods5",
+        "#CommuteCalm",
+        "#NewYearNewSound"
+       ],
+       "altText": "Illustration of open-fit earbuds and a charging case beside a train window",
+       "cta": "Tap to explore"
+      },
+      "claims": [
+       {
+        "text": "Up to 5 hours of listening with ANC on (Wireless Charging Case model)",
+        "citations": [
+         "airpods5-specs#battery"
+        ]
+       }
+      ],
+      "complianceScore": 0,
+      "status": "failed",
+      "violations": [],
+      "judge": null,
+      "validation": []
+     }
+    ]
+   },
+   "error": null,
+   "toolCalls": [],
+   "validation": [
+    {
+     "layer": 1,
+     "name": "Schema",
+     "status": "pass",
+     "details": [
+      "CopyDraft parsed and validated"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a284cca5e1554e278bec49dc34f8e628",
+   "runId": "5b3719a0d787",
+   "name": "guard",
+   "agent": "Brand Guardian",
+   "attempt": 2,
+   "status": "succeeded",
+   "startedAt": "2026-12-17T11:17:54.112848+00:00",
+   "finishedAt": "2026-12-17T11:17:54.115747+00:00",
+   "durationMs": 2,
+   "input": {
+    "variants": [
+     "3b8773c93a19"
+    ],
+    "promptVersion": "judge/v1"
+   },
+   "output": {
+    "failing": [],
+    "scores": {
+     "instagram": 100
+    }
+   },
+   "error": null,
+   "toolCalls": [],
+   "validation": [
+    {
+     "layer": 1,
+     "name": "Schema",
+     "status": "pass",
+     "details": [
+      "JudgeReport parsed and validated"
+     ]
+    },
+    {
+     "layer": 2,
+     "name": "Grounding",
+     "status": "pass",
+     "details": [
+      "instagram: All checks passed"
+     ]
+    },
+    {
+     "layer": 3,
+     "name": "Facts, banned claims and channel rules",
+     "status": "pass",
+     "details": [
+      "instagram: All checks passed"
+     ]
+    },
+    {
+     "layer": 4,
+     "name": "LLM judge",
+     "status": "pass",
+     "details": [
+      "instagram: Average 4.17 (threshold 3.5)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fb8543e81c7c40518f9354431852d536",
+   "runId": "5b3719a0d787",
+   "name": "estimate",
+   "agent": "Analyst",
+   "attempt": 1,
+   "status": "succeeded",
+   "startedAt": "2026-12-17T11:17:54.119487+00:00",
+   "finishedAt": "2026-12-17T11:17:54.122410+00:00",
+   "durationMs": 2,
+   "input": {
+    "channels": [
+     "email",
+     "instagram",
+     "push"
+    ]
+   },
+   "output": {
+    "label": "Planning estimate (assumption-based, not a forecast)",
+    "channels": [
+     {
+      "channel": "email",
+      "reach": 5000,
+      "mediaCostUsd": 0.0,
+      "formula": "20000 x 0.25 = 5000"
+     },
+     {
+      "channel": "instagram",
+      "reach": 100000,
+      "mediaCostUsd": 1500.0,
+      "formula": "1500 / 6 x 1000 / 2.5 = 100000"
+     },
+     {
+      "channel": "push",
+      "reach": 2400,
+      "mediaCostUsd": 0.0,
+      "formula": "30000 x 0.08 = 2400"
+     }
+    ],
+    "totalReach": 107400,
+    "totalMediaCostUsd": 1500.0,
+    "costPerThousandReachedUsd": 13.97,
+    "assumptions": [
+     "Email: 20,000 opted-in subscribers x 25% open rate, owned channel (US$0 media).",
+     "Instagram: US$1,500 paid budget at US$6 CPM, average frequency 2.5.",
+     "Push: 30,000 opted-in app users x 8% open rate, owned channel (US$0 media)."
+    ],
+    "caveat": "Illustrative assumptions for planning only; no real campaign data was used."
+   },
+   "error": null,
+   "toolCalls": [],
+   "validation": []
+  },
+  {
+   "id": "5b3719a0d787-approval",
+   "runId": "5b3719a0d787",
+   "name": "approval",
+   "agent": "Human reviewer",
+   "attempt": 1,
+   "status": "succeeded",
+   "startedAt": "2026-12-17T11:17:54.125552+00:00",
+   "finishedAt": "2026-12-17T11:17:54.142258+00:00",
+   "durationMs": null,
+   "input": {
+    "note": "Ready"
+   },
+   "output": {
+    "decision": "approved"
+   },
+   "error": null,
+   "toolCalls": [],
+   "validation": []
+  },
+  {
+   "id": "f306df9893ad43b88bc68546946e27d5",
+   "runId": "5b3719a0d787",
+   "name": "publish",
+   "agent": "Publisher",
+   "attempt": 1,
+   "status": "succeeded",
+   "startedAt": "2026-12-17T11:17:54.145622+00:00",
+   "finishedAt": "2026-12-17T11:17:54.154712+00:00",
+   "durationMs": 7,
+   "input": {
+    "simulated": true
+   },
+   "output": {
+    "result": "Simulated publish of 3 variant(s)"
+   },
+   "error": null,
+   "toolCalls": [
+    {
+     "tool": "publish_campaign",
+     "permission": "write",
+     "input": {
+      "run_id": "5b3719a0d787",
+      "variant_ids": [
+       "006f91cbdfec",
+       "2ae45f347c58",
+       "3b8773c93a19"
+      ]
+     },
+     "outputSummary": "Simulated publish of 3 variant(s)",
+     "durationMs": 3
+    }
+   ],
+   "validation": []
+  }
+ ],
+ "plan": {
+  "tasks": [
+   "Clarify audience angle",
+   "Gather cited product facts",
+   "Draft channel copy",
+   "Check claims and channel rules",
+   "Estimate reach",
+   "Request human approval"
+  ],
+  "audienceAngle": "Reclaim a calmer ride: quieter MRT commutes without a sealed-in feel.",
+  "channelPlan": [
+   {
+    "channel": "email",
+    "objective": "Explain and convert",
+    "keyMessage": "Calmer everyday listening this Chinese New Year, grounded in cited product facts."
+   },
+   {
+    "channel": "instagram",
+    "objective": "Spark interest",
+    "keyMessage": "Calmer everyday listening this Chinese New Year, grounded in cited product facts."
+   },
+   {
+    "channel": "push",
+    "objective": "Prompt a timely visit",
+    "keyMessage": "Calmer everyday listening this Chinese New Year, grounded in cited product facts."
+   }
+  ],
+  "researchQueries": [
+   "mrt commuter persona needs",
+   "Chinese New Year seasonal campaign",
+   "noise cancellation open-fit design",
+   "email channel playbook rules",
+   "instagram channel playbook rules",
+   "push channel playbook rules"
+  ]
+ },
+ "evidence": {
+  "queries": [
+   "AirPods 5 battery hours models price quick charge",
+   "mrt commuter persona needs",
+   "Chinese New Year seasonal campaign",
+   "noise cancellation open-fit design",
+   "email channel playbook rules",
+   "instagram channel playbook rules",
+   "push channel playbook rules"
+  ],
+  "citations": [
+   {
+    "chunkId": "airpods5-features#battery-and-quick-charge",
+    "docId": "airpods5-features",
+    "title": "AirPods 5 features, scenarios and limits - Battery and quick charge",
+    "category": "product",
+    "excerpt": "Scenario: a full workday commute plus gym. Limits: always say \"up to\", name the model for model-specific figures, and use 5 minutes in the case = about 1 hour.",
+    "sourceUrl": "https://support.apple.com/en-us/148760",
+    "keywordScore": 11.2243,
+    "semanticScore": null,
+    "fusedScore": 0.01639
+   },
+   {
+    "chunkId": "airpods5-specs#quick-charge",
+    "docId": "airpods5-specs",
+    "title": "AirPods 5 technical specifications - Quick charge",
+    "category": "product",
+    "excerpt": "5 minutes in the case gives about 1 hour of listening time.",
+    "sourceUrl": "https://support.apple.com/en-us/148760",
+    "keywordScore": 9.8831,
+    "semanticScore": null,
+    "fusedScore": 0.01613
+   },
+   {
+    "chunkId": "airpods5-specs#battery",
+    "docId": "airpods5-specs",
+    "title": "AirPods 5 technical specifications - Battery",
+    "category": "product",
+    "excerpt": "With Active Noise Cancellation (ANC) on: up to 4 hours of listening time on a single charge and up to 20 hours total with the case for the USB-C Charging Case model; up to 5 hours of listening and up to 22 hours total with the case for the Wireless Charging Case model. With ANC off: up to 6 hours of listening (USB-C model) and up to 7 hours (Wireless Charging Case model). Battery figures are always \"up to\" and depend on use. Never state a battery figure without naming the model when the figure differs by model.",
+    "sourceUrl": "https://support.apple.com/en-us/148760",
+    "keywordScore": 9.3783,
+    "semanticScore": null,
+    "fusedScore": 0.01587
+   },
+   {
+    "chunkId": "airpods5-specs#models-and-price",
+    "docId": "airpods5-specs",
+    "title": "AirPods 5 technical specifications - Models and price",
+    "category": "product",
+    "excerpt": "AirPods 5 launched in September 2026 in two models. AirPods 5 with USB-C Charging Case has a US list price of US$129. AirPods 5 with Wireless Charging Case has a US list price of US$149. Prices are US dollars only. Singapore pricing is not part of this knowledge base, so copy must not state SGD prices.",
+    "sourceUrl": "https://support.apple.com/en-us/148760",
+    "keywordScore": 6.6932,
+    "semanticScore": null,
+    "fusedScore": 0.01562
+   },
+   {
+    "chunkId": "airpods5-specs#case-differences",
+    "docId": "airpods5-specs",
+    "title": "AirPods 5 technical specifications - Case differences",
+    "category": "product",
+    "excerpt": "The Wireless Charging Case adds wireless charging, a Find My speaker in the case, and on-stem volume swipe, and has the longer battery figures above. The USB-C Charging Case charges over USB-C.",
+    "sourceUrl": "https://support.apple.com/en-us/148760",
+    "keywordScore": 4.4021,
+    "semanticScore": null,
+    "fusedScore": 0.01538
+   },
+   {
+    "chunkId": "airpods5-product#two-ways-to-buy",
+    "docId": "airpods5-product",
+    "title": "AirPods 5 product overview - Two ways to buy",
+    "category": "product",
+    "excerpt": "Choose the USB-C Charging Case model (US$129) or the Wireless Charging Case model (US$149). The wireless model adds wireless charging, a Find My case speaker, on-stem volume swipe and slightly longer battery life.",
+    "sourceUrl": "https://support.apple.com/en-us/148760",
+    "keywordScore": 4.0306,
+    "semanticScore": null,
+    "fusedScore": 0.01515
+   },
+   {
+    "chunkId": "audience-personas-sg#mrt-commuter",
+    "docId": "audience-personas-sg",
+    "title": "Singapore audience personas - MRT commuter",
+    "category": "audience",
+    "excerpt": "Daily trains and buses at peak hour, platform announcements, crowded carriages. Needs: noise control that still lets announcements through, comfort for 30-60 minute rides, battery that lasts the round trip. Angle: a calmer commute that is still aware of surroundings.",
+    "sourceUrl": "https://support.apple.com/en-us/148760",
+    "keywordScore": 9.6726,
+    "semanticScore": null,
+    "fusedScore": 0.01639
+   },
+   {
+    "chunkId": "audience-personas-sg#overview",
+    "docId": "audience-personas-sg",
+    "title": "Singapore audience personas - Overview",
+    "category": "audience",
+    "excerpt": "Assumptions: these personas are original, illustrative analysis (not market research or customer data). They describe situations and needs, not demographics, and must not be used to stereotype anyone by age, gender, race, nationality or income.",
+    "sourceUrl": "https://support.apple.com/en-us/148760",
+    "keywordScore": 5.3839,
+    "semanticScore": null,
+    "fusedScore": 0.01613
+   },
+   {
+    "chunkId": "audience-personas-sg#student",
+    "docId": "audience-personas-sg",
+    "title": "Singapore audience personas - Student",
+    "category": "audience",
+    "excerpt": "Lectures, library sessions, group projects, late-night revision. Needs: focus, clear calls for group work, value. Angle: focus when you need it, transparency when you do not. Respect budgets: mention both model prices honestly, never pressure.",
+    "sourceUrl": "https://support.apple.com/en-us/148760",
+    "keywordScore": 4.925,
+    "semanticScore": null,
+    "fusedScore": 0.01587
+   },
+   {
+    "chunkId": "seasonal-campaigns#chinese-new-year",
+    "docId": "seasonal-campaigns",
+    "title": "Seasonal campaign moments in Singapore - Chinese New Year",
+    "category": "seasonal",
+    "excerpt": "Themes: reunion, fresh starts, gifting, visiting relatives across the island. Tone: warm and celebratory, respectful of tradition. Avoid stereotypes and avoid implying everyone celebrates the same way. Gifting angle works well; never pressure with countdowns that are not real.",
+    "sourceUrl": "https://support.apple.com/en-us/148760",
+    "keywordScore": 12.0157,
+    "semanticScore": null,
+    "fusedScore": 0.01639
+   },
+   {
+    "chunkId": "seasonal-campaigns#year-end-travel",
+    "docId": "seasonal-campaigns",
+    "title": "Seasonal campaign moments in Singapore - Year-end travel",
+    "category": "seasonal",
+    "excerpt": "Themes: holidays, flights, family visits. Angle: calmer journeys, battery for long days, Live Translation with its availability caveat.",
+    "sourceUrl": "https://support.apple.com/en-us/148760",
+    "keywordScore": 7.853,
+    "semanticScore": null,
+    "fusedScore": 0.01613
+   },
+   {
+    "chunkId": "seasonal-campaigns#back-to-school",
+    "docId": "seasonal-campaigns",
+    "title": "Seasonal campaign moments in Singapore - Back to school",
+    "category": "seasonal",
+    "excerpt": "Themes: new semester, focus, organisation. Audience: students and parents choosing gifts. Keep value messaging honest by naming both price points.",
+    "sourceUrl": "https://support.apple.com/en-us/148760",
+    "keywordScore": 7.2067,
+    "semanticScore": null,
+    "fusedScore": 0.01587
+   },
+   {
+    "chunkId": "faq-objections#is-noise-cancellation-as-strong-as-in-ear-models",
+    "docId": "faq-objections",
+    "title": "FAQ and objection handling - Is noise cancellation as strong as in-ear models?",
+    "category": "faq",
+    "excerpt": "Open-fit ANC reduces noise but does not seal the ear. Do not compare strength numerically; recommend trying both.",
+    "sourceUrl": "https://support.apple.com/en-us/148760",
+    "keywordScore": 8.5057,
+    "semanticScore": null,
+    "fusedScore": 0.01639
+   },
+   {
+    "chunkId": "faq-objections#will-they-fall-out-without-ear-tips",
+    "docId": "faq-objections",
+    "title": "FAQ and objection handling - Will they fall out without ear tips?",
+    "category": "faq",
+    "excerpt": "They use an open-fit, tipless design. Fit varies by person; suggest trying them in store rather than promising a fit.",
+    "sourceUrl": "https://support.apple.com/en-us/148760",
+    "keywordScore": 7.2964,
+    "semanticScore": null,
+    "fusedScore": 0.01613
+   },
+   {
+    "chunkId": "airpods5-features#active-noise-cancellation",
+    "docId": "airpods5-features",
+    "title": "AirPods 5 features, scenarios and limits - Active Noise Cancellation",
+    "category": "product",
+    "excerpt": "Scenario: reducing train rumble on a crowded MRT ride so music or a podcast is easier to hear. Limits: open-fit ANC reduces noise, it does not remove all sound. Do not promise \"silence\" or \"total isolation\".",
+    "sourceUrl": "https://support.apple.com/en-us/148760",
+    "keywordScore": 7.2685,
+    "semanticScore": null,
+    "fusedScore": 0.01587
+   },
+   {
+    "chunkId": "channel-playbooks#overview",
+    "docId": "channel-playbooks",
+    "title": "Channel playbooks (email, Instagram, push) - Overview",
+    "category": "channel",
+    "excerpt": "Assumptions: channel guidance is original analysis for this prototype, not platform policy. Hard limits enforced in code (push body 90 characters, email subject 60 characters, Instagram hook line, CTA) are design choices of this prototype.",
+    "sourceUrl": "https://support.apple.com/en-us/148760",
+    "keywordScore": 8.245,
+    "semanticScore": null,
+    "fusedScore": 0.01639
+   }
+  ],
+  "keyFacts": [
+   {
+    "statement": "Wireless Charging Case model: up to 5 hours listening with ANC on, up to 22 hours with the case.",
+    "citations": [
+     "airpods5-specs#battery"
+    ]
+   },
+   {
+    "statement": "USB-C Charging Case model: up to 4 hours listening with ANC on, up to 20 hours with the case.",
+    "citations": [
+     "airpods5-specs#battery"
+    ]
+   },
+   {
+    "statement": "5 minutes in the case gives about 1 hour of listening.",
+    "citations": [
+     "airpods5-specs#quick-charge"
+    ]
+   },
+   {
+    "statement": "US list prices: US$129 (USB-C Charging Case), US$149 (Wireless Charging Case).",
+    "citations": [
+     "airpods5-specs#models-and-price"
+    ]
+   },
+   {
+    "statement": "Active Noise Cancellation in an open-fit, tipless design.",
+    "citations": [
+     "airpods5-features#active-noise-cancellation"
+    ]
+   }
+  ],
+  "retrievalMode": "bm25",
+  "fallbackReason": "Demo Mode: BM25-only retrieval"
+ },
+ "variants": [
+  {
+   "id": "006f91cbdfec",
+   "runId": "5b3719a0d787",
+   "channel": "email",
+   "revision": 1,
+   "copy": {
+    "channel": "email",
+    "subject": "A calmer commute this Chinese New Year",
+    "preheader": "Quiet when you want it, aware when you need it.",
+    "headline": "Make room for calm this Chinese New Year",
+    "body": "AirPods 5 pairs Active Noise Cancellation with an open-fit, tipless design.\n\nWith the Wireless Charging Case model you get up to 5 hours of listening with ANC on and up to 22 hours with the case.\n\nShort on time? 5 minutes in the case gives about 1 hour of listening.\n\nThe USB-C Charging Case model is US$129.\n\nThe Wireless Charging Case model is US$149.",
+    "cta": "Explore AirPods 5"
+   },
+   "claims": [
+    {
+     "text": "up to 5 hours of listening with ANC on and up to 22 hours with the case (Wireless Charging Case model)",
+     "citations": [
+      "airpods5-specs#battery"
+     ]
+    },
+    {
+     "text": "5 minutes in the case gives about 1 hour of listening",
+     "citations": [
+      "airpods5-specs#quick-charge"
+     ]
+    },
+    {
+     "text": "USB-C Charging Case model is US$129; Wireless Charging Case model is US$149",
+     "citations": [
+      "airpods5-specs#models-and-price"
+     ]
+    }
+   ],
+   "complianceScore": 100,
+   "status": "published",
+   "violations": [],
+   "judge": {
+    "brandVoice": 4.0,
+    "audienceFit": 4.0,
+    "clarity": 4.5,
+    "reasons": [
+     "Demo heuristic (no LLM): scores from length and tone rules only"
+    ]
+   },
+   "validation": [
+    {
+     "layer": 1,
+     "name": "Schema",
+     "status": "pass",
+     "details": [
+      "Structured output parsed and validated"
+     ]
+    },
+    {
+     "layer": 2,
+     "name": "Grounding",
+     "status": "pass",
+     "details": [
+      "All checks passed"
+     ]
+    },
+    {
+     "layer": 3,
+     "name": "Facts, banned claims and channel rules",
+     "status": "pass",
+     "details": [
+      "All checks passed"
+     ]
+    },
+    {
+     "layer": 4,
+     "name": "LLM judge",
+     "status": "pass",
+     "details": [
+      "Average 4.17 (threshold 3.5)"
+     ]
+    },
+    {
+     "layer": 5,
+     "name": "Human approval",
+     "status": "pass",
+     "details": [
+      "Approved by reviewer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "305189dede50",
+   "runId": "5b3719a0d787",
+   "channel": "instagram",
+   "revision": 1,
+   "copy": {
+    "channel": "instagram",
+    "caption": "The best AirPods ever for your commute.\nActive Noise Cancellation meets an open-fit design, so the train hum fades while you stay comfortable. Up to 5 hours of listening with ANC on (Wireless Charging Case model).",
+    "hashtags": [
+     "#AirPods5",
+     "#CommuteCalm",
+     "#NewYearNewSound"
+    ],
+    "altText": "Illustration of open-fit earbuds and a charging case beside a train window",
+    "cta": "Tap to explore"
+   },
+   "claims": [
+    {
+     "text": "Up to 5 hours of listening with ANC on (Wireless Charging Case model)",
+     "citations": [
+      "airpods5-specs#battery"
+     ]
+    }
+   ],
+   "complianceScore": 70,
+   "status": "failed",
+   "violations": [
+    {
+     "rule": "unsupported_superlative",
+     "severity": "hard",
+     "message": "Unsupported superlative",
+     "excerpt": "best AirPods ever"
+    }
+   ],
+   "judge": null,
+   "validation": [
+    {
+     "layer": 1,
+     "name": "Schema",
+     "status": "pass",
+     "details": [
+      "Structured output parsed and validated"
+     ]
+    },
+    {
+     "layer": 2,
+     "name": "Grounding",
+     "status": "pass",
+     "details": [
+      "All checks passed"
+     ]
+    },
+    {
+     "layer": 3,
+     "name": "Facts, banned claims and channel rules",
+     "status": "fail",
+     "details": [
+      "unsupported_superlative: Unsupported superlative"
+     ]
+    },
+    {
+     "layer": 4,
+     "name": "LLM judge",
+     "status": "skipped",
+     "details": [
+      "Skipped: hard failure in layers 1-3"
+     ]
+    },
+    {
+     "layer": 5,
+     "name": "Human approval",
+     "status": "skipped",
+     "details": [
+      "Awaiting reviewer decision"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2ae45f347c58",
+   "runId": "5b3719a0d787",
+   "channel": "push",
+   "revision": 1,
+   "copy": {
+    "channel": "push",
+    "title": "Quiet the commute",
+    "body": "Up to 5 hours with ANC on (Wireless Charging Case model). See AirPods 5.",
+    "cta": "Open"
+   },
+   "claims": [
+    {
+     "text": "Up to 5 hours with ANC on (Wireless Charging Case model)",
+     "citations": [
+      "airpods5-specs#battery"
+     ]
+    }
+   ],
+   "complianceScore": 100,
+   "status": "published",
+   "violations": [],
+   "judge": {
+    "brandVoice": 4.0,
+    "audienceFit": 4.0,
+    "clarity": 4.5,
+    "reasons": [
+     "Demo heuristic (no LLM): scores from length and tone rules only"
+    ]
+   },
+   "validation": [
+    {
+     "layer": 1,
+     "name": "Schema",
+     "status": "pass",
+     "details": [
+      "Structured output parsed and validated"
+     ]
+    },
+    {
+     "layer": 2,
+     "name": "Grounding",
+     "status": "pass",
+     "details": [
+      "All checks passed"
+     ]
+    },
+    {
+     "layer": 3,
+     "name": "Facts, banned claims and channel rules",
+     "status": "pass",
+     "details": [
+      "All checks passed"
+     ]
+    },
+    {
+     "layer": 4,
+     "name": "LLM judge",
+     "status": "pass",
+     "details": [
+      "Average 4.17 (threshold 3.5)"
+     ]
+    },
+    {
+     "layer": 5,
+     "name": "Human approval",
+     "status": "pass",
+     "details": [
+      "Approved by reviewer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3b8773c93a19",
+   "runId": "5b3719a0d787",
+   "channel": "instagram",
+   "revision": 2,
+   "copy": {
+    "channel": "instagram",
+    "caption": "Quieter rides, brighter starts.\nActive Noise Cancellation meets an open-fit design, so the train hum fades while you stay comfortable. Up to 5 hours of listening with ANC on (Wireless Charging Case model).",
+    "hashtags": [
+     "#AirPods5",
+     "#CommuteCalm",
+     "#NewYearNewSound"
+    ],
+    "altText": "Illustration of open-fit earbuds and a charging case beside a train window",
+    "cta": "Tap to explore"
+   },
+   "claims": [
+    {
+     "text": "Up to 5 hours of listening with ANC on (Wireless Charging Case model)",
+     "citations": [
+      "airpods5-specs#battery"
+     ]
+    }
+   ],
+   "complianceScore": 100,
+   "status": "published",
+   "violations": [],
+   "judge": {
+    "brandVoice": 4.0,
+    "audienceFit": 4.0,
+    "clarity": 4.5,
+    "reasons": [
+     "Demo heuristic (no LLM): scores from length and tone rules only"
+    ]
+   },
+   "validation": [
+    {
+     "layer": 1,
+     "name": "Schema",
+     "status": "pass",
+     "details": [
+      "Structured output parsed and validated"
+     ]
+    },
+    {
+     "layer": 2,
+     "name": "Grounding",
+     "status": "pass",
+     "details": [
+      "All checks passed"
+     ]
+    },
+    {
+     "layer": 3,
+     "name": "Facts, banned claims and channel rules",
+     "status": "pass",
+     "details": [
+      "All checks passed"
+     ]
+    },
+    {
+     "layer": 4,
+     "name": "LLM judge",
+     "status": "pass",
+     "details": [
+      "Average 4.17 (threshold 3.5)"
+     ]
+    },
+    {
+     "layer": 5,
+     "name": "Human approval",
+     "status": "pass",
+     "details": [
+      "Approved by reviewer"
+     ]
+    }
+   ]
+  }
+ ],
+ "estimate": {
+  "label": "Planning estimate (assumption-based, not a forecast)",
+  "channels": [
+   {
+    "channel": "email",
+    "reach": 5000,
+    "mediaCostUsd": 0.0,
+    "formula": "20000 x 0.25 = 5000"
+   },
+   {
+    "channel": "instagram",
+    "reach": 100000,
+    "mediaCostUsd": 1500.0,
+    "formula": "1500 / 6 x 1000 / 2.5 = 100000"
+   },
+   {
+    "channel": "push",
+    "reach": 2400,
+    "mediaCostUsd": 0.0,
+    "formula": "30000 x 0.08 = 2400"
+   }
+  ],
+  "totalReach": 107400,
+  "totalMediaCostUsd": 1500.0,
+  "costPerThousandReachedUsd": 13.97,
+  "assumptions": [
+   "Email: 20,000 opted-in subscribers x 25% open rate, owned channel (US$0 media).",
+   "Instagram: US$1,500 paid budget at US$6 CPM, average frequency 2.5.",
+   "Push: 30,000 opted-in app users x 8% open rate, owned channel (US$0 media)."
+  ],
+  "caveat": "Illustrative assumptions for planning only; no real campaign data was used."
+ },
+ "approval": {
+  "id": "fe48f7460fbf41c6a7086844d02a5bd4",
+  "runId": "5b3719a0d787",
+  "decision": "approved",
+  "actor": "demo-reviewer (unauthenticated)",
+  "reason": null,
+  "createdAt": "2026-12-17T11:17:54.135805+00:00"
+ },
+ "audit": [
+  {
+   "id": "03876d5674304173b6976e93a4dda0ea",
+   "runId": "5b3719a0d787",
+   "actor": "demo-marketer (unauthenticated)",
+   "action": "run.created",
+   "detail": "Brief submitted (69 chars), channels: email, instagram, push",
+   "createdAt": "2026-12-17T11:17:54.083871+00:00"
+  },
+  {
+   "id": "d396ddcd5544450ca51607f245e6952a",
+   "runId": "5b3719a0d787",
+   "actor": "Researcher",
+   "action": "tools.read",
+   "detail": "8 read-only tool calls; 16 chunks in evidence",
+   "createdAt": "2026-12-17T11:17:54.095057+00:00"
+  },
+  {
+   "id": "caad364cf78745c79cdacc8bccb3e111",
+   "runId": "5b3719a0d787",
+   "actor": "Brand Guardian",
+   "action": "guardian.hard_failure",
+   "detail": "Attempt 1: hard failures in instagram",
+   "createdAt": "2026-12-17T11:17:54.104862+00:00"
+  },
+  {
+   "id": "018121f57f83413f8d20885279afcd1e",
+   "runId": "5b3719a0d787",
+   "actor": "system",
+   "action": "run.awaiting_approval",
+   "detail": "Waiting for a human decision",
+   "createdAt": "2026-12-17T11:17:54.126121+00:00"
+  },
+  {
+   "id": "cc7e13dea68442dba9fdf2f50be5472b",
+   "runId": "5b3719a0d787",
+   "actor": "demo-reviewer (unauthenticated)",
+   "action": "approval.approved",
+   "detail": "Approved variants for simulated publish",
+   "createdAt": "2026-12-17T11:17:54.137986+00:00"
+  },
+  {
+   "id": "5b3719a0d787-publish",
+   "runId": "5b3719a0d787",
+   "actor": "system",
+   "action": "campaign.published",
+   "detail": "Simulated publish of 3 variant(s); no external send.",
+   "createdAt": "2026-12-17T11:17:54.149444+00:00"
+  }
+ ]
+}

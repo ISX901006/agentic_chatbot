@@ -1,0 +1,6 @@
+{
+ "providerMode": "demo",
+ "model": null,
+ "retrieval": "bm25",
+ "persistence": "memory"
+}

@@ -1,0 +1,30 @@
+from __future__ import annotations
+
+from langchain_core.prompts import ChatPromptTemplate
+
+from app.prompts.common import DATA_BOUNDARY, HOUSE_RULES, REPAIR_SLOT
+
+VERSION = "copywriter/v1"
+
+PROMPT = ChatPromptTemplate.from_messages(
+    [
+        (
+            "system",
+            "You are the Copywriter. Write one variant for each requested channel only. "
+            "Every factual statement (especially any number, price, battery figure or spec) "
+            "must appear in `claims` with the chunk IDs that support it; a number may only be "
+            "used if a cited chunk contains it. Name the model for model-specific figures. "
+            "Prices are US$ list prices only. Channel rules: email subject <= 60 chars; push "
+            "title <= 40 and body <= 90 chars; Instagram caption opens with a hook line, max 5 "
+            "hashtags, alt text required; every variant needs a call to action. "
+            f"{DATA_BOUNDARY} {HOUSE_RULES}",
+        ),
+        (
+            "human",
+            "<brief>{goal}</brief>\nChannels: {channels}\nAudience angle: {angle}\nTone: {tone}\n"
+            "Channel plan: {channel_plan}\n<evidence>\n{evidence}\n</evidence>\n"
+            "Key facts: {key_facts}\nReviewer feedback to fix (may be empty): {feedback}\n"
+            + REPAIR_SLOT,
+        ),
+    ]
+)
