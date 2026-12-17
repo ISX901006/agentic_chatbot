@@ -5,6 +5,7 @@ category: brand
 source: Self-authored voice guide for this prototype (not an official style guide)
 sourceUrl: https://support.apple.com/en-us/148760
 updatedAt: 2026-12-16
+verification: "Facts cross-checked against the brief-supplied verified data (Apple Support 148760, MacRumors). Live re-fetch on 2026-12-17 was blocked by the build sandbox network; see docs/decisions/ADR-005."
 ---
 
 # Brand voice
