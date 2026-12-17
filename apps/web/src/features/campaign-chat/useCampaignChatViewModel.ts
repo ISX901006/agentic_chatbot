@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useReducer, useState } from "react";
 import { isActiveStatus } from "@/lib/contracts/campaign";
+import type { ChannelCopy } from "@/lib/contracts/copy";
 import type { RunDetail } from "@/lib/contracts/run";
 import { composerReducer, initialComposerState, validateComposer } from "./composer-state";
 import { buildStreamItems, liveStatusText } from "./stream";
@@ -36,7 +37,22 @@ export function useCampaignChatViewModel() {
     if (detail) commands.create.mutate({ goal: detail.run.goal, controls: detail.run.controls });
   }, [detail, commands.create]);
 
+  /** Save a reviewer edit; resolves true when the server stored and re-checked it. */
+  const editVariant = useCallback(
+    async (variantId: string, copy: ChannelCopy) => {
+      if (!selectedRunId) return false;
+      try {
+        await commands.edit.mutateAsync({ runId: selectedRunId, variantId, copy });
+        return true;
+      } catch {
+        return false; // surfaced through `error`
+      }
+    },
+    [selectedRunId, commands.edit],
+  );
+
   const mutationError =
+    commands.edit.error ??
     commands.create.error ??
     commands.approve.error ??
     commands.reject.error ??
@@ -57,6 +73,7 @@ export function useCampaignChatViewModel() {
     dispatch,
     error: mutationError ? mutationError.message : null,
     deciding: commands.approve.isPending || commands.reject.isPending,
+    savingEdit: commands.edit.isPending,
     actions: {
       submit,
       regenerate,
@@ -66,6 +83,7 @@ export function useCampaignChatViewModel() {
       approve: () => selectedRunId && commands.approve.mutate(selectedRunId),
       reject: (reason: string) =>
         selectedRunId && commands.reject.mutate({ id: selectedRunId, reason }),
+      editVariant,
     },
   };
 }

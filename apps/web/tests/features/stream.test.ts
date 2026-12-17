@@ -24,6 +24,30 @@ describe("buildStreamItems", () => {
     expect(item && item.kind === "approval" && item.canApprove).toBe(false);
   });
 
+  it("a failing reviewer edit (newest version) blocks approval; editing stays open", () => {
+    const push = fixtureRunDetail.variants.find((v) => v.channel === "push")!;
+    const edited: RunDetail = {
+      ...fixtureRunDetail,
+      variants: [
+        ...fixtureRunDetail.variants,
+        { ...push, id: "edit-1", revision: push.revision + 1, status: "failed", editedBy: "r" },
+      ],
+    };
+    const items = buildStreamItems(edited);
+    const variants = items.find((i) => i.kind === "variants");
+    expect(
+      variants && variants.kind === "variants" && variants.variants.map((v) => v.id),
+    ).toContain("edit-1");
+    expect(variants && variants.kind === "variants" && variants.editable).toBe(true);
+    const approval = items.find((i) => i.kind === "approval");
+    expect(approval && approval.kind === "approval" && approval.canApprove).toBe(false);
+  });
+
+  it("variants are read-only once a decision is made", () => {
+    const item = buildStreamItems(withStatus("published")).find((i) => i.kind === "variants");
+    expect(item && item.kind === "variants" && item.editable).toBe(false);
+  });
+
   it("blocks approval when escalated", () => {
     const item = buildStreamItems(withStatus("escalated")).find((i) => i.kind === "approval");
     expect(item && item.kind === "approval" && item.canApprove).toBe(false);

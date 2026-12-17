@@ -29,6 +29,7 @@ function fakeClient(over: Partial<ApiClient> = {}): ApiClient {
     approveRun: vi.fn(async () => withStatus("published")),
     rejectRun: vi.fn(async () => withStatus("rejected")),
     cancelRun: vi.fn(async () => withStatus("cancelled")),
+    editVariant: vi.fn(async () => withStatus("awaiting_approval")),
     ...over,
   };
 }

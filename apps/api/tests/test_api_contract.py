@@ -77,3 +77,17 @@ def test_cors_allows_only_configured_origin() -> None:
     )
     assert ok.headers.get("access-control-allow-origin") == "http://localhost:3000"
     assert "access-control-allow-origin" not in bad.headers
+
+
+def test_cors_preflight_allows_put_for_reviewer_edits_but_not_delete() -> None:
+    client = TestClient(create_app(run_in_background=False))
+    origin = {"Origin": "http://localhost:3000"}
+    put = client.options(
+        "/api/runs/x/variants/y", headers={**origin, "Access-Control-Request-Method": "PUT"}
+    )
+    assert put.status_code == 200
+    assert "PUT" in put.headers["access-control-allow-methods"]
+    delete = client.options(
+        "/api/runs/x", headers={**origin, "Access-Control-Request-Method": "DELETE"}
+    )
+    assert delete.status_code == 400

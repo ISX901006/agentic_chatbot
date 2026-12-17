@@ -19,6 +19,7 @@ export const fixtureApiClient: ApiClient = {
     },
   ],
   getRun: async () => fixtureRunDetail,
+  editVariant: async () => fixtureRunDetail,
   createRun: async () => fixtureRunDetail,
   approveRun: async () => ({
     ...fixtureRunDetail,

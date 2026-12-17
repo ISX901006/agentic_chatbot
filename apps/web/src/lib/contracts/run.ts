@@ -87,6 +87,9 @@ export const variantSchema = z.object({
   violations: z.array(violationSchema),
   judge: judgeScoreSchema.nullable(),
   validation: z.array(validationLayerSchema),
+  /** Set when a human reviewer edited this version. */
+  editedBy: z.string().nullish(),
+  editedAt: z.string().nullish(),
 });
 export type Variant = z.infer<typeof variantSchema>;
 

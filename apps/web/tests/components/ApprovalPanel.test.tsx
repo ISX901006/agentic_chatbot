@@ -28,7 +28,7 @@ describe("ApprovalPanel", () => {
   it("disables approve when escalated and explains why", () => {
     setup({ escalated: true });
     expect(screen.getByRole("button", { name: /approve and publish/i })).toBeDisabled();
-    expect(screen.getByText(/fail hard checks after 2 revisions/i)).toBeInTheDocument();
+    expect(screen.getByText(/fail hard checks, so approval is blocked/i)).toBeInTheDocument();
   });
 
   it("disables approve when a variant failed checks", () => {

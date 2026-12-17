@@ -38,7 +38,7 @@ export function ApprovalPanel(props: ApprovalPanelProps) {
       <CardContent className="flex flex-col gap-3 text-sm">
         <p className="text-muted-foreground">
           {props.escalated
-            ? "Drafts still fail hard checks after 2 revisions, so approval is blocked. Reject with a reason or regenerate."
+            ? "Some drafts fail hard checks, so approval is blocked. Edit the copy to fix the findings, reject with a reason, or regenerate."
             : "AI drafted these variants; you decide. Approving issues a one-time approval token and runs the simulated publish."}
         </p>
         {rejecting ? (

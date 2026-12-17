@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from pydantic.alias_generators import to_camel
 
 BRIEF_MIN_CHARS = 20
@@ -231,6 +231,26 @@ class Variant(CamelModel):
     violations: list[Violation]
     judge: JudgeScore | None
     validation: list[ValidationLayerResult]
+    # Set when a human reviewer edited this version (actor, ISO timestamp).
+    edited_by: str | None = None
+    edited_at: str | None = None
+
+
+EDIT_MAX_CHARS = 4000
+
+
+class EditVariantInput(CamelModel):
+    """A reviewer's edit: the full copy for the variant's channel."""
+
+    copy_: ChannelCopy = Field(alias="copy")
+
+    @model_validator(mode="after")
+    def _size_cap(self) -> EditVariantInput:
+        fields = self.copy_.model_dump(exclude={"channel"}).values()
+        total = sum(len(" ".join(f)) if isinstance(f, list) else len(f) for f in fields)
+        if total > EDIT_MAX_CHARS:
+            raise ValueError(f"Edited copy is too long (max {EDIT_MAX_CHARS} characters)")
+        return self
 
 
 class Approval(CamelModel):

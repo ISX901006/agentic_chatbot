@@ -1,35 +1,66 @@
-import { AlertTriangle, ShieldCheck, ShieldX, Sparkles } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { AlertTriangle, Pencil, ShieldCheck, ShieldX, Sparkles, UserPen } from "lucide-react";
 import { CHANNEL_LABELS } from "@/lib/contracts/campaign";
+import type { ChannelCopy } from "@/lib/contracts/copy";
 import { judgeAverage, type Citation, type JudgeScore } from "@/lib/contracts/plan";
 import type { Variant } from "@/lib/contracts/run";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ChannelPreview } from "./ChannelPreview";
 import { CitationList } from "./CitationList";
 import { ValidationLayers } from "./ValidationLayers";
+import { VariantEditor } from "./VariantEditor";
 
-interface Props {
+export interface VariantCardProps {
   variant: Variant;
   citations: Citation[];
+  /** True while the run waits at the human gate: the copy can be edited. */
+  editable?: boolean;
+  saving?: boolean;
+  onSave?: (variantId: string, copy: ChannelCopy) => Promise<boolean>;
 }
 
 /** One channel variant: preview, compliance verdict, judge scores, cited claims, violations. */
-export function VariantCard({ variant, citations }: Props) {
+export function VariantCard({ variant, citations, editable, saving, onSave }: VariantCardProps) {
+  const [editing, setEditing] = useState(false);
   const cited = citations.filter((c) =>
     variant.claims.some((cl) => cl.citations.includes(c.chunkId)),
   );
+  const canEdit = Boolean(editable && onSave);
   return (
     <Card data-testid={`variant-${variant.channel}`}>
       <CardHeader className="flex-wrap">
         <h3 className="text-sm font-semibold">{CHANNEL_LABELS[variant.channel]}</h3>
-        <Badge variant="accent">
-          <Sparkles aria-hidden /> AI-generated draft
-        </Badge>
+        <OriginBadge variant={variant} />
         {variant.revision > 1 && <Badge>Revision {variant.revision - 1}</Badge>}
         <ComplianceBadge variant={variant} />
+        {canEdit && !editing && (
+          <Button
+            size="sm"
+            variant="outline"
+            className="ml-auto"
+            onClick={() => setEditing(true)}
+            aria-label={`Edit ${CHANNEL_LABELS[variant.channel]} copy`}
+          >
+            <Pencil aria-hidden /> Edit
+          </Button>
+        )}
       </CardHeader>
       <CardContent className="grid items-start gap-4 md:grid-cols-2">
-        <ChannelPreview copy={variant.copy} />
+        {editing && onSave ? (
+          <VariantEditor
+            variantId={variant.id}
+            copy={variant.copy}
+            saving={Boolean(saving)}
+            onSave={(copy) => onSave(variant.id, copy)}
+            onClose={() => setEditing(false)}
+          />
+        ) : (
+          <ChannelPreview copy={variant.copy} />
+        )}
         <div className="flex flex-col gap-3 text-sm">
           {variant.judge && <JudgeScores judge={variant.judge} />}
           <ClaimList variant={variant} />
@@ -39,6 +70,20 @@ export function VariantCard({ variant, citations }: Props) {
         </div>
       </CardContent>
     </Card>
+  );
+}
+
+function OriginBadge({ variant }: { variant: Variant }) {
+  if (variant.editedBy)
+    return (
+      <Badge variant="warning" title={variant.editedAt ?? undefined}>
+        <UserPen aria-hidden /> Edited by reviewer
+      </Badge>
+    );
+  return (
+    <Badge variant="accent">
+      <Sparkles aria-hidden /> AI-generated draft
+    </Badge>
   );
 }
 

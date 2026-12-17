@@ -131,6 +131,8 @@ function MainPanel({ vm }: { vm: CampaignChatViewModel }) {
       detail={vm.detail}
       items={vm.streamItems}
       deciding={vm.deciding}
+      savingEdit={vm.savingEdit}
+      onEditVariant={vm.actions.editVariant}
       onApprove={vm.actions.approve}
       onReject={vm.actions.reject}
       onRegenerate={vm.actions.regenerate}

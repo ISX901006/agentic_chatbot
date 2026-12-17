@@ -38,3 +38,8 @@ export type EmailCopy = z.infer<typeof emailCopySchema>;
 export type InstagramCopy = z.infer<typeof instagramCopySchema>;
 export type PushCopy = z.infer<typeof pushCopySchema>;
 export type ChannelCopy = z.infer<typeof channelCopySchema>;
+
+/** Request body for a reviewer edit (PUT /api/runs/:id/variants/:variantId). */
+export const EDIT_MAX_CHARS = 4000;
+export const editVariantInputSchema = z.object({ copy: channelCopySchema });
+export type EditVariantInput = z.infer<typeof editVariantInputSchema>;

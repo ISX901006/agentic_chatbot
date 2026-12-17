@@ -1,4 +1,5 @@
 import { RefreshCw, UserRound } from "lucide-react";
+import type { ChannelCopy } from "@/lib/contracts/copy";
 import type { RunDetail } from "@/lib/contracts/run";
 import type { StreamItem } from "@/features/campaign-chat/stream";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,8 @@ export interface MessageStreamProps {
   detail: RunDetail;
   items: StreamItem[];
   deciding: boolean;
+  savingEdit: boolean;
+  onEditVariant: (variantId: string, copy: ChannelCopy) => Promise<boolean>;
   onApprove: () => void;
   onReject: (reason: string) => void;
   onRegenerate: () => void;
@@ -39,14 +42,8 @@ export function MessageStream(props: MessageStreamProps) {
   );
 }
 
-function StreamItemView({
-  item,
-  detail,
-  deciding,
-  onApprove,
-  onReject,
-  onRegenerate,
-}: MessageStreamProps & { item: StreamItem }) {
+function StreamItemView(props: MessageStreamProps & { item: StreamItem }) {
+  const { item, detail, deciding, onApprove, onReject, onRegenerate } = props;
   const citations = detail.evidence?.citations ?? [];
   switch (item.kind) {
     case "brief":
@@ -62,7 +59,14 @@ function StreamItemView({
       return (
         <section aria-label="Copy variants" className="flex flex-col gap-3">
           {item.variants.map((v) => (
-            <VariantCard key={v.id} variant={v} citations={citations} />
+            <VariantCard
+              key={v.id}
+              variant={v}
+              citations={citations}
+              editable={item.editable}
+              saving={props.savingEdit}
+              onSave={props.onEditVariant}
+            />
           ))}
           <EstimateLine detail={detail} />
         </section>
