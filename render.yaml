@@ -16,6 +16,8 @@ services:
         sync: false
       - key: OPENAI_MODEL
         sync: false
+      - key: OPENAI_TEMPERATURE
+        sync: false
       - key: OPENAI_EMBEDDING_MODEL
         value: text-embedding-3-small
       - key: DATABASE_URL

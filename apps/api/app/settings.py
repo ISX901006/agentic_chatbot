@@ -9,7 +9,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import SecretStr
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 API_ROOT = Path(__file__).resolve().parent.parent
@@ -22,12 +22,18 @@ class Settings(BaseSettings):
     openai_api_key: SecretStr = SecretStr("")
     openai_model: str = ""
     openai_embedding_model: str = "text-embedding-3-small"
+    openai_temperature: float | None = None
     database_url: str = ""
     cors_origins: str = "http://localhost:3000"
     knowledge_dir: Path = REPO_ROOT / "knowledge"
     rate_limit_per_minute: int = 5
     demo_latency_ms: int = 700
     step_timeout_s: float = 60.0
+
+    @field_validator("openai_temperature", mode="before")
+    @classmethod
+    def _blank_is_unset(cls, value: object) -> object:
+        return None if isinstance(value, str) and not value.strip() else value
 
     @property
     def demo_mode(self) -> bool:
