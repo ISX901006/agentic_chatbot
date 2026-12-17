@@ -1,4 +1,5 @@
 import type { RunDetail, RunStep, Variant } from "@/domain/run";
+import { latestByChannel } from "@/domain/variants";
 
 /**
  * Presentation mapping: turns the RunDetail read model into an ordered list of
@@ -12,14 +13,7 @@ export type StreamItem =
   | { kind: "summary"; key: string };
 
 /** Only the newest revision of each channel is offered for approval. */
-export function latestVariants(variants: Variant[]): Variant[] {
-  const byChannel = new Map<string, Variant>();
-  for (const v of variants) {
-    const current = byChannel.get(v.channel);
-    if (!current || v.revision > current.revision) byChannel.set(v.channel, v);
-  }
-  return [...byChannel.values()];
-}
+export const latestVariants = latestByChannel;
 
 const TERMINAL_DECISIONS = new Set(["published", "rejected"]);
 

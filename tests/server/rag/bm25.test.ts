@@ -10,8 +10,9 @@ const index = new Bm25Index([
 ]);
 
 describe("tokenize", () => {
-  it("lowercases, splits and drops stopwords", () => {
-    expect(tokenize("The Battery of AirPods 5 is IP57!")).toEqual(["battery", "airpods", "5", "ip57"]);
+  it("lowercases, splits, drops stopwords and stems plurals", () => {
+    expect(tokenize("The Battery of AirPods 5 is IP57!")).toEqual(["battery", "airpod", "5", "ip57"]);
+    expect(tokenize("announcements batteries class")).toEqual(["announcement", "battery", "class"]);
   });
 });
 
