@@ -5,7 +5,7 @@ import pytest
 from app.domain.compliance.banned import check_banned
 from app.domain.compliance.channel_rules import check_channel_rules
 from app.domain.compliance.grounding import check_grounding
-from app.domain.compliance.guardian_rules import compliance_score, judge_layer
+from app.domain.compliance.guardian_rules import check_variant, compliance_score, judge_layer
 from app.domain.models import (
     Claim,
     EmailCopy,
@@ -14,7 +14,7 @@ from app.domain.models import (
     PushCopy,
     Violation,
 )
-from tests.factories import BATTERY, PRICE, evidence
+from tests.factories import BATTERY, PRICE, evidence, facts
 
 
 @pytest.mark.parametrize(
@@ -102,3 +102,53 @@ def test_judge_below_threshold_is_soft_warning() -> None:
     result, extra = judge_layer(low, hard_failed=False)
     assert result.status == "warn"
     assert [v.severity for v in extra] == ["soft"]
+
+
+DISCLAIMER = "Unofficial concept prototype. Not affiliated with or endorsed by Apple."
+
+
+def _endorsement(text: str) -> list[str]:
+    return [v.severity for v in check_banned(text) if v.rule == "implied_endorsement"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        DISCLAIMER,
+        "This campaign is not affiliated with or endorsed by Apple.",
+        "Not endorsed by Apple.",
+        "This is an unofficial concept and is never endorsed by Apple.",
+    ],
+)
+def test_endorsement_disclaimers_and_negations_pass(text: str) -> None:
+    assert _endorsement(text) == []
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Endorsed by Apple.",
+        "The official Apple campaign for the new year.",
+        "Created in partnership with Apple.",
+        "Sponsored by Apple for your commute.",
+    ],
+)
+def test_positive_endorsement_claims_still_fail_hard(text: str) -> None:
+    assert _endorsement(text) == ["hard"]
+
+
+def test_disclaimer_does_not_hide_endorsement_claim_in_another_sentence() -> None:
+    assert _endorsement(f"{DISCLAIMER} The official Apple campaign is here.") == ["hard"]
+
+
+def test_copy_with_required_disclaimer_passes_layer_three() -> None:
+    copy = EmailCopy(
+        subject="A calmer commute",
+        preheader="Quiet when you want it.",
+        headline="Make room for calm",
+        cta="Explore AirPods 5",
+        body=f"Active Noise Cancellation in an open-fit design.\n\n{DISCLAIMER}",
+    )
+    report = check_variant(copy, [], evidence(BATTERY), facts())
+    assert report.violations == []
+    assert report.layers[2].status == "pass"

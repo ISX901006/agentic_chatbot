@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from app.domain.compliance.text import sentences
 from app.domain.models import Violation
 
 
@@ -20,6 +21,7 @@ class BannedRule:
     severity: str
     message: str
     pattern: re.Pattern[str]
+    negation_aware: bool = False  # skip disclaimers and negated matches ("not endorsed by")
 
 
 def _rx(*phrases: str) -> re.Pattern[str]:
@@ -103,7 +105,19 @@ BANNED_RULES: tuple[BannedRule, ...] = (
         "implied_endorsement",
         "hard",
         "Do not imply endorsement",
-        _rx(r"endorsed by", r"official partner", r"approved by apple", r"apple recommends"),
+        _rx(
+            r"endorsed by",
+            r"approved by apple",
+            r"apple[- ]approved",
+            r"sponsored by apple",
+            r"apple recommends",
+            r"official partner",
+            r"official apple",
+            r"apple'?s official",
+            r"in partnership with apple",
+            r"partnered with apple",
+        ),
+        negation_aware=True,
     ),
     BannedRule(
         "pii_solicitation",
@@ -142,10 +156,38 @@ BANNED_RULES: tuple[BannedRule, ...] = (
 )
 
 
+# A disclaimer sentence ("Unofficial ... not affiliated with or endorsed by Apple")
+# is required copy, not a claim; a negation shortly before a match also cancels it.
+DISCLAIMER = re.compile(
+    r"\b(?:unofficial|not affiliated|not endorsed|no affiliation|not sponsored|independent of)\b",
+    re.IGNORECASE,
+)
+NEGATION = re.compile(r"\b(?:not|never|no|nor|neither|without)\b", re.IGNORECASE)
+NEGATION_WINDOW_WORDS = 4
+
+
+def _negated(sentence: str, start: int) -> bool:
+    preceding = sentence[:start].split()[-NEGATION_WINDOW_WORDS:]
+    return NEGATION.search(" ".join(preceding)) is not None
+
+
+def _positive_match(rule: BannedRule, text: str) -> re.Match[str] | None:
+    """First match that is not inside a disclaimer sentence and not negated."""
+    if not rule.negation_aware:
+        return rule.pattern.search(text)
+    for sentence in sentences(text):
+        if DISCLAIMER.search(sentence):
+            continue
+        for m in rule.pattern.finditer(sentence):
+            if not _negated(sentence, m.start()):
+                return m
+    return None
+
+
 def check_banned(text: str) -> list[Violation]:
     out: list[Violation] = []
     for rule in BANNED_RULES:
-        m = rule.pattern.search(text)
+        m = _positive_match(rule, text)
         if m:
             severity = "hard" if rule.severity == "hard" else "soft"
             out.append(
