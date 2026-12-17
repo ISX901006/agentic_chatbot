@@ -28,7 +28,7 @@ No Apple marketing copy, logos or photography are used; illustrations are CSS/SV
 | **Application Architecture** | [`docs/architecture.md`](docs/architecture.md), [`apps/api/app/agents/graph.py`](apps/api/app/agents/graph.py) | MVVM on the frontend (View → ViewModel hook → typed API client); layered backend (router → service → LangGraph → agents → tools/RAG/providers → repositories); Mermaid diagrams and one fully traced request |
 | **Project Structure** | [Folder tree](#project-structure) · [`apps/web/eslint.config.mjs`](apps/web/eslint.config.mjs) | One responsibility per folder; boundaries **enforced in code** (ESLint `no-restricted-imports` / `no-restricted-globals`: Views cannot `fetch` or import the API client; contracts cannot import React) |
 | **Code Quality** | [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [`apps/api/scripts/check_function_length.py`](apps/api/scripts/check_function_length.py) | 70-line function limit enforced in CI on both sides (ESLint `max-lines-per-function`, Python AST script); TS strict + no `any`; mypy `--strict`; ruff; typed errors with one `{error:{code,message}}` shape |
-| **Unit Testing** | [`apps/api/tests/`](apps/api/tests), [`apps/web/tests/`](apps/web/tests), [Testing section](#testing) | 95 pytest + 44 Vitest tests: claim checker ("30 hours battery" fails), grounding, channel rules, permission gate, revision-loop termination, approval interrupt, schema repair/fallback, retrieval ranking/fusion, analyst maths, ViewModel transitions, cross-language contract |
+| **Unit Testing** | [`apps/api/tests/`](apps/api/tests), [`apps/web/tests/`](apps/web/tests), [Testing section](#testing) | 94 pytest + 44 Vitest tests: claim checker ("30 hours battery" fails), grounding, channel rules, permission gate, revision-loop termination, approval interrupt, schema repair/fallback, retrieval ranking/fusion, analyst maths, ViewModel transitions, cross-language contract |
 | **AI-Assisted Development** | [`AGENTS.md`](AGENTS.md), [`docs/AI_WORKFLOW.md`](docs/AI_WORKFLOW.md), [`docs/decisions/`](docs/decisions), git history | Maintained project context for AI tools, phase-by-phase instructions, review checklist, validation evidence; one commit per phase |
 
 Responsible AI mapping (Accenture principles → feature → test/doc): [`docs/RESPONSIBLE_AI.md`](docs/RESPONSIBLE_AI.md).
@@ -92,7 +92,6 @@ Optional: `docker compose up` runs both apps.
 | `apps/api/.env` | `OPENAI_API_KEY` | Blank = **Demo Mode** (deterministic mock provider, BM25-only retrieval) |
 | | `OPENAI_MODEL` | A current small/cheap chat model your key can use (blank = Demo Mode) |
 | | `OPENAI_EMBEDDING_MODEL` | Default `text-embedding-3-small` |
-| | `OPENAI_TEMPERATURE` | Optional; blank = model default (needed for reasoning models that reject other values) |
 | | `DATABASE_URL` | Optional Postgres (e.g. Neon). Blank = in-memory repository |
 | | `CORS_ORIGINS` | Comma-separated allowed frontend origins |
 | `apps/web/.env.local` | `NEXT_PUBLIC_API_BASE_URL` | URL of the FastAPI backend |

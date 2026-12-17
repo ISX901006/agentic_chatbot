@@ -53,7 +53,7 @@ and LangGraph `interrupt()` re-running the node on resume).
 - [ ] Dependencies: reputable, permissive licence, pinned.
 
 ## 4. How output was validated
-- **Automated**: pytest (95), Vitest (44), mypy strict, ruff, ESLint (incl. boundaries and
+- **Automated**: pytest (94), Vitest (44), mypy strict, ruff, ESLint (incl. boundaries and
   70-line rule), `tsc`, AST function-length script, `next build`. CI runs all on every push.
 - **Contract**: real backend responses exported to `apps/web/tests/fixtures` and parsed by the web
   Zod schemas.

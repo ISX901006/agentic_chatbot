@@ -18,17 +18,13 @@ T = TypeVar("T", bound=BaseModel)
 class OpenAIProvider:
     def __init__(self, settings: Settings) -> None:
         self._model = settings.openai_model
-        # Temperature is only sent when configured: newer reasoning models accept
-        # only their default and reject any other value.
-        optional: dict[str, Any] = {}
-        if settings.openai_temperature is not None:
-            optional["temperature"] = settings.openai_temperature
+        # No sampling parameters (temperature, top_p, logprobs, reasoning_effort):
+        # reasoning models such as gpt-6.1-terra reject them; rely on model defaults.
         self._chat = ChatOpenAI(
             model=settings.openai_model,
             openai_api_key=settings.openai_api_key,
             request_timeout=settings.step_timeout_s,
             max_retries=1,  # one transport retry; schema repair is handled by the agent
-            **optional,
         )
 
     @property
