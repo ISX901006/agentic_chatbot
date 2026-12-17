@@ -30,7 +30,7 @@ No Apple marketing copy, logos or photography are used; illustrations are CSS/SV
 | **Application Architecture** | [`docs/architecture.md`](docs/architecture.md), [`apps/api/app/agents/graph.py`](apps/api/app/agents/graph.py) | MVVM on the frontend (View → ViewModel hook → typed API client); layered backend (router → service → LangGraph → agents → tools/RAG/providers → repositories); Mermaid diagrams and one fully traced request |
 | **Project Structure** | [Folder tree](#project-structure) · [`apps/web/eslint.config.mjs`](apps/web/eslint.config.mjs) | One responsibility per folder; boundaries **enforced in code** (ESLint `no-restricted-imports` / `no-restricted-globals`: Views cannot `fetch` or import the API client; contracts cannot import React) |
 | **Code Quality** | [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [`apps/api/scripts/check_function_length.py`](apps/api/scripts/check_function_length.py) | 70-line function limit enforced in CI on both sides (ESLint `max-lines-per-function`, Python AST script); TS strict + no `any`; mypy `--strict`; ruff; typed errors with one `{error:{code,message}}` shape |
-| **Unit Testing** | [`apps/api/tests/`](apps/api/tests), [`apps/web/tests/`](apps/web/tests), [Testing section](#testing) | 128 pytest + 57 Vitest tests: claim checker ("30 hours battery" fails), grounding, channel rules, output length (incl. the push cap case), permission gate, revision-loop termination, approval interrupt, schema repair/fallback, retrieval ranking/fusion, analyst maths, ViewModel transitions, cross-language contract |
+| **Unit Testing** | [`apps/api/tests/`](apps/api/tests), [`apps/web/tests/`](apps/web/tests), [Testing section](#testing) | 142 pytest + 83 Vitest tests: claim checker ("30 hours battery" fails), grounding, channel rules, output length (incl. the push cap case), reviewer edits re-validated before approval, refinement, permission gate, revision-loop termination, approval interrupt, schema repair/fallback, retrieval ranking/fusion, analyst maths, ViewModel transitions, cross-language contract |
 | **AI-Assisted Development** | [`AGENTS.md`](AGENTS.md), [`docs/AI_WORKFLOW.md`](docs/AI_WORKFLOW.md), [`docs/decisions/`](docs/decisions), git history | Maintained project context for AI tools, phase-by-phase instructions, review checklist, validation evidence; one commit per phase |
 
 Responsible AI mapping (Accenture principles → feature → test/doc): [`docs/RESPONSIBLE_AI.md`](docs/RESPONSIBLE_AI.md).
@@ -122,6 +122,8 @@ What the tests prove:
   - Nothing publishes before the human approval interrupt.
   - Approve resumes the graph and publishes.
   - Reject records the reason.
+  - A reviewer edit is a new version that re-runs layers 2-3; an edit that adds a violation ("30 hours battery") blocks approval server-side until it is fixed.
+  - Refine resumes the same run with an instruction: every channel is redrafted and re-validated, and a new approval is required.
   - Stop mid-step halts the graph.
 - **The tool gate holds.** Publish without a token, with a forged token, with a reused token or with another run's token is refused.
 - **Schema layer works.** The repair retry recovers from one bad output. A failed repair falls back to a template plan, while the Copywriter fails visibly with no fake copy.
@@ -250,13 +252,15 @@ composer.
 |---|---|
 | `StudioShell` | View root. It binds `useCampaignChatViewModel` to the layout and owns auto-scroll and the `aria-live` status region. |
 | `ConversationList` | One conversation per run, each with a status badge (text and icon, never colour alone). |
-| `Composer` | Brief textarea with a character counter, channel / audience / tone controls, example chips, and Send, which becomes Stop while running. |
+| `Composer` | Brief textarea with a character counter, channel / audience / tone / length controls, example chips, and Send, which becomes Stop while running. |
+| `ChannelSelect` | Compact "Channels · N" multi-select: a disclosure button over native checkboxes (keyboard and screen-reader friendly, no extra dependency); the last channel cannot be unchecked. |
 | `MessageStream` | Turns a `RunDetail` into chat items: brief, steps, variants, approval, summary. The item logic lives in the pure `stream.ts`. |
 | `AgentStepCard` | Tool-status card with spinner, check, failed and skipped states, duration, tool calls, validation layers and a raw trace. |
 | `CitationList` | Expandable sources showing chunk title, excerpt, and keyword, semantic and fused scores. |
-| `VariantCard` + `ChannelPreview` | Copy rendered inside email, Instagram or push mockups, with compliance badge, judge scores, cited claims and violations. |
+| `VariantCard` + `ChannelPreview` | Copy rendered inside email, Instagram or push mockups (2px near-black frame), with compliance badge, judge scores, cited claims and violations, and an "Edited by reviewer" badge on edited versions. |
+| `VariantEditor` | Inline Edit at the approval gate: textarea (plus subject line for email), Save and Cancel. Saving re-runs the deterministic checks on the server. |
 | `ValidationLayers` | The five layers, each with its status and reasons. |
-| `ApprovalPanel` | Approve, Reject (reason required, minimum 5 characters) and Regenerate. When a run is escalated it is reject-only. |
+| `ApprovalPanel` + `RefineForm` | Approve, Reject (reason required, minimum 5 characters), Regenerate, and Refine with a follow-up instruction. Approve is disabled while any latest version fails a hard check. |
 | `RunSummary` | The outcome, audit reference and the estimate line with its assumptions. |
 | `AuditLog` | Actor, action, detail and time for every event. |
 | `Markdown` | `react-markdown` with `rehype-sanitize`, so agent text cannot inject HTML. |
