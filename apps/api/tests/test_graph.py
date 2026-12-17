@@ -107,3 +107,28 @@ def test_cancel_marks_run_cancelled_and_blocks_approval() -> None:
     assert d.steps[-1].status == "skipped"
     with pytest.raises(ConflictError):
         svc.approve(run_id)
+
+
+def test_stop_during_a_step_skips_it_and_halts_the_graph() -> None:
+    holder: dict[str, Any] = {}
+
+    def cancel_mid_draft(ctx: dict[str, Any]) -> CopyDraft:
+        holder["svc"].cancel(holder["run_id"])
+        from app.providers.mock_builders import build_copy
+
+        return build_copy(ctx)
+
+    svc = make_service(overrides={CopyDraft: cancel_mid_draft})
+    holder["svc"] = svc
+    original_create = svc.repo.create
+
+    def capture(detail: Any) -> None:
+        holder["run_id"] = detail.run.id
+        original_create(detail)
+
+    svc.repo.create = capture  # type: ignore[method-assign]
+    d = svc.create(brief(["push"]))
+    assert d.run.status == "cancelled"
+    draft = next(s for s in d.steps if s.name == "draft")
+    assert draft.status == "skipped" and draft.error == "Stopped by user"
+    assert not any(s.name == "guard" for s in d.steps)

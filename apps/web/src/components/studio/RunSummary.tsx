@@ -46,7 +46,7 @@ export function EstimateLine({ detail }: { detail: RunDetail }) {
         <Calculator aria-hidden className="size-3" /> {formatEstimateLine(e)}
       </p>
       <p className="mt-1 text-muted-foreground">
-        Assumptions: {e.assumptions.join("; ")}. {e.caveat}
+        Assumptions: {e.assumptions.map((a) => a.replace(/\.$/, "")).join("; ")}. {e.caveat}
       </p>
     </div>
   );

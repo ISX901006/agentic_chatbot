@@ -100,6 +100,10 @@ def recorded_step(
         step.error = safe_error(exc)
         raise
     finally:
+        current = repo.get(run_id)
+        cancelled = current is not None and current.run.status == "cancelled"
+        if cancelled and handle.status == "succeeded":
+            handle.status, step.error = "skipped", "Stopped by user"
         step.status = handle.status
         step.finished_at = now_iso()
         step.duration_ms = round((time.perf_counter() - started) * 1000)
