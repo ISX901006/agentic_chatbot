@@ -9,6 +9,7 @@ from app.domain.compliance.banned import check_banned
 from app.domain.compliance.channel_rules import check_channel_rules
 from app.domain.compliance.facts_check import check_facts
 from app.domain.compliance.grounding import check_grounding
+from app.domain.compliance.length_rules import check_length
 from app.domain.compliance.text import copy_text
 from app.domain.facts import FactTable
 from app.domain.models import (
@@ -52,11 +53,19 @@ def layer(number: int, name: str, violations: list[Violation]) -> ValidationLaye
 
 
 def check_variant(
-    copy: ChannelCopy, claims: list[Claim], evidence: EvidencePack, facts: FactTable
+    copy: ChannelCopy,
+    claims: list[Claim],
+    evidence: EvidencePack,
+    facts: FactTable,
+    word_target: int | None = None,
 ) -> DeterministicReport:
+    """Layers 2-3. `word_target` None skips the length rule (used by unit tests
+    that exercise other rules in isolation)."""
     text = copy_text(copy)
     grounding = check_grounding(text, claims, evidence)
     policy = check_facts(text, facts) + check_banned(text) + check_channel_rules(copy)
+    if word_target is not None:
+        policy += check_length(copy, word_target)
     layers = [
         ValidationLayerResult(
             layer=1,
@@ -65,7 +74,7 @@ def check_variant(
             details=["Structured output parsed and validated"],
         ),
         layer(2, "Grounding", grounding),
-        layer(3, "Facts, banned claims and channel rules", policy),
+        layer(3, "Facts, banned claims, channel and length rules", policy),
     ]
     return DeterministicReport(violations=grounding + policy, layers=layers)
 

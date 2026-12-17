@@ -1,6 +1,6 @@
 {
  "run": {
-  "id": "5b3719a0d787",
+  "id": "ca318e246724",
   "goal": "Promote AirPods 5 to MRT commuters in Singapore for Chinese New Year.",
   "controls": {
    "channels": [
@@ -9,26 +9,27 @@
     "push"
    ],
    "audience": "mrt-commuter",
-   "tone": "playful-premium"
+   "tone": "playful-premium",
+   "wordTarget": 150
   },
   "status": "awaiting_approval",
   "providerMode": "demo",
   "revisionCount": 1,
-  "createdAt": "2026-12-17T11:17:54.083784+00:00",
-  "updatedAt": "2026-12-17T11:17:54.125541+00:00",
+  "createdAt": "2026-12-17T13:03:50.068137+00:00",
+  "updatedAt": "2026-12-17T13:03:50.125675+00:00",
   "error": null
  },
  "steps": [
   {
-   "id": "67d94a2ba5694b99954d4e473f7741f5",
-   "runId": "5b3719a0d787",
+   "id": "1e39d9055b00484086f6706660d4a725",
+   "runId": "ca318e246724",
    "name": "plan",
    "agent": "Planner",
    "attempt": 1,
    "status": "succeeded",
-   "startedAt": "2026-12-17T11:17:54.087741+00:00",
-   "finishedAt": "2026-12-17T11:17:54.088172+00:00",
-   "durationMs": 0,
+   "startedAt": "2026-12-17T13:03:50.072804+00:00",
+   "finishedAt": "2026-12-17T13:03:50.073387+00:00",
+   "durationMs": 1,
    "input": {
     "goal": "Promote AirPods 5 to MRT commuters in Singapore for Chinese New Year.",
     "controls": {
@@ -38,7 +39,8 @@
       "push"
      ],
      "audience": "mrt-commuter",
-     "tone": "playful-premium"
+     "tone": "playful-premium",
+     "wordTarget": 150
     },
     "promptVersion": "planner/v1"
    },
@@ -92,15 +94,15 @@
    ]
   },
   {
-   "id": "544ba45911c44645bd309ffa7bd0ccb7",
-   "runId": "5b3719a0d787",
+   "id": "daac647ea2ce4f5888c0a741f0629cdc",
+   "runId": "ca318e246724",
    "name": "research",
    "agent": "Researcher",
    "attempt": 1,
    "status": "succeeded",
-   "startedAt": "2026-12-17T11:17:54.089019+00:00",
-   "finishedAt": "2026-12-17T11:17:54.094569+00:00",
-   "durationMs": 5,
+   "startedAt": "2026-12-17T13:03:50.074446+00:00",
+   "finishedAt": "2026-12-17T13:03:50.081887+00:00",
+   "durationMs": 7,
    "input": {
     "queries": [
      "mrt commuter persona needs",
@@ -129,7 +131,7 @@
       "k": 6
      },
      "outputSummary": "6 hits (bm25): airpods5-features#battery-and-quick-charge, airpods5-specs#quick-charge, airpods5-specs#battery, airpods5-specs#models-and-price, airpods5-specs#case-differences, airpods5-product#two-ways-to-buy",
-     "durationMs": 1
+     "durationMs": 2
     },
     {
      "tool": "search_knowledge",
@@ -159,7 +161,7 @@
       "k": 3
      },
      "outputSummary": "3 hits (bm25): faq-objections#is-noise-cancellation-as-strong-as-in-ear-models, faq-objections#will-they-fall-out-without-ear-tips, airpods5-features#active-noise-cancellation",
-     "durationMs": 0
+     "durationMs": 1
     },
     {
      "tool": "search_knowledge",
@@ -179,7 +181,7 @@
       "k": 3
      },
      "outputSummary": "3 hits (bm25): channel-playbooks#overview, channel-playbooks#all-channels, channel-playbooks#push-notification",
-     "durationMs": 0
+     "durationMs": 1
     },
     {
      "tool": "search_knowledge",
@@ -189,7 +191,7 @@
       "k": 3
      },
      "outputSummary": "3 hits (bm25): channel-playbooks#overview, channel-playbooks#push-notification, channel-playbooks#all-channels",
-     "durationMs": 0
+     "durationMs": 1
     },
     {
      "tool": "get_fact_table",
@@ -221,15 +223,15 @@
    ]
   },
   {
-   "id": "e56a7bc54b554fd0b9a27e6e4142509b",
-   "runId": "5b3719a0d787",
+   "id": "9157b7eb64bb4f828a693e3b3d555109",
+   "runId": "ca318e246724",
    "name": "draft",
    "agent": "Copywriter",
    "attempt": 1,
    "status": "succeeded",
-   "startedAt": "2026-12-17T11:17:54.096959+00:00",
-   "finishedAt": "2026-12-17T11:17:54.098273+00:00",
-   "durationMs": 1,
+   "startedAt": "2026-12-17T13:03:50.084747+00:00",
+   "finishedAt": "2026-12-17T13:03:50.090623+00:00",
+   "durationMs": 5,
    "input": {
     "channels": [
      "email",
@@ -237,14 +239,15 @@
      "push"
     ],
     "attempt": 1,
+    "wordTarget": 150,
     "feedback": {},
-    "promptVersion": "copywriter/v1"
+    "promptVersion": "copywriter/v2"
    },
    "output": {
     "variants": [
      {
-      "id": "006f91cbdfec",
-      "runId": "5b3719a0d787",
+      "id": "0be2c5f32503",
+      "runId": "ca318e246724",
       "channel": "email",
       "revision": 1,
       "copy": {
@@ -252,7 +255,7 @@
        "subject": "A calmer commute this Chinese New Year",
        "preheader": "Quiet when you want it, aware when you need it.",
        "headline": "Make room for calm this Chinese New Year",
-       "body": "AirPods 5 pairs Active Noise Cancellation with an open-fit, tipless design.\n\nWith the Wireless Charging Case model you get up to 5 hours of listening with ANC on and up to 22 hours with the case.\n\nShort on time? 5 minutes in the case gives about 1 hour of listening.\n\nThe USB-C Charging Case model is US$129.\n\nThe Wireless Charging Case model is US$149.",
+       "body": "AirPods 5 pairs Active Noise Cancellation with an open-fit, tipless design. With the Wireless Charging Case model you get up to 5 hours of listening with ANC on and up to 22 hours with the case.\n\nShort on time? 5 minutes in the case gives about 1 hour of listening. The USB-C Charging Case model is US$129.\n\nThe Wireless Charging Case model is US$149. Picture the doors closing, the carriage settling into its rhythm, and your playlist taking centre stage.\n\nWhether you are heading to the office, a lecture or a family visit, the ride can feel like yours. Switch between your podcast and a quick call without fumbling for anything in your bag.",
        "cta": "Explore AirPods 5"
       },
       "claims": [
@@ -282,13 +285,13 @@
       "validation": []
      },
      {
-      "id": "305189dede50",
-      "runId": "5b3719a0d787",
+      "id": "19f88a679ff9",
+      "runId": "ca318e246724",
       "channel": "instagram",
       "revision": 1,
       "copy": {
        "channel": "instagram",
-       "caption": "The best AirPods ever for your commute.\nActive Noise Cancellation meets an open-fit design, so the train hum fades while you stay comfortable. Up to 5 hours of listening with ANC on (Wireless Charging Case model).",
+       "caption": "The best AirPods ever for your commute.\nActive Noise Cancellation meets an open-fit design, so the train hum fades while you stay comfortable. Up to 5 hours of listening with ANC on (Wireless Charging Case model). Picture the doors closing, the carriage settling into its rhythm, and your playlist taking centre stage.\n\nWhether you are heading to the office, a lecture or a family visit, the ride can feel like yours. Switch between your podcast and a quick call without fumbling for anything in your bag. The open-fit shape is designed to sit lightly, so longer journeys stay comfortable.\n\nWhen the announcement for your stop comes on, it is easy to tune back into the world around you.",
        "hashtags": [
         "#AirPods5",
         "#CommuteCalm",
@@ -312,8 +315,8 @@
       "validation": []
      },
      {
-      "id": "2ae45f347c58",
-      "runId": "5b3719a0d787",
+      "id": "0b576e574188",
+      "runId": "ca318e246724",
       "channel": "push",
       "revision": 1,
       "copy": {
@@ -352,21 +355,22 @@
    ]
   },
   {
-   "id": "e0e4467c21ba4b2780ac41e69070837f",
-   "runId": "5b3719a0d787",
+   "id": "a3d6f26aaa3a4884917d3e2e81b35e1d",
+   "runId": "ca318e246724",
    "name": "guard",
    "agent": "Brand Guardian",
    "attempt": 1,
    "status": "succeeded",
-   "startedAt": "2026-12-17T11:17:54.100839+00:00",
-   "finishedAt": "2026-12-17T11:17:54.103937+00:00",
-   "durationMs": 3,
+   "startedAt": "2026-12-17T13:03:50.093970+00:00",
+   "finishedAt": "2026-12-17T13:03:50.098697+00:00",
+   "durationMs": 4,
    "input": {
     "variants": [
-     "006f91cbdfec",
-     "305189dede50",
-     "2ae45f347c58"
+     "0be2c5f32503",
+     "19f88a679ff9",
+     "0b576e574188"
     ],
+    "wordTarget": 150,
     "promptVersion": "judge/v1"
    },
    "output": {
@@ -402,7 +406,7 @@
     },
     {
      "layer": 3,
-     "name": "Facts, banned claims and channel rules",
+     "name": "Facts, banned claims, channel and length rules",
      "status": "fail",
      "details": [
       "email: All checks passed",
@@ -415,7 +419,7 @@
      "name": "LLM judge",
      "status": "pass",
      "details": [
-      "email: Average 4.17 (threshold 3.5)",
+      "email: Average 4.0 (threshold 3.5)",
       "instagram: Skipped: hard failure in layers 1-3",
       "push: Average 4.17 (threshold 3.5)"
      ]
@@ -423,37 +427,38 @@
    ]
   },
   {
-   "id": "6b7354ad2002422a8e5277ae7e2c5a49",
-   "runId": "5b3719a0d787",
+   "id": "db00f37796a849b3b4d7142772f29843",
+   "runId": "ca318e246724",
    "name": "draft",
    "agent": "Copywriter",
    "attempt": 2,
    "status": "succeeded",
-   "startedAt": "2026-12-17T11:17:54.108490+00:00",
-   "finishedAt": "2026-12-17T11:17:54.110101+00:00",
+   "startedAt": "2026-12-17T13:03:50.104049+00:00",
+   "finishedAt": "2026-12-17T13:03:50.106033+00:00",
    "durationMs": 1,
    "input": {
     "channels": [
      "instagram"
     ],
     "attempt": 2,
+    "wordTarget": 150,
     "feedback": {
      "instagram": [
       "unsupported_superlative: Unsupported superlative"
      ]
     },
-    "promptVersion": "copywriter/v1"
+    "promptVersion": "copywriter/v2"
    },
    "output": {
     "variants": [
      {
-      "id": "3b8773c93a19",
-      "runId": "5b3719a0d787",
+      "id": "382f086459b6",
+      "runId": "ca318e246724",
       "channel": "instagram",
       "revision": 2,
       "copy": {
        "channel": "instagram",
-       "caption": "Quieter rides, brighter starts.\nActive Noise Cancellation meets an open-fit design, so the train hum fades while you stay comfortable. Up to 5 hours of listening with ANC on (Wireless Charging Case model).",
+       "caption": "Quieter rides, brighter starts.\nActive Noise Cancellation meets an open-fit design, so the train hum fades while you stay comfortable. Up to 5 hours of listening with ANC on (Wireless Charging Case model). Picture the doors closing, the carriage settling into its rhythm, and your playlist taking centre stage.\n\nWhether you are heading to the office, a lecture or a family visit, the ride can feel like yours. Switch between your podcast and a quick call without fumbling for anything in your bag. The open-fit shape is designed to sit lightly, so longer journeys stay comfortable.\n\nWhen the announcement for your stop comes on, it is easy to tune back into the world around you.",
        "hashtags": [
         "#AirPods5",
         "#CommuteCalm",
@@ -492,19 +497,20 @@
    ]
   },
   {
-   "id": "a284cca5e1554e278bec49dc34f8e628",
-   "runId": "5b3719a0d787",
+   "id": "97adc0af64b74741bd6df5f9228bd625",
+   "runId": "ca318e246724",
    "name": "guard",
    "agent": "Brand Guardian",
    "attempt": 2,
    "status": "succeeded",
-   "startedAt": "2026-12-17T11:17:54.112848+00:00",
-   "finishedAt": "2026-12-17T11:17:54.115747+00:00",
-   "durationMs": 2,
+   "startedAt": "2026-12-17T13:03:50.110097+00:00",
+   "finishedAt": "2026-12-17T13:03:50.113891+00:00",
+   "durationMs": 3,
    "input": {
     "variants": [
-     "3b8773c93a19"
+     "382f086459b6"
     ],
+    "wordTarget": 150,
     "promptVersion": "judge/v1"
    },
    "output": {
@@ -534,7 +540,7 @@
     },
     {
      "layer": 3,
-     "name": "Facts, banned claims and channel rules",
+     "name": "Facts, banned claims, channel and length rules",
      "status": "pass",
      "details": [
       "instagram: All checks passed"
@@ -545,20 +551,20 @@
      "name": "LLM judge",
      "status": "pass",
      "details": [
-      "instagram: Average 4.17 (threshold 3.5)"
+      "instagram: Average 4.0 (threshold 3.5)"
      ]
     }
    ]
   },
   {
-   "id": "fb8543e81c7c40518f9354431852d536",
-   "runId": "5b3719a0d787",
+   "id": "5a51e174185b41ba8f7e74a205dcb058",
+   "runId": "ca318e246724",
    "name": "estimate",
    "agent": "Analyst",
    "attempt": 1,
    "status": "succeeded",
-   "startedAt": "2026-12-17T11:17:54.119487+00:00",
-   "finishedAt": "2026-12-17T11:17:54.122410+00:00",
+   "startedAt": "2026-12-17T13:03:50.119029+00:00",
+   "finishedAt": "2026-12-17T13:03:50.122553+00:00",
    "durationMs": 2,
    "input": {
     "channels": [
@@ -604,13 +610,13 @@
    "validation": []
   },
   {
-   "id": "5b3719a0d787-approval",
-   "runId": "5b3719a0d787",
+   "id": "ca318e246724-approval",
+   "runId": "ca318e246724",
    "name": "approval",
    "agent": "Human reviewer",
    "attempt": 1,
    "status": "waiting",
-   "startedAt": "2026-12-17T11:17:54.125552+00:00",
+   "startedAt": "2026-12-17T13:03:50.125690+00:00",
    "finishedAt": null,
    "durationMs": null,
    "input": {
@@ -883,8 +889,8 @@
  },
  "variants": [
   {
-   "id": "006f91cbdfec",
-   "runId": "5b3719a0d787",
+   "id": "0be2c5f32503",
+   "runId": "ca318e246724",
    "channel": "email",
    "revision": 1,
    "copy": {
@@ -892,7 +898,7 @@
     "subject": "A calmer commute this Chinese New Year",
     "preheader": "Quiet when you want it, aware when you need it.",
     "headline": "Make room for calm this Chinese New Year",
-    "body": "AirPods 5 pairs Active Noise Cancellation with an open-fit, tipless design.\n\nWith the Wireless Charging Case model you get up to 5 hours of listening with ANC on and up to 22 hours with the case.\n\nShort on time? 5 minutes in the case gives about 1 hour of listening.\n\nThe USB-C Charging Case model is US$129.\n\nThe Wireless Charging Case model is US$149.",
+    "body": "AirPods 5 pairs Active Noise Cancellation with an open-fit, tipless design. With the Wireless Charging Case model you get up to 5 hours of listening with ANC on and up to 22 hours with the case.\n\nShort on time? 5 minutes in the case gives about 1 hour of listening. The USB-C Charging Case model is US$129.\n\nThe Wireless Charging Case model is US$149. Picture the doors closing, the carriage settling into its rhythm, and your playlist taking centre stage.\n\nWhether you are heading to the office, a lecture or a family visit, the ride can feel like yours. Switch between your podcast and a quick call without fumbling for anything in your bag.",
     "cta": "Explore AirPods 5"
    },
    "claims": [
@@ -921,7 +927,7 @@
    "judge": {
     "brandVoice": 4.0,
     "audienceFit": 4.0,
-    "clarity": 4.5,
+    "clarity": 4.0,
     "reasons": [
      "Demo heuristic (no LLM): scores from length and tone rules only"
     ]
@@ -945,7 +951,7 @@
     },
     {
      "layer": 3,
-     "name": "Facts, banned claims and channel rules",
+     "name": "Facts, banned claims, channel and length rules",
      "status": "pass",
      "details": [
       "All checks passed"
@@ -956,7 +962,7 @@
      "name": "LLM judge",
      "status": "pass",
      "details": [
-      "Average 4.17 (threshold 3.5)"
+      "Average 4.0 (threshold 3.5)"
      ]
     },
     {
@@ -970,13 +976,13 @@
    ]
   },
   {
-   "id": "305189dede50",
-   "runId": "5b3719a0d787",
+   "id": "19f88a679ff9",
+   "runId": "ca318e246724",
    "channel": "instagram",
    "revision": 1,
    "copy": {
     "channel": "instagram",
-    "caption": "The best AirPods ever for your commute.\nActive Noise Cancellation meets an open-fit design, so the train hum fades while you stay comfortable. Up to 5 hours of listening with ANC on (Wireless Charging Case model).",
+    "caption": "The best AirPods ever for your commute.\nActive Noise Cancellation meets an open-fit design, so the train hum fades while you stay comfortable. Up to 5 hours of listening with ANC on (Wireless Charging Case model). Picture the doors closing, the carriage settling into its rhythm, and your playlist taking centre stage.\n\nWhether you are heading to the office, a lecture or a family visit, the ride can feel like yours. Switch between your podcast and a quick call without fumbling for anything in your bag. The open-fit shape is designed to sit lightly, so longer journeys stay comfortable.\n\nWhen the announcement for your stop comes on, it is easy to tune back into the world around you.",
     "hashtags": [
      "#AirPods5",
      "#CommuteCalm",
@@ -1023,7 +1029,7 @@
     },
     {
      "layer": 3,
-     "name": "Facts, banned claims and channel rules",
+     "name": "Facts, banned claims, channel and length rules",
      "status": "fail",
      "details": [
       "unsupported_superlative: Unsupported superlative"
@@ -1048,8 +1054,8 @@
    ]
   },
   {
-   "id": "2ae45f347c58",
-   "runId": "5b3719a0d787",
+   "id": "0b576e574188",
+   "runId": "ca318e246724",
    "channel": "push",
    "revision": 1,
    "copy": {
@@ -1096,7 +1102,7 @@
     },
     {
      "layer": 3,
-     "name": "Facts, banned claims and channel rules",
+     "name": "Facts, banned claims, channel and length rules",
      "status": "pass",
      "details": [
       "All checks passed"
@@ -1121,13 +1127,13 @@
    ]
   },
   {
-   "id": "3b8773c93a19",
-   "runId": "5b3719a0d787",
+   "id": "382f086459b6",
+   "runId": "ca318e246724",
    "channel": "instagram",
    "revision": 2,
    "copy": {
     "channel": "instagram",
-    "caption": "Quieter rides, brighter starts.\nActive Noise Cancellation meets an open-fit design, so the train hum fades while you stay comfortable. Up to 5 hours of listening with ANC on (Wireless Charging Case model).",
+    "caption": "Quieter rides, brighter starts.\nActive Noise Cancellation meets an open-fit design, so the train hum fades while you stay comfortable. Up to 5 hours of listening with ANC on (Wireless Charging Case model). Picture the doors closing, the carriage settling into its rhythm, and your playlist taking centre stage.\n\nWhether you are heading to the office, a lecture or a family visit, the ride can feel like yours. Switch between your podcast and a quick call without fumbling for anything in your bag. The open-fit shape is designed to sit lightly, so longer journeys stay comfortable.\n\nWhen the announcement for your stop comes on, it is easy to tune back into the world around you.",
     "hashtags": [
      "#AirPods5",
      "#CommuteCalm",
@@ -1150,7 +1156,7 @@
    "judge": {
     "brandVoice": 4.0,
     "audienceFit": 4.0,
-    "clarity": 4.5,
+    "clarity": 4.0,
     "reasons": [
      "Demo heuristic (no LLM): scores from length and tone rules only"
     ]
@@ -1174,7 +1180,7 @@
     },
     {
      "layer": 3,
-     "name": "Facts, banned claims and channel rules",
+     "name": "Facts, banned claims, channel and length rules",
      "status": "pass",
      "details": [
       "All checks passed"
@@ -1185,7 +1191,7 @@
      "name": "LLM judge",
      "status": "pass",
      "details": [
-      "Average 4.17 (threshold 3.5)"
+      "Average 4.0 (threshold 3.5)"
      ]
     },
     {
@@ -1234,36 +1240,36 @@
  "approval": null,
  "audit": [
   {
-   "id": "03876d5674304173b6976e93a4dda0ea",
-   "runId": "5b3719a0d787",
+   "id": "8ddfa178ed9a48bba3b069c1519fdad5",
+   "runId": "ca318e246724",
    "actor": "demo-marketer (unauthenticated)",
    "action": "run.created",
-   "detail": "Brief submitted (69 chars), channels: email, instagram, push",
-   "createdAt": "2026-12-17T11:17:54.083871+00:00"
+   "detail": "Brief submitted (69 chars), channels: email, instagram, push, length target: 150 words (Email, Instagram; Push <= 90 characters)",
+   "createdAt": "2026-12-17T13:03:50.068270+00:00"
   },
   {
-   "id": "d396ddcd5544450ca51607f245e6952a",
-   "runId": "5b3719a0d787",
+   "id": "67ea8862047449b5862e4e410f5bc2a4",
+   "runId": "ca318e246724",
    "actor": "Researcher",
    "action": "tools.read",
    "detail": "8 read-only tool calls; 16 chunks in evidence",
-   "createdAt": "2026-12-17T11:17:54.095057+00:00"
+   "createdAt": "2026-12-17T13:03:50.082373+00:00"
   },
   {
-   "id": "caad364cf78745c79cdacc8bccb3e111",
-   "runId": "5b3719a0d787",
+   "id": "52759da8e3cf4b09ab9a466e1c3c18fe",
+   "runId": "ca318e246724",
    "actor": "Brand Guardian",
    "action": "guardian.hard_failure",
    "detail": "Attempt 1: hard failures in instagram",
-   "createdAt": "2026-12-17T11:17:54.104862+00:00"
+   "createdAt": "2026-12-17T13:03:50.100013+00:00"
   },
   {
-   "id": "018121f57f83413f8d20885279afcd1e",
-   "runId": "5b3719a0d787",
+   "id": "2571e729e6a145a586345f7dc51e28bf",
+   "runId": "ca318e246724",
    "actor": "system",
    "action": "run.awaiting_approval",
    "detail": "Waiting for a human decision",
-   "createdAt": "2026-12-17T11:17:54.126121+00:00"
+   "createdAt": "2026-12-17T13:03:50.126344+00:00"
   }
  ]
 }

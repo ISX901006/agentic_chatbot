@@ -41,10 +41,14 @@ export function StudioShell() {
     />
   );
   return (
-    <div className="flex h-dvh">
-      <aside className="hidden w-72 shrink-0 border-r border-border md:block">{sidebar}</aside>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-2 border-b border-border px-4 py-2">
+    // Viewport-locked shell: only the message list and the conversation list
+    // scroll (overscroll contained), so the window itself never scrolls.
+    <div data-testid="app-shell" className="flex h-dvh overflow-hidden">
+      <aside className="hidden min-h-0 w-72 shrink-0 flex-col border-r border-border md:flex">
+        {sidebar}
+      </aside>
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <header className="flex shrink-0 items-center gap-2 border-b border-border px-4 py-2">
           <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
             <SheetTrigger asChild>
               <Button
@@ -59,33 +63,44 @@ export function StudioShell() {
             <SheetContent>
               <SheetTitle className="sr-only">Conversations</SheetTitle>
               <SheetDescription className="sr-only">Campaign runs</SheetDescription>
-              <div className="pt-10">{sidebar}</div>
+              <div className="flex h-full min-h-0 flex-col pt-10">{sidebar}</div>
             </SheetContent>
           </Sheet>
           <h1 className="text-base font-semibold">Campaign Agent Studio</h1>
           {vm.info && <ModeBadge mode={vm.info.providerMode} model={vm.info.model} />}
         </header>
-        <main ref={mainRef} className="flex-1 overflow-y-auto px-4 py-4">
+        <main
+          ref={mainRef}
+          data-testid="message-list"
+          className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4"
+        >
           <div className="mx-auto max-w-4xl">
             <MainPanel vm={vm} />
           </div>
         </main>
-        <div className="border-t border-border px-4 py-3">
-          <div className="mx-auto max-w-4xl">
-            <p className="sr-only" aria-live="polite" role="status">
-              {vm.liveStatus}
-            </p>
-            {vm.error && <ErrorState message={vm.error} />}
-            <Composer
-              state={vm.composer}
-              dispatch={vm.dispatch}
-              working={vm.isWorking}
-              onSubmit={vm.actions.submit}
-              onStop={vm.actions.stop}
-            />
-            <Footer />
-          </div>
-        </div>
+        <ComposerDock vm={vm} />
+      </div>
+    </div>
+  );
+}
+
+/** Pinned below the message list: live status, errors, composer and disclaimer. */
+function ComposerDock({ vm }: { vm: CampaignChatViewModel }) {
+  return (
+    <div data-testid="composer-dock" className="shrink-0 border-t border-border px-4 py-3">
+      <div className="mx-auto max-w-4xl">
+        <p className="sr-only" aria-live="polite" role="status">
+          {vm.liveStatus}
+        </p>
+        {vm.error && <ErrorState message={vm.error} />}
+        <Composer
+          state={vm.composer}
+          dispatch={vm.dispatch}
+          working={vm.isWorking}
+          onSubmit={vm.actions.submit}
+          onStop={vm.actions.stop}
+        />
+        <Footer />
       </div>
     </div>
   );

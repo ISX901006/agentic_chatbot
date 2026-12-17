@@ -15,7 +15,7 @@ interface Props {
 /** Sidebar list: each conversation is one campaign run. */
 export function ConversationList({ runs, loading, selectedRunId, onSelect, onNew }: Props) {
   return (
-    <nav aria-label="Campaign conversations" className="flex h-full flex-col gap-3 p-3">
+    <nav aria-label="Campaign conversations" className="flex h-full min-h-0 flex-col gap-3 p-3">
       <Button onClick={onNew} className="w-full justify-start">
         <MessageSquarePlus aria-hidden /> New campaign
       </Button>
@@ -28,7 +28,10 @@ export function ConversationList({ runs, loading, selectedRunId, onSelect, onNew
           No campaigns yet. Start one from the composer.
         </p>
       )}
-      <ul className="flex flex-col gap-1 overflow-y-auto">
+      <ul
+        data-testid="conversation-scroll"
+        className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain"
+      >
         {runs.map((r) => (
           <li key={r.id}>
             <button

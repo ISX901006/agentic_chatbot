@@ -1,8 +1,27 @@
 # AI-assisted development workflow
 
-This project was built with an AI coding assistant (Claude Code, running in a cloud sandbox),
-directed by the owner. This file records how context was managed, how instructions were given,
-and how output was reviewed and validated. It is honest about what the AI did and did not do.
+This project was built with AI tools, openly and as the assessment allows. This file records who
+did what, how context was managed, how instructions were given, and how output was reviewed and
+validated. It is honest about what the AI did and did not do.
+
+## 0. Who did what
+
+| Role | Who | Responsibilities |
+|---|---|---|
+| Owner, product decisions and validation | **Isaac** (human, GitHub: ISX901006) | Chose the AirPods 5 agentic campaign theme, the Python/FastAPI + Next.js + LangChain/LangGraph stack, the three channels (Email, Instagram, Push) and the word-count options (50/100/150/250/400). Created the repo and the Vercel/Render/OpenAI accounts and entered the API keys himself (no key was ever given to an AI tool). Tested every deployed build and reported issues: refresh persistence, scroll chaining, the Guardian false positive on the disclaimer. |
+| Design and review partner | **Muse** (Meta AI assistant) | Co-designed the agent workflow, MVVM architecture, hybrid RAG and five-layer validation. Wrote the phased build prompts and PR instructions. Guided the Vercel and Render deployment step by step. Checked the live API and frontend (health endpoint, public access, CORS wiring). Diagnosed production errors from screenshots and logs: `gpt-5-mini` deprecated (switched to `gpt-6.1-terra`), the unsupported `temperature` parameter, an OpenAI 429 caused by missing credits, and the Guardian `implied_endorsement` false positive on the disclaimer. Reviewed generated copy, citations and compliance output. Prepared the demo script and submission materials. |
+| Implementation | **Claude Code** (cloud sandbox) | Implemented the code from those prompts in phased commits and PRs, including tests, docs and fixes. Ran the local checks and browser checks described below. Its sandbox could not reach the deployed URLs or apple.com, and never held an API key. |
+
+### Validation loop
+1. Muse turns a decision or a reported issue into a scoped prompt (acceptance tests included).
+2. Claude Code implements it on a branch with tests, runs both suites locally and opens a PR.
+3. CI runs on the PR: frontend lint, typecheck, Vitest, `next build`; backend ruff, format,
+   mypy strict, function-length check, pytest.
+4. Isaac reviews and merges; Vercel and Render auto-deploy `main`.
+5. Isaac (with Muse) checks the deployed app and the live API (`/health`, a real campaign brief,
+   CORS from the Vercel origin). Problems found there become the next prompt.
+
+Isaac remains responsible for understanding, explaining and defending every decision.
 
 ## 1. How project context is managed
 
@@ -35,6 +54,10 @@ documented fallback when blocked.
 | 4 | Wire UI to real API; approval, stop, regenerate; browser check | `2cba093` |
 | 5 | Docs, CI, deploy config, builds | `13fa9c2` |
 | 6 | End-to-end check, blockers only | final commit (no blockers found) |
+| Production fix | Remove `temperature` (rejected by `gpt-6.1-terra`), pushed to `main` on instruction | `5670f30` |
+| Guardian fix | Negation-aware `implied_endorsement` so the required disclaimer passes | `51e6879` (ISX901006/agentic_chatbot#2) |
+| Length + scroll | Output length dropdown with Guardian length rule; viewport-locked shell so only the message and conversation lists scroll | `fix/length-and-scroll` |
+| Docs | Deployment URLs and this collaboration record | `fix/length-and-scroll` |
 
 Prompting patterns that worked: give the exact acceptance test ("30 hours battery must fail");
 name the file/layer where code belongs; ask for verification against **installed** library
@@ -53,7 +76,7 @@ and LangGraph `interrupt()` re-running the node on resume).
 - [ ] Dependencies: reputable, permissive licence, pinned.
 
 ## 4. How output was validated
-- **Automated**: pytest (104), Vitest (44), mypy strict, ruff, ESLint (incl. boundaries and
+- **Automated**: pytest (128), Vitest (57), mypy strict, ruff, ESLint (incl. boundaries and
   70-line rule), `tsc`, AST function-length script, `next build`. CI runs all on every push.
 - **Contract**: real backend responses exported to `apps/web/tests/fixtures` and parsed by the web
   Zod schemas.
@@ -75,9 +98,22 @@ and LangGraph `interrupt()` re-running the node on resume).
   prompt + structured-output chain and, with the network blocked in the sandbox, the run fails
   visibly with `OpenAIConnectionError` (no fake text, no key in logs, one transport retry).
 
-## 6. Limits of AI assistance (disclosed)
+## 6. Deployment checks (done by the owner, not by Claude Code)
+- Web: https://campaign-agent-studio-lemon.vercel.app (Vercel, Root Directory `apps/web`,
+  `NEXT_PUBLIC_API_BASE_URL` only).
+- API: https://agentic-chatbot-zfct.onrender.com (Render, Root Directory `apps/api`, uv);
+  `/health` returns `{"status":"ok","providerMode":"openai"}`.
+- Issues found on the live app and how they were handled: `temperature` rejected by the model
+  (removed); missing OpenAI credits returned 429 (an account billing issue, outside the code);
+  Guardian disclaimer false positive (ISX901006/agentic_chatbot#2); scroll chaining (fixed on
+  `fix/length-and-scroll`); refresh persistence (not fixed in code yet: by default runs live in
+  the API's in-memory repository, so a Render restart or sleep clears them; documented under
+  Known limitations, and setting `DATABASE_URL` enables Postgres).
+
+## 7. Limits of AI assistance (disclosed)
 - Live verification against apple.com / support.apple.com / macrumors.com was blocked by the
   sandbox network (ADR-005); facts rely on the owner-supplied verified list.
-- The OpenAI path was not executed with a real key in the build environment.
+- Claude Code's sandbox could not reach the deployed services, and it never had an API key. The
+  OpenAI path was exercised only on the deployed app, by the owner.
 - The owner remains responsible for understanding and explaining every decision; ADRs and the
   traced flow in `docs/architecture.md` are written for that walkthrough.

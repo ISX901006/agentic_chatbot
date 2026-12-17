@@ -96,9 +96,16 @@ def run_guardian(
     drafts: list[Variant],
     attempt: int,
 ) -> list[Channel]:
-    step_input = {"variants": [v.id for v in drafts], "promptVersion": prompt.VERSION}
+    step_input = {
+        "variants": [v.id for v in drafts],
+        "wordTarget": controls.word_target,
+        "promptVersion": prompt.VERSION,
+    }
     with recorded_step(deps.repo, run_id, "guard", "Brand Guardian", attempt, step_input) as handle:
-        reports = {v.id: check_variant(v.copy_, v.claims, evidence, deps.facts) for v in drafts}
+        reports = {
+            v.id: check_variant(v.copy_, v.claims, evidence, deps.facts, controls.word_target)
+            for v in drafts
+        }
         clean = [v for v in drafts if not reports[v.id].hard_failed]
         judges = _judge(deps, handle, controls, clean)
         final = [finalise(v, reports[v.id], judges.get(v.channel)) for v in drafts]

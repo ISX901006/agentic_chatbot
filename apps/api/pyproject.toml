@@ -40,6 +40,7 @@ ignore = ["S101", "ANN401", "RUF001", "SIM905", "UP046", "UP047"]
 "tests/**" = ["S", "ANN"]
 "scripts/**" = ["T201"]
 "app/providers/mock_builders.py" = ["E501"]
+"app/providers/mock_length.py" = ["E501"]  # one filler sentence per line
 
 [tool.mypy]
 python_version = "3.12"

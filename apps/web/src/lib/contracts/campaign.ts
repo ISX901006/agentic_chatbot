@@ -22,6 +22,17 @@ export const TONES = ["playful-premium", "calm-premium", "energetic", "informati
 export const toneSchema = z.enum(TONES);
 export type Tone = z.infer<typeof toneSchema>;
 
+/** Output length target in words. Applies to the email body and the Instagram
+ * caption; push follows its 90-character channel limit instead. */
+export const WORD_TARGETS = [50, 100, 150, 250, 400] as const;
+export const wordTargetSchema = z.literal(WORD_TARGETS);
+export type WordTarget = z.infer<typeof wordTargetSchema>;
+export const DEFAULT_WORD_TARGET: WordTarget = 150;
+export const PUSH_MAX_CHARS = 90;
+
+export const formatLengthTarget = (target: WordTarget) =>
+  `${target} words (Email, Instagram) · Push ≤ ${PUSH_MAX_CHARS} characters`;
+
 export const CHANNEL_LABELS: Record<Channel, string> = {
   email: "Email",
   instagram: "Instagram",
@@ -47,6 +58,7 @@ export const campaignControlsSchema = z.object({
   channels: z.array(channelSchema).min(1, "Pick at least one channel").max(3),
   audience: audienceSchema,
   tone: toneSchema,
+  wordTarget: wordTargetSchema,
 });
 export type CampaignControls = z.infer<typeof campaignControlsSchema>;
 

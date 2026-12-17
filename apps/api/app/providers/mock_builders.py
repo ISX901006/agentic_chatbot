@@ -18,6 +18,7 @@ from app.agents.schemas import (
     PushDraft,
     ResearchNotes,
 )
+from app.domain.compliance.text import word_count
 from app.domain.models import (
     CampaignControls,
     Channel,
@@ -27,6 +28,7 @@ from app.domain.models import (
     KeyFact,
     Plan,
 )
+from app.providers.mock_length import FactUnit, fit_to_target, paragraphs
 
 BATTERY = "airpods5-specs#battery"
 QUICK = "airpods5-specs#quick-charge"
@@ -119,34 +121,51 @@ def _seeded(channel: Channel, ctx: dict[str, Any]) -> bool:
     return channel == first
 
 
-def _email(ctx: dict[str, Any], ids: set[str]) -> EmailDraft:
-    when = occasion(ctx["goal"])
-    claims: list[Claim] = []
-    lines = ["AirPods 5 pairs Active Noise Cancellation with an open-fit, tipless design."]
+def _email_facts(ids: set[str]) -> list[FactUnit]:
+    units = [
+        FactUnit(("AirPods 5 pairs Active Noise Cancellation with an open-fit, tipless design.",))
+    ]
     if BATTERY in ids:
-        lines.append(
-            "With the Wireless Charging Case model you get up to 5 hours of listening with ANC on and up to 22 hours with the case."
-        )
-        claims.append(
-            Claim(
-                text="up to 5 hours of listening with ANC on and up to 22 hours with the case (Wireless Charging Case model)",
-                citations=[BATTERY],
+        units.append(
+            FactUnit(
+                (
+                    "With the Wireless Charging Case model you get up to 5 hours of listening with ANC on and up to 22 hours with the case.",
+                ),
+                Claim(
+                    text="up to 5 hours of listening with ANC on and up to 22 hours with the case (Wireless Charging Case model)",
+                    citations=[BATTERY],
+                ),
             )
         )
     if QUICK in ids:
-        lines.append("Short on time? 5 minutes in the case gives about 1 hour of listening.")
-        claims.append(
-            Claim(text="5 minutes in the case gives about 1 hour of listening", citations=[QUICK])
-        )
-    if PRICE in ids:
-        lines.append("The USB-C Charging Case model is US$129.")
-        lines.append("The Wireless Charging Case model is US$149.")
-        claims.append(
-            Claim(
-                text="USB-C Charging Case model is US$129; Wireless Charging Case model is US$149",
-                citations=[PRICE],
+        units.append(
+            FactUnit(
+                ("Short on time? 5 minutes in the case gives about 1 hour of listening.",),
+                Claim(
+                    text="5 minutes in the case gives about 1 hour of listening", citations=[QUICK]
+                ),
             )
         )
+    if PRICE in ids:
+        units.append(
+            FactUnit(
+                (
+                    "The USB-C Charging Case model is US$129.",
+                    "The Wireless Charging Case model is US$149.",
+                ),
+                Claim(
+                    text="USB-C Charging Case model is US$129; Wireless Charging Case model is US$149",
+                    citations=[PRICE],
+                ),
+            )
+        )
+    return units
+
+
+def _email(ctx: dict[str, Any], ids: set[str]) -> EmailDraft:
+    when = occasion(ctx["goal"])
+    target = ctx["controls"].word_target
+    fitted = fit_to_target("email", target, _email_facts(ids))
     subject = (
         f"{SEEDED_SUPERLATIVE} for your ride"
         if _seeded("email", ctx)
@@ -156,9 +175,9 @@ def _email(ctx: dict[str, Any], ids: set[str]) -> EmailDraft:
         subject=subject[:60],
         preheader="Quiet when you want it, aware when you need it.",
         headline=f"Make room for calm {when}",
-        body="\n\n".join(lines),
+        body=paragraphs(fitted.sentences, per_paragraph=2),
         cta="Explore AirPods 5",
-        claims=claims,
+        claims=fitted.claims,
     )
 
 
@@ -168,22 +187,31 @@ def _instagram(ctx: dict[str, Any], ids: set[str]) -> InstagramDraft:
         if _seeded("instagram", ctx)
         else "Quieter rides, brighter starts."
     )
-    body = "Active Noise Cancellation meets an open-fit design, so the train hum fades while you stay comfortable."
-    claims: list[Claim] = []
-    if BATTERY in ids:
-        body += " Up to 5 hours of listening with ANC on (Wireless Charging Case model)."
-        claims.append(
-            Claim(
-                text="Up to 5 hours of listening with ANC on (Wireless Charging Case model)",
-                citations=[BATTERY],
+    facts = [
+        FactUnit(
+            (
+                "Active Noise Cancellation meets an open-fit design, so the train hum fades while you stay comfortable.",
             )
         )
+    ]
+    if BATTERY in ids:
+        facts.append(
+            FactUnit(
+                ("Up to 5 hours of listening with ANC on (Wireless Charging Case model).",),
+                Claim(
+                    text="Up to 5 hours of listening with ANC on (Wireless Charging Case model)",
+                    citations=[BATTERY],
+                ),
+            )
+        )
+    target = ctx["controls"].word_target
+    fitted = fit_to_target("instagram", target, facts, already_used=word_count(hook))
     return InstagramDraft(
-        caption=f"{hook}\n{body}",
+        caption=f"{hook}\n{paragraphs(fitted.sentences)}",
         hashtags=["#AirPods5", "#CommuteCalm", "#NewYearNewSound"],
         alt_text="Illustration of open-fit earbuds and a charging case beside a train window",
         cta="Tap to explore",
-        claims=claims,
+        claims=fitted.claims,
     )
 
 
