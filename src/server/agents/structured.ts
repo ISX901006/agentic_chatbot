@@ -40,7 +40,12 @@ export async function generateValidated<T>(
   const p1 = schema.safeParse(first.output);
   const usage = [first.usage].filter((u): u is LlmUsage => u !== null);
   if (p1.success) {
-    return { data: p1.data, attempts: 1, usage, layer: { layer: 1, name: "Schema", status: "pass", details: ["Valid JSON on first attempt"] } };
+    return {
+      data: p1.data,
+      attempts: 1,
+      usage,
+      layer: { layer: 1, name: "Schema", status: "pass", details: ["Valid JSON on first attempt"] },
+    };
   }
   const issues = formatIssues(p1.error);
   const repair: LlmRequest = {
@@ -51,7 +56,10 @@ export async function generateValidated<T>(
   if (second.usage) usage.push(second.usage);
   const p2 = schema.safeParse(second.output);
   if (!p2.success) {
-    throw new SchemaValidationError(`Schema validation failed after one repair retry: ${formatIssues(p2.error)}`, formatIssues(p2.error));
+    throw new SchemaValidationError(
+      `Schema validation failed after one repair retry: ${formatIssues(p2.error)}`,
+      formatIssues(p2.error),
+    );
   }
   return {
     data: p2.data,

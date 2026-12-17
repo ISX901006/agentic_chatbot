@@ -14,7 +14,9 @@ PUSH = {"channel":"push","title":string,"body":string,"cta":string}`;
 /** Layer-1 schema for this request: exactly one variant per requested channel. */
 export function draftSchemaFor(channels: Channel[]) {
   return copywriterOutputSchema.refine(
-    (o) => channels.every((c) => o.variants.filter((v) => v.copy.channel === c).length === 1) && o.variants.length === channels.length,
+    (o) =>
+      channels.every((c) => o.variants.filter((v) => v.copy.channel === c).length === 1) &&
+      o.variants.length === channels.length,
     { message: `Return exactly one variant for each of: ${channels.join(", ")}` },
   );
 }
@@ -30,8 +32,14 @@ function feedbackBlock(input: DraftInput): string {
  * citation chunk IDs from this run's evidence. Invalid output after one
  * repair throws, so the step fails visibly instead of shipping made-up copy.
  */
-export async function runCopywriter(llm: LlmProvider, input: DraftInput, signal?: AbortSignal): Promise<AgentResult<DraftVariant[]>> {
-  const facts = input.keyFacts.map((f) => `- ${f.statement} [${f.citations.join(", ")}]`).join("\n");
+export async function runCopywriter(
+  llm: LlmProvider,
+  input: DraftInput,
+  signal?: AbortSignal,
+): Promise<AgentResult<DraftVariant[]>> {
+  const facts = input.keyFacts
+    .map((f) => `- ${f.statement} [${f.citations.join(", ")}]`)
+    .join("\n");
   const prompt = [
     renderBrief(input.goal),
     controlsLine(input.controls),
@@ -43,6 +51,10 @@ export async function runCopywriter(llm: LlmProvider, input: DraftInput, signal?
     `Write in English, tone "${TONE_LABELS[input.controls.tone]}". One variant per channel: ${input.controls.channels.join(", ")}.${feedbackBlock(input)}`,
     `Return JSON: ${SHAPE}`,
   ].join("\n\n");
-  const r = await generateValidated(llm, { task: "draft", system: SYSTEM_BASE, prompt, input, signal }, draftSchemaFor(input.controls.channels));
+  const r = await generateValidated(
+    llm,
+    { task: "draft", system: SYSTEM_BASE, prompt, input, signal },
+    draftSchemaFor(input.controls.channels),
+  );
   return { output: r.data.variants, toolCalls: [], validation: [r.layer], usage: r.usage };
 }

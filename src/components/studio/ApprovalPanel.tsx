@@ -25,7 +25,8 @@ export function ApprovalPanel(props: ApprovalPanelProps) {
   const [error, setError] = useState<string | null>(null);
 
   const submitReject = () => {
-    if (reason.trim().length < MIN_REASON) return setError(`Please give a reason (min ${MIN_REASON} characters).`);
+    if (reason.trim().length < MIN_REASON)
+      return setError(`Please give a reason (min ${MIN_REASON} characters).`);
     props.onReject(reason.trim());
   };
 
@@ -41,10 +42,23 @@ export function ApprovalPanel(props: ApprovalPanelProps) {
             : "AI drafted these variants; you decide. Approving issues a one-time approval token and runs the simulated publish."}
         </p>
         {rejecting ? (
-          <RejectForm reason={reason} error={error} busy={props.busy} onChange={(v) => { setReason(v); setError(null); }} onSubmit={submitReject} onCancel={() => setRejecting(false)} />
+          <RejectForm
+            reason={reason}
+            error={error}
+            busy={props.busy}
+            onChange={(v) => {
+              setReason(v);
+              setError(null);
+            }}
+            onSubmit={submitReject}
+            onCancel={() => setRejecting(false)}
+          />
         ) : (
           <div className="flex flex-wrap gap-2">
-            <Button onClick={props.onApprove} disabled={props.busy || !props.canApprove || props.escalated}>
+            <Button
+              onClick={props.onApprove}
+              disabled={props.busy || !props.canApprove || props.escalated}
+            >
               <Check aria-hidden /> Approve and publish (simulated)
             </Button>
             <Button variant="outline" onClick={() => setRejecting(true)} disabled={props.busy}>
@@ -71,8 +85,16 @@ interface RejectFormProps {
 
 function RejectForm({ reason, error, busy, onChange, onSubmit, onCancel }: RejectFormProps) {
   return (
-    <form className="flex flex-col gap-2" onSubmit={(e) => { e.preventDefault(); onSubmit(); }}>
-      <Label htmlFor="reject-reason">Reason for rejection (required, written to the audit log)</Label>
+    <form
+      className="flex flex-col gap-2"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit();
+      }}
+    >
+      <Label htmlFor="reject-reason">
+        Reason for rejection (required, written to the audit log)
+      </Label>
       <Textarea
         id="reject-reason"
         rows={2}
@@ -88,8 +110,12 @@ function RejectForm({ reason, error, busy, onChange, onSubmit, onCancel }: Rejec
         </p>
       )}
       <div className="flex gap-2">
-        <Button type="submit" variant="danger" disabled={busy}>Confirm rejection</Button>
-        <Button type="button" variant="ghost" onClick={onCancel}>Cancel</Button>
+        <Button type="submit" variant="danger" disabled={busy}>
+          Confirm rejection
+        </Button>
+        <Button type="button" variant="ghost" onClick={onCancel}>
+          Cancel
+        </Button>
       </div>
     </form>
   );

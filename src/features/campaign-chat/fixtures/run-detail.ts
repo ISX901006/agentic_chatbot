@@ -33,7 +33,8 @@ const citation = {
   docId: "airpods5-specs",
   title: "AirPods 5 technical specifications — Battery",
   category: "product",
-  excerpt: "With ANC on: up to 4 hours listening (USB-C model), up to 5 hours (Wireless Charging Case model)...",
+  excerpt:
+    "With ANC on: up to 4 hours listening (USB-C model), up to 5 hours (Wireless Charging Case model)...",
   sourceUrl: "https://support.apple.com/en-us/148760",
   keywordScore: 4.21,
   semanticScore: 0.83,
@@ -51,7 +52,9 @@ const pushVariant: Variant = {
     body: "AirPods 5 with ANC: up to 5 hrs listening (Wireless Charging Case model).",
     cta: "Explore AirPods 5",
   },
-  claims: [{ text: "up to 5 hrs listening (Wireless Charging Case model)", citations: [citation.chunkId] }],
+  claims: [
+    { text: "up to 5 hrs listening (Wireless Charging Case model)", citations: [citation.chunkId] },
+  ],
   complianceScore: 100,
   status: "passed",
   violations: [],
@@ -59,7 +62,12 @@ const pushVariant: Variant = {
   validation: [
     { layer: 1, name: "Schema", status: "pass", details: ["Matches push schema"] },
     { layer: 2, name: "Grounding", status: "pass", details: ["1/1 numeric claims cited"] },
-    { layer: 3, name: "Facts & policy", status: "pass", details: ["5 hours matches wireless model"] },
+    {
+      layer: 3,
+      name: "Facts & policy",
+      status: "pass",
+      details: ["5 hours matches wireless model"],
+    },
     { layer: 4, name: "Judge rubric", status: "pass", details: ["Average 4.67 >= 3.5"] },
     { layer: 5, name: "Human approval", status: "skipped", details: ["Pending reviewer"] },
   ],
@@ -84,29 +92,57 @@ export const fixtureRunDetail: RunDetail = {
         name: "research",
         agent: "Researcher",
         toolCalls: [
-          { tool: "searchKnowledge", permission: "read", input: { query: "battery life" }, outputSummary: "5 chunks", durationMs: 4 },
-          { tool: "getFactTable", permission: "read", input: {}, outputSummary: "facts v1", durationMs: 1 },
+          {
+            tool: "searchKnowledge",
+            permission: "read",
+            input: { query: "battery life" },
+            outputSummary: "5 chunks",
+            durationMs: 4,
+          },
+          {
+            tool: "getFactTable",
+            permission: "read",
+            input: {},
+            outputSummary: "facts v1",
+            durationMs: 1,
+          },
         ],
       },
       1,
     ),
     step({ name: "draft", agent: "Copywriter" }, 2),
-    step({ name: "guard", agent: "Brand Guardian", status: "failed", error: "1 hard violation" }, 3),
+    step(
+      { name: "guard", agent: "Brand Guardian", status: "failed", error: "1 hard violation" },
+      3,
+    ),
     step({ name: "draft", agent: "Copywriter", attempt: 2 }, 4),
     step({ name: "guard", agent: "Brand Guardian", attempt: 2 }, 5),
     step({ name: "estimate", agent: "Analyst" }, 6),
-    step({ name: "approval", agent: "Human reviewer", status: "waiting", finishedAt: null, durationMs: null }, 7),
+    step(
+      {
+        name: "approval",
+        agent: "Human reviewer",
+        status: "waiting",
+        finishedAt: null,
+        durationMs: null,
+      },
+      7,
+    ),
   ],
   plan: {
     tasks: ["Find commute-relevant features", "Draft push copy", "Check claims"],
     audienceAngle: "Calmer, more personal commutes during the festive rush.",
-    channelPlan: [{ channel: "push", objective: "Drive store visits", keyMessage: "ANC for the MRT" }],
+    channelPlan: [
+      { channel: "push", objective: "Drive store visits", keyMessage: "ANC for the MRT" },
+    ],
     researchQueries: ["battery life", "noise cancellation commute"],
   },
   evidence: {
     queries: ["battery life"],
     citations: [citation],
-    keyFacts: [{ statement: "Up to 5 h listening with ANC (wireless model)", citations: [citation.chunkId] }],
+    keyFacts: [
+      { statement: "Up to 5 h listening with ANC (wireless model)", citations: [citation.chunkId] },
+    ],
     retrievalMode: "hybrid",
     fallbackReason: null,
   },
@@ -114,6 +150,13 @@ export const fixtureRunDetail: RunDetail = {
   estimate: estimateCampaign(["push"]),
   approval: null,
   audit: [
-    { id: "a1", runId: RUN_ID, actor: "system", action: "run.created", detail: "Demo Mode", createdAt: at(0) },
+    {
+      id: "a1",
+      runId: RUN_ID,
+      actor: "system",
+      action: "run.created",
+      detail: "Demo Mode",
+      createdAt: at(0),
+    },
   ],
 };

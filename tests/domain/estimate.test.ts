@@ -23,7 +23,11 @@ describe("Analyst estimate maths", () => {
   });
 
   it("is deterministic and uses injected assumptions", () => {
-    const e = estimateCampaign(["push"], { ...ESTIMATE_ASSUMPTIONS, pushOptIns: 1000, pushOpenRate: 0.1 });
+    const e = estimateCampaign(["push"], {
+      ...ESTIMATE_ASSUMPTIONS,
+      pushOptIns: 1000,
+      pushOpenRate: 0.1,
+    });
     expect(e.totalReach).toBe(100);
   });
 
@@ -33,6 +37,8 @@ describe("Analyst estimate maths", () => {
   });
 
   it("labels the line as an illustrative estimate", () => {
-    expect(formatEstimateLine(estimateCampaign(["email"]))).toMatch(/^Illustrative estimate: ~5,000 people/);
+    expect(formatEstimateLine(estimateCampaign(["email"]))).toMatch(
+      /^Illustrative estimate: ~5,000 people/,
+    );
   });
 });

@@ -8,6 +8,13 @@ export function runAnalyst(channels: Channel[]): AgentResult<Estimate> {
     output: estimateCampaign(channels),
     toolCalls: [],
     usage: [],
-    validation: [{ layer: 3, name: "Deterministic maths", status: "pass", details: ["No LLM; assumptions listed with the result"] }],
+    validation: [
+      {
+        layer: 3,
+        name: "Deterministic maths",
+        status: "pass",
+        details: ["No LLM; assumptions listed with the result"],
+      },
+    ],
   };
 }

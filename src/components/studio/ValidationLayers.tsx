@@ -17,7 +17,9 @@ export function ValidationLayers({ layers }: { layers: ValidationLayerResult[] }
           <Badge variant={VARIANT[l.status]}>
             L{l.layer} {l.name}: {l.status}
           </Badge>
-          {l.details.length > 0 && <span className="text-muted-foreground">{l.details.join("; ")}</span>}
+          {l.details.length > 0 && (
+            <span className="text-muted-foreground">{l.details.join("; ")}</span>
+          )}
         </li>
       ))}
     </ol>

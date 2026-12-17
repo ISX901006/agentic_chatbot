@@ -37,7 +37,10 @@ export function useCampaignChatViewModel() {
   }, [detail, commands.create]);
 
   const mutationError =
-    commands.create.error ?? commands.approve.error ?? commands.reject.error ?? commands.cancel.error;
+    commands.create.error ??
+    commands.approve.error ??
+    commands.reject.error ??
+    commands.cancel.error;
 
   return {
     info: queries.info.data,
@@ -61,7 +64,8 @@ export function useCampaignChatViewModel() {
       newCampaign: () => setSelectedRunId(null),
       stop: () => commands.stop(selectedRunId),
       approve: () => selectedRunId && commands.approve.mutate(selectedRunId),
-      reject: (reason: string) => selectedRunId && commands.reject.mutate({ id: selectedRunId, reason }),
+      reject: (reason: string) =>
+        selectedRunId && commands.reject.mutate({ id: selectedRunId, reason }),
     },
   };
 }

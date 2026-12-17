@@ -3,7 +3,10 @@ import { Bm25Index } from "@/server/rag/bm25";
 import { tokenize } from "@/server/rag/tokenize";
 
 const index = new Bm25Index([
-  { id: "battery", text: "Battery life up to 5 hours with noise cancellation. Battery case charging." },
+  {
+    id: "battery",
+    text: "Battery life up to 5 hours with noise cancellation. Battery case charging.",
+  },
   { id: "water", text: "IP57 sweat and water resistance. Not for swimming." },
   { id: "price", text: "Price US$129 and US$149 models." },
   { id: "generic", text: "General overview of the product and the case." },
@@ -11,7 +14,12 @@ const index = new Bm25Index([
 
 describe("tokenize", () => {
   it("lowercases, splits, drops stopwords and stems plurals", () => {
-    expect(tokenize("The Battery of AirPods 5 is IP57!")).toEqual(["battery", "airpod", "5", "ip57"]);
+    expect(tokenize("The Battery of AirPods 5 is IP57!")).toEqual([
+      "battery",
+      "airpod",
+      "5",
+      "ip57",
+    ]);
     expect(tokenize("announcements batteries class")).toEqual(["announcement", "battery", "class"]);
   });
 });

@@ -11,7 +11,11 @@ export const LIST_POLL_MS = 5000;
 /** Read side of the chat ViewModel: info, run list, and the selected run (polled while active). */
 export function useRunQueries(selectedRunId: string | null) {
   const api = useApiClient();
-  const info = useQuery({ queryKey: queryKeys.info, queryFn: () => api.getInfo(), staleTime: 60_000 });
+  const info = useQuery({
+    queryKey: queryKeys.info,
+    queryFn: () => api.getInfo(),
+    staleTime: 60_000,
+  });
   const runs = useQuery({
     queryKey: queryKeys.runs,
     queryFn: () => api.listRuns(),

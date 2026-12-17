@@ -1,13 +1,5 @@
 export type NumericKind =
-  | "hours"
-  | "minutes"
-  | "price"
-  | "local-price"
-  | "percent"
-  | "grams"
-  | "ip"
-  | "chip"
-  | "bluetooth";
+  "hours" | "minutes" | "price" | "local-price" | "percent" | "grams" | "ip" | "chip" | "bluetooth";
 
 export interface NumericMention {
   kind: NumericKind;
@@ -38,7 +30,9 @@ export function extractNumericMentions(text: string): NumericMention[] {
     for (const m of text.matchAll(re)) {
       const index = m.index ?? 0;
       // "S$129" also matches the generic "$129" pattern; keep only the local-price match.
-      const shadowed = found.some((f) => f.kind === "local-price" && Math.abs(f.index - index) <= 4);
+      const shadowed = found.some(
+        (f) => f.kind === "local-price" && Math.abs(f.index - index) <= 4,
+      );
       if (kind === "price" && shadowed) continue;
       found.push({ kind, raw: m[0], value: m[1], index });
     }

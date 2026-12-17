@@ -60,11 +60,22 @@ export class Orchestrator {
     if (!record) return;
     const ac = new AbortController();
     this.controllers.set(runId, ac);
-    const ctx: RunCtx = { runId, goal: record.run.goal, controls: record.run.controls, signal: ac.signal };
+    const ctx: RunCtx = {
+      runId,
+      goal: record.run.goal,
+      controls: record.run.controls,
+      signal: ac.signal,
+    };
     try {
       await this.deps.repo.update(runId, (r) => {
         r.run.status = "running";
-        appendAudit(r, this.clock, "system", "run.started", `provider ${this.deps.llm.mode}/${this.deps.llm.model}`);
+        appendAudit(
+          r,
+          this.clock,
+          "system",
+          "run.started",
+          `provider ${this.deps.llm.mode}/${this.deps.llm.model}`,
+        );
       });
       await this.pipeline(ctx);
     } catch (err) {
@@ -75,7 +86,11 @@ export class Orchestrator {
   }
 
   private step<T>(ctx: RunCtx, spec: StepSpec<T>): Promise<T> {
-    const deps = { repo: this.deps.repo, clock: this.clock, timeoutMs: this.deps.stepTimeoutMs ?? DEFAULT_STEP_TIMEOUT_MS };
+    const deps = {
+      repo: this.deps.repo,
+      clock: this.clock,
+      timeoutMs: this.deps.stepTimeoutMs ?? DEFAULT_STEP_TIMEOUT_MS,
+    };
     return this.ensureActive(ctx).then(() => runStep(deps, ctx, spec));
   }
 
@@ -86,16 +101,38 @@ export class Orchestrator {
 
   private async pipeline(ctx: RunCtx) {
     const { llm, tools, repo } = this.deps;
-    const plan = await this.step(ctx, { name: "plan", agent: "Planner", input: { goal: ctx.goal, controls: ctx.controls }, execute: (s) => runPlanner(llm, { goal: ctx.goal, controls: ctx.controls }, s) });
+    const plan = await this.step(ctx, {
+      name: "plan",
+      agent: "Planner",
+      input: { goal: ctx.goal, controls: ctx.controls },
+      execute: (s) => runPlanner(llm, { goal: ctx.goal, controls: ctx.controls }, s),
+    });
     await repo.update(ctx.runId, (r) => void (r.plan = plan));
     const evidence = await this.step<EvidencePack>(ctx, {
-      name: "research", agent: "Researcher", input: { queries: plan.researchQueries },
-      summarize: (e) => ({ retrievalMode: e.retrievalMode, fallbackReason: e.fallbackReason, citations: e.citations.map((c) => c.chunkId), keyFacts: e.keyFacts }),
-      execute: (s) => runResearcher({ llm, tools: tools.scoped(RESEARCH_TOOLS) }, { goal: ctx.goal, plan }, { runId: ctx.runId, signal: s }),
+      name: "research",
+      agent: "Researcher",
+      input: { queries: plan.researchQueries },
+      summarize: (e) => ({
+        retrievalMode: e.retrievalMode,
+        fallbackReason: e.fallbackReason,
+        citations: e.citations.map((c) => c.chunkId),
+        keyFacts: e.keyFacts,
+      }),
+      execute: (s) =>
+        runResearcher(
+          { llm, tools: tools.scoped(RESEARCH_TOOLS) },
+          { goal: ctx.goal, plan },
+          { runId: ctx.runId, signal: s },
+        ),
     });
     await repo.update(ctx.runId, (r) => void (r.evidence = evidence));
     const allPassed = await this.draftAndGuard(ctx, plan, evidence);
-    const estimate = await this.step(ctx, { name: "estimate", agent: "Analyst", input: { channels: ctx.controls.channels }, execute: async () => runAnalyst(ctx.controls.channels) });
+    const estimate = await this.step(ctx, {
+      name: "estimate",
+      agent: "Analyst",
+      input: { channels: ctx.controls.channels },
+      execute: async () => runAnalyst(ctx.controls.channels),
+    });
     await repo.update(ctx.runId, (r) => void (r.estimate = estimate));
     await this.openApprovalGate(ctx, allPassed);
   }
@@ -109,11 +146,44 @@ export class Orchestrator {
     let feedback: RevisionFeedback[] = [];
     for (let attempt = 1; attempt <= max + 1; attempt++) {
       const controls = { ...ctx.controls, channels };
-      const drafts = await this.step<DraftVariant[]>(ctx, { name: "draft", agent: "Copywriter", attempt, input: { attempt, channels, feedback }, execute: (s) => runCopywriter(this.deps.llm, { goal: ctx.goal, controls, plan, keyFacts: evidence.keyFacts, chunks, attempt, feedback }, s) });
+      const drafts = await this.step<DraftVariant[]>(ctx, {
+        name: "draft",
+        agent: "Copywriter",
+        attempt,
+        input: { attempt, channels, feedback },
+        execute: (s) =>
+          runCopywriter(
+            this.deps.llm,
+            {
+              goal: ctx.goal,
+              controls,
+              plan,
+              keyFacts: evidence.keyFacts,
+              chunks,
+              attempt,
+              feedback,
+            },
+            s,
+          ),
+      });
       const guarded = await this.step<GuardedVariant[]>(ctx, {
-        name: "guard", agent: "Brand Guardian", attempt, input: { attempt, channels },
-        summarize: (g) => g.map((v) => ({ channel: v.draft.copy.channel, passed: v.passed, complianceScore: v.complianceScore, violations: v.violations.map((x) => x.rule) })),
-        execute: (s) => runGuardian({ llm: this.deps.llm, facts: this.deps.facts() }, { goal: ctx.goal, controls, drafts, evidenceIds }, s),
+        name: "guard",
+        agent: "Brand Guardian",
+        attempt,
+        input: { attempt, channels },
+        summarize: (g) =>
+          g.map((v) => ({
+            channel: v.draft.copy.channel,
+            passed: v.passed,
+            complianceScore: v.complianceScore,
+            violations: v.violations.map((x) => x.rule),
+          })),
+        execute: (s) =>
+          runGuardian(
+            { llm: this.deps.llm, facts: this.deps.facts() },
+            { goal: ctx.goal, controls, drafts, evidenceIds },
+            s,
+          ),
       });
       await this.saveVariants(ctx, guarded, attempt);
       const failing = guarded.filter((g) => !g.passed);
@@ -130,8 +200,17 @@ export class Orchestrator {
       r.run.revisionCount = attempt - 1;
       for (const g of guarded) {
         const v: Variant = {
-          id: this.clock.id("var"), runId: ctx.runId, channel: g.draft.copy.channel, revision: attempt, copy: g.draft.copy, claims: g.draft.claims,
-          complianceScore: g.complianceScore, status: g.passed ? "passed" : "failed", violations: g.violations, judge: g.judge, validation: g.validation,
+          id: this.clock.id("var"),
+          runId: ctx.runId,
+          channel: g.draft.copy.channel,
+          revision: attempt,
+          copy: g.draft.copy,
+          claims: g.draft.claims,
+          complianceScore: g.complianceScore,
+          status: g.passed ? "passed" : "failed",
+          violations: g.violations,
+          judge: g.judge,
+          validation: g.validation,
         };
         r.variants.push(v);
       }
@@ -141,24 +220,50 @@ export class Orchestrator {
   private openApprovalGate(ctx: RunCtx, allPassed: boolean) {
     return this.deps.repo.update(ctx.runId, (r) => {
       const now = this.clock.now().toISOString();
-      r.steps.push({ id: this.clock.id("step"), runId: ctx.runId, name: "approval", agent: "Human reviewer", attempt: 1, status: "waiting", startedAt: now, finishedAt: null, durationMs: null, input: { allPassed }, output: null, error: null, toolCalls: [], validation: [] });
+      r.steps.push({
+        id: this.clock.id("step"),
+        runId: ctx.runId,
+        name: "approval",
+        agent: "Human reviewer",
+        attempt: 1,
+        status: "waiting",
+        startedAt: now,
+        finishedAt: null,
+        durationMs: null,
+        input: { allPassed },
+        output: null,
+        error: null,
+        toolCalls: [],
+        validation: [],
+      });
       r.run.status = allPassed ? "awaiting_approval" : "escalated";
-      const detail = allPassed ? "All variants passed layers 1-4" : `Hard checks still failing after ${this.deps.maxRevisions ?? MAX_REVISIONS} revisions`;
-      appendAudit(r, this.clock, "system", allPassed ? "run.awaiting_approval" : "run.escalated", detail);
+      const detail = allPassed
+        ? "All variants passed layers 1-4"
+        : `Hard checks still failing after ${this.deps.maxRevisions ?? MAX_REVISIONS} revisions`;
+      appendAudit(
+        r,
+        this.clock,
+        "system",
+        allPassed ? "run.awaiting_approval" : "run.escalated",
+        detail,
+      );
     });
   }
 
   private async fail(ctx: RunCtx, err: Error) {
     const cancelled = err instanceof RunCancelledError || ctx.signal.aborted;
-    await this.deps.repo.update(ctx.runId, (r) => {
-      if (cancelled) {
-        if (r.run.status !== "cancelled") appendAudit(r, this.clock, "system", "run.cancelled", "Stopped during execution");
-        r.run.status = "cancelled";
-        return;
-      }
-      r.run.status = "failed";
-      r.run.error = err.message.slice(0, 300);
-      appendAudit(r, this.clock, "system", "run.failed", r.run.error);
-    }).catch(() => undefined);
+    await this.deps.repo
+      .update(ctx.runId, (r) => {
+        if (cancelled) {
+          if (r.run.status !== "cancelled")
+            appendAudit(r, this.clock, "system", "run.cancelled", "Stopped during execution");
+          r.run.status = "cancelled";
+          return;
+        }
+        r.run.status = "failed";
+        r.run.error = err.message.slice(0, 300);
+        appendAudit(r, this.clock, "system", "run.failed", r.run.error);
+      })
+      .catch(() => undefined);
   }
 }

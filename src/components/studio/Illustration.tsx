@@ -19,7 +19,13 @@ export function EarbudsIllustration({ className }: { className?: string }) {
         <ellipse cx="128" cy="96" rx="22" ry="26" />
         <rect x="120" y="112" width="14" height="56" rx="7" />
       </g>
-      <path d="M30 176 q40 -24 80 0 t80 0" fill="none" stroke="#4338ca" strokeWidth="3" opacity="0.5" />
+      <path
+        d="M30 176 q40 -24 80 0 t80 0"
+        fill="none"
+        stroke="#4338ca"
+        strokeWidth="3"
+        opacity="0.5"
+      />
     </svg>
   );
 }

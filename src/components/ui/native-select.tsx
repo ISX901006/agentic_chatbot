@@ -4,7 +4,10 @@ import { cn } from "@/lib/utils";
 // Deliberately a styled native <select> rather than Radix Select: native
 // selects get platform keyboard + screen-reader behaviour and mobile pickers
 // for free, which matters more here than custom option rendering.
-export function NativeSelect({ className, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
+export function NativeSelect({
+  className,
+  ...props
+}: React.SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <select
       className={cn(

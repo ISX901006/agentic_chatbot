@@ -16,7 +16,10 @@ describe("composerReducer (ViewModel state transitions)", () => {
   });
 
   it("caps the brief at the shared max length", () => {
-    const s = composerReducer(initialComposerState, { type: "setBrief", brief: "x".repeat(BRIEF_MAX_CHARS + 50) });
+    const s = composerReducer(initialComposerState, {
+      type: "setBrief",
+      brief: "x".repeat(BRIEF_MAX_CHARS + 50),
+    });
     expect(s.brief).toHaveLength(BRIEF_MAX_CHARS);
   });
 
@@ -27,7 +30,11 @@ describe("composerReducer (ViewModel state transitions)", () => {
 
   it("applies an example brief with its controls", () => {
     const ex = EXAMPLE_BRIEFS[1];
-    const s = composerReducer(initialComposerState, { type: "applyExample", brief: ex.brief, controls: ex.controls });
+    const s = composerReducer(initialComposerState, {
+      type: "applyExample",
+      brief: ex.brief,
+      controls: ex.controls,
+    });
     expect(s.brief).toBe(ex.brief);
     expect(s.controls).toEqual(ex.controls);
   });
@@ -57,7 +64,10 @@ describe("validateComposer", () => {
   });
 
   it("accepts and trims a valid brief", () => {
-    const r = validateComposer({ ...initialComposerState, brief: `  ${EXAMPLE_BRIEFS[0].brief}  ` });
+    const r = validateComposer({
+      ...initialComposerState,
+      brief: `  ${EXAMPLE_BRIEFS[0].brief}  `,
+    });
     expect(r.ok && r.input.goal).toBe(EXAMPLE_BRIEFS[0].brief);
   });
 });

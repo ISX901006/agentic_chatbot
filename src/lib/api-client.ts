@@ -49,12 +49,18 @@ export const httpApiClient: ApiClient = {
   createRun: (input, signal) =>
     request<RunDetail>("/api/runs", { method: "POST", body: JSON.stringify(input), signal }),
   approveRun: (id) =>
-    request<RunDetail>(`/api/runs/${encodeURIComponent(id)}/approve`, { method: "POST", body: "{}" }),
+    request<RunDetail>(`/api/runs/${encodeURIComponent(id)}/approve`, {
+      method: "POST",
+      body: "{}",
+    }),
   rejectRun: (id, reason) =>
     request<RunDetail>(`/api/runs/${encodeURIComponent(id)}/reject`, {
       method: "POST",
       body: JSON.stringify({ reason }),
     }),
   cancelRun: (id) =>
-    request<RunDetail>(`/api/runs/${encodeURIComponent(id)}/cancel`, { method: "POST", body: "{}" }),
+    request<RunDetail>(`/api/runs/${encodeURIComponent(id)}/cancel`, {
+      method: "POST",
+      body: "{}",
+    }),
 };

@@ -13,7 +13,8 @@ export interface DeterministicVerdict {
   hardFailure: boolean;
 }
 
-const describe = (v: Violation) => `[${v.rule}] ${v.message}${v.excerpt ? ` ("${v.excerpt}")` : ""}`;
+const describe = (v: Violation) =>
+  `[${v.rule}] ${v.message}${v.excerpt ? ` ("${v.excerpt}")` : ""}`;
 
 function layerStatus(violations: Violation[]): ValidationLayerResult["status"] {
   if (violations.some((v) => v.severity === "hard")) return "fail";
@@ -37,8 +38,20 @@ export function evaluateDeterministic(
   const coverage = `${grounding.numericCovered}/${grounding.numericTotal} numeric claims cited`;
   const layers: ValidationLayerResult[] = [
     { layer: 1, name: "Schema", status: "pass", details: [`Valid ${draft.copy.channel} schema`] },
-    { layer: 2, name: "Grounding", status: layerStatus(grounding.violations), details: [coverage, ...grounding.violations.map(describe)] },
-    { layer: 3, name: "Facts & policy", status: layerStatus(policy), details: policy.length ? policy.map(describe) : ["All figures match facts.json; no banned claims; channel rules met"] },
+    {
+      layer: 2,
+      name: "Grounding",
+      status: layerStatus(grounding.violations),
+      details: [coverage, ...grounding.violations.map(describe)],
+    },
+    {
+      layer: 3,
+      name: "Facts & policy",
+      status: layerStatus(policy),
+      details: policy.length
+        ? policy.map(describe)
+        : ["All figures match facts.json; no banned claims; channel rules met"],
+    },
   ];
   const violations = [...grounding.violations, ...policy];
   return { violations, layers, hardFailure: violations.some((v) => v.severity === "hard") };
@@ -47,12 +60,28 @@ export function evaluateDeterministic(
 /** Layer 4: judge rubric. Never runs (or counts) when layers 1-3 have a hard failure. */
 export function judgeLayer(judge: JudgeScore | null, hardFailure: boolean): ValidationLayerResult {
   if (hardFailure) {
-    return { layer: 4, name: "Judge rubric", status: "skipped", details: ["Skipped: hard failure in layers 1-3 (judge cannot override)"] };
+    return {
+      layer: 4,
+      name: "Judge rubric",
+      status: "skipped",
+      details: ["Skipped: hard failure in layers 1-3 (judge cannot override)"],
+    };
   }
-  if (!judge) return { layer: 4, name: "Judge rubric", status: "fail", details: ["No judge score available"] };
+  if (!judge)
+    return {
+      layer: 4,
+      name: "Judge rubric",
+      status: "fail",
+      details: ["No judge score available"],
+    };
   const avg = judgeAverage(judge);
   const ok = avg >= JUDGE_THRESHOLD;
-  return { layer: 4, name: "Judge rubric", status: ok ? "pass" : "fail", details: [`Average ${avg} ${ok ? ">=" : "<"} ${JUDGE_THRESHOLD}`] };
+  return {
+    layer: 4,
+    name: "Judge rubric",
+    status: ok ? "pass" : "fail",
+    details: [`Average ${avg} ${ok ? ">=" : "<"} ${JUDGE_THRESHOLD}`],
+  };
 }
 
 export const pendingHumanLayer: ValidationLayerResult = {

@@ -1,7 +1,15 @@
 import { z } from "zod";
 
 export const KNOWLEDGE_CATEGORIES = [
-  "company", "brand", "product", "audience", "channel", "seasonal", "policy", "sustainability", "faq",
+  "company",
+  "brand",
+  "product",
+  "audience",
+  "channel",
+  "seasonal",
+  "policy",
+  "sustainability",
+  "faq",
 ] as const;
 export type KnowledgeCategory = (typeof KNOWLEDGE_CATEGORIES)[number];
 
@@ -11,7 +19,9 @@ export const frontmatterSchema = z.object({
   category: z.enum(KNOWLEDGE_CATEGORIES),
   source: z.string().min(1),
   sourceUrl: z.url(),
-  updatedAt: z.union([z.string(), z.date()]).transform((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v)),
+  updatedAt: z
+    .union([z.string(), z.date()])
+    .transform((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v)),
 });
 export type DocMeta = z.infer<typeof frontmatterSchema>;
 

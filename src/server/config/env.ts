@@ -6,7 +6,10 @@ const blankToUndefined = (v: unknown) => (typeof v === "string" && v.trim() === 
 const envSchema = z.object({
   OPENAI_API_KEY: z.preprocess(blankToUndefined, z.string().min(10).optional()),
   OPENAI_MODEL: z.preprocess(blankToUndefined, z.string().min(1).optional()),
-  OPENAI_EMBEDDING_MODEL: z.preprocess(blankToUndefined, z.string().default("text-embedding-3-small")),
+  OPENAI_EMBEDDING_MODEL: z.preprocess(
+    blankToUndefined,
+    z.string().default("text-embedding-3-small"),
+  ),
   DATABASE_URL: z.preprocess(blankToUndefined, z.url().optional()),
 });
 

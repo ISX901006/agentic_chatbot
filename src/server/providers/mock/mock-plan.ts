@@ -36,26 +36,53 @@ export function mockPlan(input: PlanInput): Plan {
     audienceAngle: `A calmer, more personal soundtrack for ${AUDIENCE_MOMENT[controls.audience]}${season === "cny" ? " during the festive rush" : ""}, without losing awareness of surroundings.`,
     channelPlan: controls.channels.map((channel) => ({
       channel,
-      objective: channel === "email" ? "Explain the two models clearly" : channel === "instagram" ? "Stop the scroll with a seasonal hook" : "One timely reminder with a clear CTA",
-      keyMessage: "Active Noise Cancellation with open-fit comfort, honest battery figures per model",
+      objective:
+        channel === "email"
+          ? "Explain the two models clearly"
+          : channel === "instagram"
+            ? "Stop the scroll with a seasonal hook"
+            : "One timely reminder with a clear CTA",
+      keyMessage:
+        "Active Noise Cancellation with open-fit comfort, honest battery figures per model",
     })),
     researchQueries: [
       `${audience} ${AUDIENCE_MOMENT[controls.audience]}`,
       "noise cancellation transparency station announcements",
       "battery hours quick charge models price",
-      season === "generic" ? "brand voice inclusive language" : `${season === "cny" ? "Chinese New Year" : season === "school" ? "back to school" : "year-end travel"} seasonal campaign`,
+      season === "generic"
+        ? "brand voice inclusive language"
+        : `${season === "cny" ? "Chinese New Year" : season === "school" ? "back to school" : "year-end travel"} seasonal campaign`,
       "channel rules push email instagram",
     ],
   };
 }
 
 const FACT_CITATIONS: { statement: string; chunkId: string }[] = [
-  { statement: "Up to 4 hours listening with ANC on (USB-C model); up to 5 hours (Wireless Charging Case model)", chunkId: "airpods5-specs#battery" },
-  { statement: "US$129 (USB-C Charging Case) and US$149 (Wireless Charging Case) US list prices", chunkId: "airpods5-specs#models-and-price" },
-  { statement: "5 minutes in the case gives about 1 hour of listening", chunkId: "airpods5-specs#quick-charge" },
-  { statement: "Active Noise Cancellation reduces train rumble; it does not remove all sound", chunkId: "airpods5-features#active-noise-cancellation" },
-  { statement: "Transparency mode lets in surrounding sound such as station announcements", chunkId: "airpods5-features#adaptive-audio-and-transparency" },
-  { statement: "IP57 dust, sweat and water resistance; not for swimming", chunkId: "airpods5-specs#design-and-durability" },
+  {
+    statement:
+      "Up to 4 hours listening with ANC on (USB-C model); up to 5 hours (Wireless Charging Case model)",
+    chunkId: "airpods5-specs#battery",
+  },
+  {
+    statement: "US$129 (USB-C Charging Case) and US$149 (Wireless Charging Case) US list prices",
+    chunkId: "airpods5-specs#models-and-price",
+  },
+  {
+    statement: "5 minutes in the case gives about 1 hour of listening",
+    chunkId: "airpods5-specs#quick-charge",
+  },
+  {
+    statement: "Active Noise Cancellation reduces train rumble; it does not remove all sound",
+    chunkId: "airpods5-features#active-noise-cancellation",
+  },
+  {
+    statement: "Transparency mode lets in surrounding sound such as station announcements",
+    chunkId: "airpods5-features#adaptive-audio-and-transparency",
+  },
+  {
+    statement: "IP57 dust, sweat and water resistance; not for swimming",
+    chunkId: "airpods5-specs#design-and-durability",
+  },
 ];
 
 /** Deterministic researcher synthesis: only facts whose source chunk was actually retrieved. */

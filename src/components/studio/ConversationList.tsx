@@ -24,7 +24,9 @@ export function ConversationList({ runs, loading, selectedRunId, onSelect, onNew
       </h2>
       {loading && <p className="px-1 text-sm text-muted-foreground">Loading...</p>}
       {!loading && runs.length === 0 && (
-        <p className="px-1 text-sm text-muted-foreground">No campaigns yet. Start one from the composer.</p>
+        <p className="px-1 text-sm text-muted-foreground">
+          No campaigns yet. Start one from the composer.
+        </p>
       )}
       <ul className="flex flex-col gap-1 overflow-y-auto">
         {runs.map((r) => (
@@ -42,7 +44,10 @@ export function ConversationList({ runs, loading, selectedRunId, onSelect, onNew
               <span className="flex items-center gap-2">
                 <StatusBadge status={r.status} />
                 <time className="text-xs text-muted-foreground" dateTime={r.createdAt}>
-                  {new Date(r.createdAt).toLocaleTimeString("en-SG", { hour: "2-digit", minute: "2-digit" })}
+                  {new Date(r.createdAt).toLocaleTimeString("en-SG", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
                 </time>
               </span>
             </button>

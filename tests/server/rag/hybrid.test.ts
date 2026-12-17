@@ -5,7 +5,14 @@ import { createRetriever } from "@/server/rag";
 import type { Chunk, Embedder } from "@/server/rag/types";
 
 const chunk = (id: string, text: string, category: Chunk["category"] = "product"): Chunk => ({
-  id, docId: id.split("#")[0], title: id, heading: id, category, sourceUrl: "https://example.com", text, tokenEstimate: 10,
+  id,
+  docId: id.split("#")[0],
+  title: id,
+  heading: id,
+  category,
+  sourceUrl: "https://example.com",
+  text,
+  tokenEstimate: 10,
 });
 
 const chunks = [
@@ -29,13 +36,19 @@ const embedder = (v: number[] | Error): Embedder => ({
 
 describe("reciprocalRankFusion", () => {
   it("rewards items ranked well in both lists", () => {
-    const fused = reciprocalRankFusion([["a", "b", "c"], ["b", "c", "a"]]);
+    const fused = reciprocalRankFusion([
+      ["a", "b", "c"],
+      ["b", "c", "a"],
+    ]);
     expect(fused[0].id).toBe("b");
     expect(fused[0].score).toBeCloseTo(1 / 62 + 1 / 61);
   });
 
   it("includes items present in only one list, ranked below shared ones", () => {
-    const fused = reciprocalRankFusion([["a", "x"], ["a", "y"]]);
+    const fused = reciprocalRankFusion([
+      ["a", "x"],
+      ["a", "y"],
+    ]);
     expect(fused.map((f) => f.id)).toEqual(["a", "x", "y"]);
   });
 });
@@ -75,12 +88,16 @@ describe("HybridRetriever", () => {
   });
 
   it("applies the category filter before ranking", async () => {
-    const res = await new HybridRetriever({ chunks, vectors, embedder: null }).search("battery", { categories: ["policy"] });
+    const res = await new HybridRetriever({ chunks, vectors, embedder: null }).search("battery", {
+      categories: ["policy"],
+    });
     expect(res.results.map((x) => x.chunk.id)).toEqual(["p#policy"]);
   });
 
   it("retrieves the battery spec chunk from the real knowledge base", async () => {
-    const res = await createRetriever(null).search("AirPods 5 battery hours noise cancellation", { k: 3 });
+    const res = await createRetriever(null).search("AirPods 5 battery hours noise cancellation", {
+      k: 3,
+    });
     expect(res.results.map((x) => x.chunk.id)).toContain("airpods5-specs#battery");
   });
 });

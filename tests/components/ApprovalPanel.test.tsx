@@ -6,8 +6,13 @@ import { ApprovalPanel, type ApprovalPanelProps } from "@/components/studio/Appr
 
 const setup = (over: Partial<ApprovalPanelProps> = {}) => {
   const props: ApprovalPanelProps = {
-    escalated: false, canApprove: true, busy: false,
-    onApprove: vi.fn(), onReject: vi.fn(), onRegenerate: vi.fn(), ...over,
+    escalated: false,
+    canApprove: true,
+    busy: false,
+    onApprove: vi.fn(),
+    onReject: vi.fn(),
+    onRegenerate: vi.fn(),
+    ...over,
   };
   render(<ApprovalPanel {...props} />);
   return props;

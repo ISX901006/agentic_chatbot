@@ -30,7 +30,9 @@ describe("claim checker (layer 3 facts)", () => {
   });
 
   it("checks each figure against the nearest model in a two-model sentence", () => {
-    expect(rules("Up to 5 hours (Wireless Charging Case model) or up to 4 hours (USB-C model).")).toEqual([]);
+    expect(
+      rules("Up to 5 hours (Wireless Charging Case model) or up to 4 hours (USB-C model)."),
+    ).toEqual([]);
   });
 
   it("warns (soft) when a model-specific figure names no model", () => {
@@ -46,7 +48,9 @@ describe("claim checker (layer 3 facts)", () => {
   });
 
   it("validates IP rating, chip, weight, quick charge and percentages", () => {
-    expect(rules("IP57 rated, H2 chip, 4.3 g per earbud, 5 minutes for about 1 hour, 40% recycled.")).toEqual([]);
+    expect(
+      rules("IP57 rated, H2 chip, 4.3 g per earbud, 5 minutes for about 1 hour, 40% recycled."),
+    ).toEqual([]);
     expect(rules("IP68 with the H1 chip")).toEqual(["hard:fact-ip", "hard:fact-chip"]);
     expect(rules("10 minutes of charge")).toEqual(["hard:fact-minutes"]);
   });
@@ -79,18 +83,32 @@ describe("banned claims", () => {
 
 describe("channel rules", () => {
   it("fails push over 90 chars and passes at exactly 90", () => {
-    const push = (body: string) => checkChannelRules({ channel: "push", title: "t", body, cta: "Open" });
+    const push = (body: string) =>
+      checkChannelRules({ channel: "push", title: "t", body, cta: "Open" });
     expect(push("x".repeat(91)).map((v) => v.rule)).toEqual(["push-length"]);
     expect(push("x".repeat(90))).toEqual([]);
   });
 
   it("fails email subject over 60 chars and missing CTA", () => {
-    const v = checkChannelRules({ channel: "email", subject: "s".repeat(61), preheader: "", headline: "h", body: "b", cta: " " });
+    const v = checkChannelRules({
+      channel: "email",
+      subject: "s".repeat(61),
+      preheader: "",
+      headline: "h",
+      body: "b",
+      cta: " ",
+    });
     expect(v.map((x) => x.rule).sort()).toEqual(["cta-required", "email-subject-length"]);
   });
 
   it("requires an Instagram hook first line and alt text", () => {
-    const v = checkChannelRules({ channel: "instagram", caption: "\nbody", hashtags: [], altText: "", cta: "Tap" });
+    const v = checkChannelRules({
+      channel: "instagram",
+      caption: "\nbody",
+      hashtags: [],
+      altText: "",
+      cta: "Tap",
+    });
     expect(v.map((x) => x.rule).sort()).toEqual(["instagram-alt-text", "instagram-hook"]);
   });
 });
@@ -99,21 +117,34 @@ describe("grounding (layer 2)", () => {
   const ids = new Set(["airpods5-specs#battery", "airpods5-specs#models-and-price"]);
 
   it("requires 100% of numeric mentions to be covered by cited claims", () => {
-    const r = checkGrounding("Up to 5 hours. From US$129.", [{ text: "up to 5 hours", citations: ["airpods5-specs#battery"] }], ids);
+    const r = checkGrounding(
+      "Up to 5 hours. From US$129.",
+      [{ text: "up to 5 hours", citations: ["airpods5-specs#battery"] }],
+      ids,
+    );
     expect(r.numericCovered).toBe(1);
     expect(r.numericTotal).toBe(2);
     expect(r.violations.map((v) => v.rule)).toEqual(["numeric-uncited"]);
   });
 
   it("rejects citations that are not in this run's evidence pack", () => {
-    const r = checkGrounding("Up to 5 hours.", [{ text: "up to 5 hours", citations: ["made-up#chunk"] }], ids);
+    const r = checkGrounding(
+      "Up to 5 hours.",
+      [{ text: "up to 5 hours", citations: ["made-up#chunk"] }],
+      ids,
+    );
     expect(r.violations.map((v) => v.rule)).toEqual(["citation-unknown", "numeric-uncited"]);
   });
 });
 
 describe("evaluateDeterministic + judge layer", () => {
   const draft: DraftVariant = {
-    copy: { channel: "push", title: "Calmer rides", body: "Up to 30 hours of music on the MRT.", cta: "Explore" },
+    copy: {
+      channel: "push",
+      title: "Calmer rides",
+      body: "Up to 30 hours of music on the MRT.",
+      cta: "Explore",
+    },
     claims: [{ text: "Up to 30 hours of music", citations: ["airpods5-specs#battery"] }],
   };
 
@@ -133,6 +164,11 @@ describe("evaluateDeterministic + judge layer", () => {
 
   it("scores compliance from violation severities", () => {
     expect(complianceScore([])).toBe(100);
-    expect(complianceScore([{ rule: "a", severity: "hard", message: "" }, { rule: "b", severity: "soft", message: "" }])).toBe(65);
+    expect(
+      complianceScore([
+        { rule: "a", severity: "hard", message: "" },
+        { rule: "b", severity: "soft", message: "" },
+      ]),
+    ).toBe(65);
   });
 });

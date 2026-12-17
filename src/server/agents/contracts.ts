@@ -45,6 +45,9 @@ export interface JudgeInput {
 }
 
 export const judgeBatchSchema = z.object({
-  scores: z.array(judgeOutputSchema.extend({ channel: channelSchema })).min(1).max(3),
+  scores: z
+    .array(judgeOutputSchema.extend({ channel: channelSchema }))
+    .min(1)
+    .max(3),
 });
 export type JudgeBatch = z.infer<typeof judgeBatchSchema>;

@@ -16,7 +16,10 @@ type Ctx = { params: Promise<{ id: string }> };
 
 function limit(limiter: RateLimiter, req: Request) {
   const wait = limiter.check(clientKey(req.headers));
-  if (wait > 0) throw new HttpError(429, "rate_limited", `Too many requests. Try again in ${wait}s.`, { "retry-after": String(wait) });
+  if (wait > 0)
+    throw new HttpError(429, "rate_limited", `Too many requests. Try again in ${wait}s.`, {
+      "retry-after": String(wait),
+    });
 }
 
 const handle = (fn: () => Promise<Response>) => fn().catch(toErrorResponse);

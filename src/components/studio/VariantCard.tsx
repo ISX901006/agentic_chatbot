@@ -15,7 +15,9 @@ interface Props {
 
 /** One channel variant: preview, compliance verdict, judge scores, cited claims, violations. */
 export function VariantCard({ variant, citations }: Props) {
-  const cited = citations.filter((c) => variant.claims.some((cl) => cl.citations.includes(c.chunkId)));
+  const cited = citations.filter((c) =>
+    variant.claims.some((cl) => cl.citations.includes(c.chunkId)),
+  );
   return (
     <Card data-testid={`variant-${variant.channel}`}>
       <CardHeader className="flex-wrap">
@@ -26,7 +28,7 @@ export function VariantCard({ variant, citations }: Props) {
         {variant.revision > 1 && <Badge>Revision {variant.revision - 1}</Badge>}
         <ComplianceBadge variant={variant} />
       </CardHeader>
-      <CardContent className="grid gap-4 md:grid-cols-2">
+      <CardContent className="grid items-start gap-4 md:grid-cols-2">
         <ChannelPreview copy={variant.copy} />
         <div className="flex flex-col gap-3 text-sm">
           {variant.judge && <JudgeScores judge={variant.judge} />}
@@ -40,7 +42,11 @@ export function VariantCard({ variant, citations }: Props) {
   );
 }
 
-export function ComplianceBadge({ variant }: { variant: Pick<Variant, "status" | "complianceScore" | "violations"> }) {
+export function ComplianceBadge({
+  variant,
+}: {
+  variant: Pick<Variant, "status" | "complianceScore" | "violations">;
+}) {
   const hard = variant.violations.some((v) => v.severity === "hard");
   if (hard || variant.status === "failed") {
     return (
@@ -59,11 +65,19 @@ export function ComplianceBadge({ variant }: { variant: Pick<Variant, "status" |
 function JudgeScores({ judge }: { judge: JudgeScore }) {
   return (
     <section aria-label="Judge rubric scores">
-      <p className="text-xs font-semibold text-muted-foreground">Judge rubric (1-5), average {judgeAverage(judge)}</p>
+      <p className="text-xs font-semibold text-muted-foreground">
+        Judge rubric (1-5), average {judgeAverage(judge)}
+      </p>
       <dl className="mt-1 grid grid-cols-3 gap-2 text-xs">
         {(["brandVoice", "audienceFit", "clarity"] as const).map((k) => (
           <div key={k} className="rounded-md bg-muted px-2 py-1">
-            <dt className="text-muted-foreground">{k === "brandVoice" ? "Brand voice" : k === "audienceFit" ? "Audience fit" : "Clarity"}</dt>
+            <dt className="text-muted-foreground">
+              {k === "brandVoice"
+                ? "Brand voice"
+                : k === "audienceFit"
+                  ? "Audience fit"
+                  : "Clarity"}
+            </dt>
             <dd className="font-semibold tabular-nums">{judge[k]}/5</dd>
           </div>
         ))}
@@ -78,7 +92,8 @@ function JudgeScores({ judge }: { judge: JudgeScore }) {
 }
 
 function ClaimList({ variant }: { variant: Variant }) {
-  if (variant.claims.length === 0) return <p className="text-xs text-muted-foreground">No factual claims.</p>;
+  if (variant.claims.length === 0)
+    return <p className="text-xs text-muted-foreground">No factual claims.</p>;
   return (
     <section aria-label="Factual claims and citations">
       <p className="text-xs font-semibold text-muted-foreground">Factual claims</p>

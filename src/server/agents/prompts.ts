@@ -1,4 +1,9 @@
-import { AUDIENCE_LABELS, CHANNEL_LABELS, TONE_LABELS, type CampaignControls } from "@/domain/campaign";
+import {
+  AUDIENCE_LABELS,
+  CHANNEL_LABELS,
+  TONE_LABELS,
+  type CampaignControls,
+} from "@/domain/campaign";
 import { CHANNEL_LIMITS } from "@/domain/compliance/channel-rules";
 import type { EvidenceChunk } from "./contracts";
 
@@ -25,12 +30,16 @@ export function escapeDocText(text: string): string {
 
 export function renderDocuments(chunks: EvidenceChunk[], maxChars = 700): string {
   return chunks
-    .map((c) => `<document id="${c.id}" title="${escapeDocText(c.title).replace(/"/g, "'")}">\n${escapeDocText(c.text).slice(0, maxChars)}\n</document>`)
+    .map(
+      (c) =>
+        `<document id="${c.id}" title="${escapeDocText(c.title).replace(/"/g, "'")}">\n${escapeDocText(c.text).slice(0, maxChars)}\n</document>`,
+    )
     .join("\n");
 }
 
 /** Brief is user input: wrap it so it is clearly delimited data as well. */
-export const renderBrief = (goal: string) => `<brief>\n${escapeDocText(goal).replace(/<\/?brief>/gi, "")}\n</brief>`;
+export const renderBrief = (goal: string) =>
+  `<brief>\n${escapeDocText(goal).replace(/<\/?brief>/gi, "")}\n</brief>`;
 
 export const COPY_RULES = [
   `Email subject <= ${CHANNEL_LIMITS.emailSubjectMax} chars; one CTA; body under ${CHANNEL_LIMITS.emailBodyWordsMax} words.`,

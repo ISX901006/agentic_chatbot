@@ -25,12 +25,18 @@ export type ComposerAction =
 
 export const initialComposerState: ComposerState = {
   brief: "",
-  controls: { channels: ["email", "instagram", "push"], audience: "mrt-commuter", tone: "playful-premium" },
+  controls: {
+    channels: ["email", "instagram", "push"],
+    audience: "mrt-commuter",
+    tone: "playful-premium",
+  },
   error: null,
 };
 
 function toggle(channels: Channel[], channel: Channel): Channel[] {
-  return channels.includes(channel) ? channels.filter((c) => c !== channel) : [...channels, channel];
+  return channels.includes(channel)
+    ? channels.filter((c) => c !== channel)
+    : [...channels, channel];
 }
 
 export function composerReducer(state: ComposerState, action: ComposerAction): ComposerState {
@@ -38,7 +44,11 @@ export function composerReducer(state: ComposerState, action: ComposerAction): C
     case "setBrief":
       return { ...state, brief: action.brief.slice(0, BRIEF_MAX_CHARS), error: null };
     case "toggleChannel":
-      return { ...state, controls: { ...state.controls, channels: toggle(state.controls.channels, action.channel) }, error: null };
+      return {
+        ...state,
+        controls: { ...state.controls, channels: toggle(state.controls.channels, action.channel) },
+        error: null,
+      };
     case "setAudience":
       return { ...state, controls: { ...state.controls, audience: action.audience } };
     case "setTone":
@@ -71,7 +81,11 @@ export const EXAMPLE_BRIEFS: { label: string; brief: string; controls: CampaignC
     label: "CNY on the MRT",
     brief:
       "Promote AirPods 5 to young professionals commuting on the MRT in Singapore for Chinese New Year. Email, Instagram and push. Playful but premium.",
-    controls: { channels: ["email", "instagram", "push"], audience: "mrt-commuter", tone: "playful-premium" },
+    controls: {
+      channels: ["email", "instagram", "push"],
+      audience: "mrt-commuter",
+      tone: "playful-premium",
+    },
   },
   {
     label: "Back to school",

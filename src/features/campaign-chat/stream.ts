@@ -30,7 +30,10 @@ export function buildStreamItems(detail: RunDetail): StreamItem[] {
     items.push({
       kind: "approval",
       key: "approval",
-      canApprove: status === "awaiting_approval" && latest.length > 0 && latest.every((v) => v.status === "passed"),
+      canApprove:
+        status === "awaiting_approval" &&
+        latest.length > 0 &&
+        latest.every((v) => v.status === "passed"),
     });
   }
   if (TERMINAL_DECISIONS.has(status)) items.push({ kind: "summary", key: "summary" });

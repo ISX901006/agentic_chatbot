@@ -39,25 +39,44 @@ export function MessageStream(props: MessageStreamProps) {
   );
 }
 
-function StreamItemView({ item, detail, deciding, onApprove, onReject, onRegenerate }: MessageStreamProps & { item: StreamItem }) {
+function StreamItemView({
+  item,
+  detail,
+  deciding,
+  onApprove,
+  onReject,
+  onRegenerate,
+}: MessageStreamProps & { item: StreamItem }) {
   const citations = detail.evidence?.citations ?? [];
   switch (item.kind) {
     case "brief":
       return <BriefMessage goal={item.goal} detail={detail} />;
     case "step":
-      return <AgentStepCard step={item.step} citations={item.step.name === "research" ? citations : undefined} />;
+      return (
+        <AgentStepCard
+          step={item.step}
+          citations={item.step.name === "research" ? citations : undefined}
+        />
+      );
     case "variants":
       return (
         <section aria-label="Copy variants" className="flex flex-col gap-3">
-          {item.variants.map((v) => <VariantCard key={v.id} variant={v} citations={citations} />)}
+          {item.variants.map((v) => (
+            <VariantCard key={v.id} variant={v} citations={citations} />
+          ))}
           <EstimateLine detail={detail} />
         </section>
       );
     case "approval":
       return (
-        <ApprovalPanel escalated={detail.run.status === "escalated"} busy={deciding}
+        <ApprovalPanel
+          escalated={detail.run.status === "escalated"}
+          busy={deciding}
           canApprove={item.canApprove}
-          onApprove={onApprove} onReject={onReject} onRegenerate={onRegenerate} />
+          onApprove={onApprove}
+          onReject={onReject}
+          onRegenerate={onRegenerate}
+        />
       );
     case "summary":
       return <RunSummary detail={detail} />;
@@ -82,8 +101,19 @@ function BriefMessage({ goal, detail }: { goal: string; detail: RunDetail }) {
 function EndedNotice({ detail, onRegenerate }: { detail: RunDetail; onRegenerate: () => void }) {
   const failed = detail.run.status === "failed";
   return (
-    <div role="status" className={failed ? "rounded-lg bg-danger-soft p-3 text-sm text-danger" : "rounded-lg bg-muted p-3 text-sm"}>
-      <p>{failed ? `The run failed: ${detail.run.error ?? "unknown error"}. No copy was fabricated.` : "You stopped this run."}</p>
+    <div
+      role="status"
+      className={
+        failed
+          ? "rounded-lg bg-danger-soft p-3 text-sm text-danger"
+          : "rounded-lg bg-muted p-3 text-sm"
+      }
+    >
+      <p>
+        {failed
+          ? `The run failed: ${detail.run.error ?? "unknown error"}. No copy was fabricated.`
+          : "You stopped this run."}
+      </p>
       <Button size="sm" variant="outline" className="mt-2" onClick={onRegenerate}>
         <RefreshCw aria-hidden /> Regenerate from the same brief
       </Button>

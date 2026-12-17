@@ -29,11 +29,17 @@ const eslintConfig = defineConfig([
         {
           patterns: [
             { group: ["@/server/*", "@/server/**"], message: "Views must not import server code." },
-            { group: ["@/lib/api-client", "@/lib/api-client/*"], message: "Views must not fetch; use a ViewModel hook from src/features." },
+            {
+              group: ["@/lib/api-client", "@/lib/api-client/*"],
+              message: "Views must not fetch; use a ViewModel hook from src/features.",
+            },
           ],
         },
       ],
-      "no-restricted-globals": ["error", { name: "fetch", message: "Views never fetch directly; use a ViewModel." }],
+      "no-restricted-globals": [
+        "error",
+        { name: "fetch", message: "Views never fetch directly; use a ViewModel." },
+      ],
     },
   },
   {
@@ -41,7 +47,14 @@ const eslintConfig = defineConfig([
     rules: {
       "no-restricted-imports": [
         "error",
-        { patterns: [{ group: ["@/server/*", "@/server/**"], message: "ViewModels talk to the API client, not server code." }] },
+        {
+          patterns: [
+            {
+              group: ["@/server/*", "@/server/**"],
+              message: "ViewModels talk to the API client, not server code.",
+            },
+          ],
+        },
       ],
     },
   },
@@ -50,7 +63,14 @@ const eslintConfig = defineConfig([
     rules: {
       "no-restricted-imports": [
         "error",
-        { patterns: [{ group: ["@/server/*", "@/features/*", "@/components/*", "react", "next/*"], message: "Domain is framework-free." }] },
+        {
+          patterns: [
+            {
+              group: ["@/server/*", "@/features/*", "@/components/*", "react", "next/*"],
+              message: "Domain is framework-free.",
+            },
+          ],
+        },
       ],
     },
   },

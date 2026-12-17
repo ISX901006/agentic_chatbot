@@ -21,7 +21,15 @@ export function RunSummary({ detail }: { detail: RunDetail }) {
         <Markdown>{text}</Markdown>
         <p className="text-xs text-muted-foreground">
           Audit reference: <code>{run.id}</code> · {audit.length} audit entries
-          {approval && <> · decided <time dateTime={approval.createdAt}>{new Date(approval.createdAt).toLocaleString("en-SG")}</time></>}
+          {approval && (
+            <>
+              {" "}
+              · decided{" "}
+              <time dateTime={approval.createdAt}>
+                {new Date(approval.createdAt).toLocaleString("en-SG")}
+              </time>
+            </>
+          )}
         </p>
         {estimate && <EstimateLine detail={detail} />}
       </CardContent>
@@ -37,7 +45,9 @@ export function EstimateLine({ detail }: { detail: RunDetail }) {
       <p className="flex items-center gap-1 font-medium">
         <Calculator aria-hidden className="size-3" /> {formatEstimateLine(e)}
       </p>
-      <p className="mt-1 text-muted-foreground">Assumptions: {e.assumptions.join("; ")}. {e.caveat}</p>
+      <p className="mt-1 text-muted-foreground">
+        Assumptions: {e.assumptions.join("; ")}. {e.caveat}
+      </p>
     </div>
   );
 }

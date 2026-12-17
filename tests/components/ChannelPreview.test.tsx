@@ -5,21 +5,46 @@ import { ChannelPreview } from "@/components/studio/ChannelPreview";
 
 describe("ChannelPreview", () => {
   it("renders an email mockup with subject, headline and CTA", () => {
-    render(<ChannelPreview copy={{ channel: "email", subject: "Hello commute", preheader: "pre", headline: "Head", body: "Body", cta: "Shop now" }} />);
+    render(
+      <ChannelPreview
+        copy={{
+          channel: "email",
+          subject: "Hello commute",
+          preheader: "pre",
+          headline: "Head",
+          body: "Body",
+          cta: "Shop now",
+        }}
+      />,
+    );
     expect(screen.getByRole("figure", { name: "Email preview" })).toBeInTheDocument();
     expect(screen.getByText("Subject: Hello commute")).toBeInTheDocument();
     expect(screen.getByText("Shop now")).toBeInTheDocument();
   });
 
   it("renders the Instagram hook line separately and normalises hashtags", () => {
-    render(<ChannelPreview copy={{ channel: "instagram", caption: "Hook line!\nMore text", hashtags: ["CNY", "#MRT"], altText: "Abstract earbuds", cta: "Tap the link" }} />);
+    render(
+      <ChannelPreview
+        copy={{
+          channel: "instagram",
+          caption: "Hook line!\nMore text",
+          hashtags: ["CNY", "#MRT"],
+          altText: "Abstract earbuds",
+          cta: "Tap the link",
+        }}
+      />,
+    );
     expect(screen.getByText("Hook line!")).toBeInTheDocument();
     expect(screen.getByText("#CNY #MRT")).toBeInTheDocument();
     expect(screen.getByText("Alt text: Abstract earbuds")).toBeInTheDocument();
   });
 
   it("flags missing Instagram alt text", () => {
-    render(<ChannelPreview copy={{ channel: "instagram", caption: "Hook", hashtags: [], altText: "", cta: "Go" }} />);
+    render(
+      <ChannelPreview
+        copy={{ channel: "instagram", caption: "Hook", hashtags: [], altText: "", cta: "Go" }}
+      />,
+    );
     expect(screen.getByText("Alt text: (missing)")).toBeInTheDocument();
   });
 

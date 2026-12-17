@@ -36,7 +36,11 @@ export class ToolInputError extends Error {
 export type ApprovalVerifier = (runId: string, token: string) => Promise<boolean>;
 
 export interface ToolInvoker {
-  invoke<O>(name: string, input: unknown, ctx: ToolContext): Promise<{ output: O; record: ToolCallRecord }>;
+  invoke<O>(
+    name: string,
+    input: unknown,
+    ctx: ToolContext,
+  ): Promise<{ output: O; record: ToolCallRecord }>;
 }
 
 /**
@@ -60,11 +64,13 @@ export class ToolRegistry implements ToolInvoker {
     for (const name of allowed) {
       const tool = this.tools.get(name);
       if (!tool) throw new ToolInputError(`Unknown tool: ${name}`);
-      if (tool.permission !== "read") throw new ToolPermissionError(`Agents cannot be granted write tool ${name}`);
+      if (tool.permission !== "read")
+        throw new ToolPermissionError(`Agents cannot be granted write tool ${name}`);
     }
     return {
       invoke: (name, input, ctx) => {
-        if (!allowed.includes(name)) throw new ToolPermissionError(`Tool ${name} is not granted to this agent`);
+        if (!allowed.includes(name))
+          throw new ToolPermissionError(`Tool ${name} is not granted to this agent`);
         return this.invoke(name, input, ctx);
       },
     };
@@ -75,7 +81,8 @@ export class ToolRegistry implements ToolInvoker {
     if (!tool) throw new ToolInputError(`Unknown tool: ${name}`);
     await this.authorize(tool, ctx);
     const parsed = tool.inputSchema.safeParse(input);
-    if (!parsed.success) throw new ToolInputError(`Invalid input for ${name}: ${parsed.error.issues[0]?.message}`);
+    if (!parsed.success)
+      throw new ToolInputError(`Invalid input for ${name}: ${parsed.error.issues[0]?.message}`);
     const started = performance.now();
     const output = (await tool.execute(parsed.data, ctx)) as O;
     const record: ToolCallRecord = {
@@ -90,7 +97,8 @@ export class ToolRegistry implements ToolInvoker {
 
   private async authorize(tool: ToolDefinition<unknown, unknown>, ctx: ToolContext) {
     if (tool.permission === "read") return;
-    if (!ctx.approvalToken) throw new ToolPermissionError(`${tool.name} requires a human approval token`);
+    if (!ctx.approvalToken)
+      throw new ToolPermissionError(`${tool.name} requires a human approval token`);
     const ok = await this.verifyApproval(ctx.runId, ctx.approvalToken);
     if (!ok) throw new ToolPermissionError(`Approval token rejected for ${tool.name}`);
   }

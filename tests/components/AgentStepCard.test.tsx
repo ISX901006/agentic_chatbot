@@ -11,7 +11,9 @@ const step = (over: Partial<RunStep>): RunStep => ({ ...base, ...over });
 
 describe("AgentStepCard (tool-status card)", () => {
   it("shows a running state with an accessible status label and no duration", () => {
-    render(<AgentStepCard step={step({ status: "running", durationMs: null, finishedAt: null })} />);
+    render(
+      <AgentStepCard step={step({ status: "running", durationMs: null, finishedAt: null })} />,
+    );
     expect(screen.getByText("Status: In progress")).toBeInTheDocument();
     expect(screen.getByTestId("step-research")).toHaveAttribute("data-status", "running");
   });
@@ -24,7 +26,9 @@ describe("AgentStepCard (tool-status card)", () => {
   });
 
   it("shows failure with the error message", () => {
-    render(<AgentStepCard step={step({ status: "failed", error: "Schema invalid after repair" })} />);
+    render(
+      <AgentStepCard step={step({ status: "failed", error: "Schema invalid after repair" })} />,
+    );
     expect(screen.getByText("Status: Failed")).toBeInTheDocument();
     expect(screen.getByText("Schema invalid after repair")).toBeInTheDocument();
   });

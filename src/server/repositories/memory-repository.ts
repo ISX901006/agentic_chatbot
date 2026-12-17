@@ -44,7 +44,9 @@ export class InMemoryRunRepository implements RunRepository {
 
   private evict() {
     if (this.records.size <= MAX_RUNS) return;
-    const oldest = [...this.records.values()].sort((a, b) => a.run.createdAt.localeCompare(b.run.createdAt))[0];
+    const oldest = [...this.records.values()].sort((a, b) =>
+      a.run.createdAt.localeCompare(b.run.createdAt),
+    )[0];
     this.records.delete(oldest.run.id);
   }
 }

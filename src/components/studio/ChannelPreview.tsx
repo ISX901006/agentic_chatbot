@@ -39,19 +39,25 @@ function EmailPreview({ copy }: { copy: EmailCopy }) {
 function InstagramPreview({ copy }: { copy: InstagramCopy }) {
   const [hook, ...rest] = copy.caption.split("\n");
   return (
-    <figure aria-label="Instagram post preview" className="overflow-hidden rounded-lg border border-border">
+    <figure
+      aria-label="Instagram post preview"
+      className="overflow-hidden rounded-lg border border-border"
+    >
       <p className="px-3 py-2 text-xs font-semibold">yourbrand.concept</p>
-      <EarbudsIllustration className="aspect-square w-full" />
+      <EarbudsIllustration className="mx-auto aspect-square w-full max-w-72" />
       <div className="flex gap-3 px-3 pt-2 text-muted-foreground">
         <Heart aria-hidden className="size-4" />
         <MessageCircle aria-hidden className="size-4" />
       </div>
       <figcaption className="flex flex-col gap-1 p-3 text-sm">
         <p>
-          <span className="font-semibold">yourbrand.concept</span> <span className="font-medium">{hook}</span>
+          <span className="font-semibold">yourbrand.concept</span>{" "}
+          <span className="font-medium">{hook}</span>
         </p>
         {rest.length > 0 && <p className="whitespace-pre-line">{rest.join("\n").trim()}</p>}
-        <p className="text-accent">{copy.hashtags.map((h) => (h.startsWith("#") ? h : `#${h}`)).join(" ")}</p>
+        <p className="text-accent">
+          {copy.hashtags.map((h) => (h.startsWith("#") ? h : `#${h}`)).join(" ")}
+        </p>
         <p className="text-xs text-muted-foreground">CTA: {copy.cta}</p>
         <p className="text-xs text-muted-foreground">Alt text: {copy.altText || "(missing)"}</p>
       </figcaption>
@@ -61,7 +67,10 @@ function InstagramPreview({ copy }: { copy: InstagramCopy }) {
 
 function PushPreview({ copy }: { copy: PushCopy }) {
   return (
-    <figure aria-label="Push notification preview" className="rounded-2xl bg-slate-800 p-3">
+    <figure
+      aria-label="Push notification preview"
+      className="h-fit self-start rounded-2xl bg-slate-800 p-3"
+    >
       <div className="rounded-xl bg-white/95 p-3 shadow-sm">
         <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
           <Bell aria-hidden className="size-3" /> YOUR BRAND APP · now
@@ -70,7 +79,9 @@ function PushPreview({ copy }: { copy: PushCopy }) {
         <p className="text-sm">{copy.body}</p>
         <p className="mt-1 text-xs text-accent">{copy.cta}</p>
       </div>
-      <p className="mt-2 text-right text-[11px] text-slate-200 tabular-nums">{copy.body.length}/90 chars</p>
+      <p className="mt-2 text-right text-[11px] text-slate-200 tabular-nums">
+        {copy.body.length}/90 chars
+      </p>
     </figure>
   );
 }

@@ -53,7 +53,10 @@ describe("liveStatusText", () => {
     expect(liveStatusText(running)).toContain("Planner is working");
   });
   it("announces failures with the error", () => {
-    const failed: RunDetail = { ...withStatus("failed"), run: { ...withStatus("failed").run, error: "boom" } };
+    const failed: RunDetail = {
+      ...withStatus("failed"),
+      run: { ...withStatus("failed").run, error: "boom" },
+    };
     expect(liveStatusText(failed)).toContain("boom");
   });
 });

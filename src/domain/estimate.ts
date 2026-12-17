@@ -41,6 +41,8 @@ export interface Estimate {
   caveat: string;
 }
 
+const fmt = (n: number) => n.toLocaleString("en-US");
+
 function estimateChannel(channel: Channel, a: EstimateAssumptions): ChannelEstimate {
   switch (channel) {
     case "email":
@@ -48,7 +50,7 @@ function estimateChannel(channel: Channel, a: EstimateAssumptions): ChannelEstim
         channel,
         reach: Math.round(a.emailListSize * a.emailOpenRate),
         mediaCostUsd: 0,
-        formula: `${a.emailListSize} subscribers x ${a.emailOpenRate * 100}% open rate`,
+        formula: `${fmt(a.emailListSize)} subscribers x ${a.emailOpenRate * 100}% open rate`,
       };
     case "instagram": {
       const impressions = (a.instagramBudgetUsd / a.instagramCpmUsd) * 1000;
@@ -56,7 +58,7 @@ function estimateChannel(channel: Channel, a: EstimateAssumptions): ChannelEstim
         channel,
         reach: Math.round(impressions / a.instagramFrequency),
         mediaCostUsd: a.instagramBudgetUsd,
-        formula: `US$${a.instagramBudgetUsd} / US$${a.instagramCpmUsd} CPM x 1000 / ${a.instagramFrequency} frequency`,
+        formula: `US$${fmt(a.instagramBudgetUsd)} / US$${a.instagramCpmUsd} CPM x 1000 / ${a.instagramFrequency} frequency`,
       };
     }
     case "push":
@@ -64,7 +66,7 @@ function estimateChannel(channel: Channel, a: EstimateAssumptions): ChannelEstim
         channel,
         reach: Math.round(a.pushOptIns * a.pushOpenRate),
         mediaCostUsd: 0,
-        formula: `${a.pushOptIns} opted-in users x ${a.pushOpenRate * 100}% open rate`,
+        formula: `${fmt(a.pushOptIns)} opted-in users x ${a.pushOpenRate * 100}% open rate`,
       };
   }
 }

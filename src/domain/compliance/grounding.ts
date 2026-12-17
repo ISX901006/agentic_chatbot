@@ -20,7 +20,12 @@ function citationViolations(claim: Claim, evidenceIds: Set<string>): Violation[]
     });
   }
   if (claim.citations.length === 0) {
-    out.push({ rule: "citation-missing", severity: "hard", message: "Claim has no citation.", excerpt: claim.text });
+    out.push({
+      rule: "citation-missing",
+      severity: "hard",
+      message: "Claim has no citation.",
+      excerpt: claim.text,
+    });
   }
   return out;
 }
@@ -30,9 +35,15 @@ function citationViolations(claim: Claim, evidenceIds: Set<string>): Violation[]
  * needs at least one citation, and 100% of numeric mentions in the copy must
  * be covered by a validly cited claim containing the same figure.
  */
-export function checkGrounding(copyText: string, claims: Claim[], evidenceIds: Set<string>): GroundingResult {
+export function checkGrounding(
+  copyText: string,
+  claims: Claim[],
+  evidenceIds: Set<string>,
+): GroundingResult {
   const violations = claims.flatMap((c) => citationViolations(c, evidenceIds));
-  const valid = claims.filter((c) => c.citations.length > 0 && c.citations.every((id) => evidenceIds.has(id)));
+  const valid = claims.filter(
+    (c) => c.citations.length > 0 && c.citations.every((id) => evidenceIds.has(id)),
+  );
   const mentions = extractNumericMentions(copyText);
   let covered = 0;
   for (const m of mentions) {

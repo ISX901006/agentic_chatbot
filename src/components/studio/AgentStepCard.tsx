@@ -1,4 +1,12 @@
-import { CheckCircle2, ChevronDown, CircleSlash, Clock, Loader2, Wrench, XCircle } from "lucide-react";
+import {
+  CheckCircle2,
+  ChevronDown,
+  CircleSlash,
+  Clock,
+  Loader2,
+  Wrench,
+  XCircle,
+} from "lucide-react";
 import type { Citation } from "@/domain/plan";
 import { STEP_LABELS, type RunStep, type StepStatus } from "@/domain/run";
 import { Badge } from "@/components/ui/badge";
@@ -69,7 +77,10 @@ function TraceDetails({ step }: { step: RunStep }) {
   return (
     <Collapsible>
       <CollapsibleTrigger className="group flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">
-        <ChevronDown aria-hidden className="size-3 transition-transform group-data-[state=open]:rotate-180" />
+        <ChevronDown
+          aria-hidden
+          className="size-3 transition-transform group-data-[state=open]:rotate-180"
+        />
         Trace (input / output JSON)
       </CollapsibleTrigger>
       <CollapsibleContent>

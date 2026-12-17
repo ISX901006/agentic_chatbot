@@ -13,14 +13,17 @@ export const searchKnowledgeInput = z.object({
 export type SearchKnowledgeInput = z.infer<typeof searchKnowledgeInput>;
 
 /** Read-only: hybrid search over the knowledge base. */
-export function searchKnowledgeTool(retriever: Retriever): ToolDefinition<SearchKnowledgeInput, SearchResult> {
+export function searchKnowledgeTool(
+  retriever: Retriever,
+): ToolDefinition<SearchKnowledgeInput, SearchResult> {
   return {
     name: "searchKnowledge",
     description: "Hybrid (BM25 + embeddings) search over the product knowledge base.",
     permission: "read",
     inputSchema: searchKnowledgeInput,
     execute: (input) => retriever.search(input.query, { k: input.k, categories: input.categories }),
-    summarize: (o) => `${o.results.length} chunks, ${o.mode}${o.fallbackReason ? " (fallback)" : ""}`,
+    summarize: (o) =>
+      `${o.results.length} chunks, ${o.mode}${o.fallbackReason ? " (fallback)" : ""}`,
   };
 }
 
@@ -33,7 +36,9 @@ export function loadFactTable(): FactTable {
 }
 
 /** Read-only: the machine-readable fact table used by layer-3 checks. */
-export function getFactTableTool(load: () => FactTable = loadFactTable): ToolDefinition<Record<string, never>, FactTable> {
+export function getFactTableTool(
+  load: () => FactTable = loadFactTable,
+): ToolDefinition<Record<string, never>, FactTable> {
   return {
     name: "getFactTable",
     description: "Returns knowledge/facts.json (verified AirPods 5 facts).",

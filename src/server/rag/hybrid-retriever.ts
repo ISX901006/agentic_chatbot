@@ -22,7 +22,9 @@ export class HybridRetriever implements Retriever {
   private readonly byId: Map<string, Chunk>;
 
   constructor(private readonly deps: HybridRetrieverDeps) {
-    this.bm25 = new Bm25Index(deps.chunks.map((c) => ({ id: c.id, text: `${c.title}\n${c.text}` })));
+    this.bm25 = new Bm25Index(
+      deps.chunks.map((c) => ({ id: c.id, text: `${c.title}\n${c.text}` })),
+    );
     this.byId = new Map(deps.chunks.map((c) => [c.id, c]));
   }
 
@@ -36,10 +38,32 @@ export class HybridRetriever implements Retriever {
     const keyword = this.bm25.search(query, allowed).slice(0, CANDIDATES);
     const semantic = await this.semanticRank(query, allowed);
     if (!semantic.ok) {
-      return { results: this.toScored(keyword.map((r) => r.id), keyword, null, k), mode: "bm25", fallbackReason: semantic.reason };
+      return {
+        results: this.toScored(
+          keyword.map((r) => r.id),
+          keyword,
+          null,
+          k,
+        ),
+        mode: "bm25",
+        fallbackReason: semantic.reason,
+      };
     }
-    const fused = reciprocalRankFusion([keyword.map((r) => r.id), semantic.ranked.map((r) => r.id)]);
-    return { results: this.toScored(fused.map((f) => f.id), keyword, semantic.ranked, k, fused), mode: "hybrid", fallbackReason: null };
+    const fused = reciprocalRankFusion([
+      keyword.map((r) => r.id),
+      semantic.ranked.map((r) => r.id),
+    ]);
+    return {
+      results: this.toScored(
+        fused.map((f) => f.id),
+        keyword,
+        semantic.ranked,
+        k,
+        fused,
+      ),
+      mode: "hybrid",
+      fallbackReason: null,
+    };
   }
 
   private allowedIds(options: SearchOptions): Set<string> | undefined {
@@ -49,8 +73,10 @@ export class HybridRetriever implements Retriever {
   }
 
   private async semanticRank(query: string, allowed?: Set<string>) {
-    if (!this.deps.embedder) return { ok: false as const, reason: "Demo Mode: no embedding provider configured" };
-    if (this.deps.vectors.size === 0) return { ok: false as const, reason: "No cached embeddings (run npm run ingest)" };
+    if (!this.deps.embedder)
+      return { ok: false as const, reason: "Demo Mode: no embedding provider configured" };
+    if (this.deps.vectors.size === 0)
+      return { ok: false as const, reason: "No cached embeddings (run npm run ingest)" };
     try {
       const [qv] = await this.deps.embedder.embed([query]);
       const ranked = [...this.deps.vectors.entries()]
@@ -60,7 +86,10 @@ export class HybridRetriever implements Retriever {
         .slice(0, CANDIDATES);
       return { ok: true as const, ranked };
     } catch (err) {
-      return { ok: false as const, reason: `Embedding failed, BM25-only fallback: ${(err as Error).message}` };
+      return {
+        ok: false as const,
+        reason: `Embedding failed, BM25-only fallback: ${(err as Error).message}`,
+      };
     }
   }
 

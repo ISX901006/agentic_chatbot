@@ -3,7 +3,8 @@ import type { ChannelCopy, Claim } from "./copy";
 import type { EvidencePack, JudgeScore, Plan } from "./plan";
 import type { Estimate } from "./estimate";
 
-export type StepName = "plan" | "research" | "draft" | "guard" | "estimate" | "approval" | "publish";
+export type StepName =
+  "plan" | "research" | "draft" | "guard" | "estimate" | "approval" | "publish";
 export type StepStatus = "running" | "succeeded" | "failed" | "skipped" | "waiting";
 
 export const STEP_LABELS: Record<StepName, string> = {

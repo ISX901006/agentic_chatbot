@@ -4,7 +4,10 @@ export const RRF_K = 60;
  * Reciprocal Rank Fusion: score(d) = sum over lists of 1 / (k + rank_d).
  * Rank-based, so BM25 and cosine scores need no normalisation. Ties broken by id.
  */
-export function reciprocalRankFusion(lists: string[][], k = RRF_K): { id: string; score: number }[] {
+export function reciprocalRankFusion(
+  lists: string[][],
+  k = RRF_K,
+): { id: string; score: number }[] {
   const scores = new Map<string, number>();
   for (const list of lists) {
     list.forEach((id, index) => scores.set(id, (scores.get(id) ?? 0) + 1 / (k + index + 1)));

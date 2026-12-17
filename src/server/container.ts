@@ -29,12 +29,16 @@ function build(): Container {
   const llm: LlmProvider = live
     ? createOpenAIProvider(config.openaiApiKey as string, config.model as string)
     : createMockProvider({ latencyMs: DEMO_LATENCY_MS });
-  const embedder = live ? createOpenAIEmbedder(config.openaiApiKey as string, config.embeddingModel) : null;
+  const embedder = live
+    ? createOpenAIEmbedder(config.openaiApiKey as string, config.embeddingModel)
+    : null;
   const retriever = createRetriever(embedder);
   const repo: RunRepository = new InMemoryRunRepository();
   // The registry verifies approval tokens through the service; wire lazily to avoid a cycle.
   let service: RunService | null = null;
-  const tools = new ToolRegistry((runId, token) => (service ? service.verifyApproval(runId, token) : Promise.resolve(false)))
+  const tools = new ToolRegistry((runId, token) =>
+    service ? service.verifyApproval(runId, token) : Promise.resolve(false),
+  )
     .register(searchKnowledgeTool(retriever))
     .register(getFactTableTool())
     .register(publishCampaignTool());
@@ -44,7 +48,12 @@ function build(): Container {
   return {
     config,
     service,
-    info: { providerMode: llm.mode, model: live ? config.model : null, retrieval: embedder && hasVectors ? "hybrid" : "bm25", persistence: repo.kind },
+    info: {
+      providerMode: llm.mode,
+      model: live ? config.model : null,
+      retrieval: embedder && hasVectors ? "hybrid" : "bm25",
+      persistence: repo.kind,
+    },
   };
 }
 

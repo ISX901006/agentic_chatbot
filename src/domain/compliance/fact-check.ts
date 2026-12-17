@@ -47,7 +47,12 @@ function allowedHours(facts: FactTable, model: ModelKey | null): Set<number> {
   return new Set([...values, facts.shared.quickChargeHours]);
 }
 
-const violation = (severity: Violation["severity"], rule: string, message: string, excerpt: string): Violation => ({
+const violation = (
+  severity: Violation["severity"],
+  rule: string,
+  message: string,
+  excerpt: string,
+): Violation => ({
   rule,
   severity,
   message,
@@ -59,24 +64,43 @@ function checkHours(m: NumericMention, text: string, facts: FactTable): Violatio
   const model = modelFor(m, text, facts);
   if (!allowedHours(facts, model).has(value)) {
     const where = model ? ` for the ${facts.models[model].name}` : "";
-    return [violation("hard", "fact-battery", `${value} hours does not match facts.json${where}.`, m.raw)];
+    return [
+      violation("hard", "fact-battery", `${value} hours does not match facts.json${where}.`, m.raw),
+    ];
   }
   const shared = MODEL_KEYS.every((k) => allowedHours(facts, k).has(value));
   if (model || shared) return [];
-  return [violation("soft", "battery-model-unspecified", `${value} hours differs by model; name the model.`, m.raw)];
+  return [
+    violation(
+      "soft",
+      "battery-model-unspecified",
+      `${value} hours differs by model; name the model.`,
+      m.raw,
+    ),
+  ];
 }
 
 function checkPrice(m: NumericMention, text: string, facts: FactTable): Violation[] {
   const value = Number(m.value);
   const prices = MODEL_KEYS.map((k) => facts.models[k].priceUsd);
   if (!prices.includes(value)) {
-    return [violation("hard", "fact-price", `Price ${m.raw} is not a list price in facts.json.`, m.raw)];
+    return [
+      violation("hard", "fact-price", `Price ${m.raw} is not a list price in facts.json.`, m.raw),
+    ];
   }
   // Mask the price itself so it does not count as its own model mention.
-  const masked = text.slice(0, m.index) + " ".repeat(m.raw.length) + text.slice(m.index + m.raw.length);
+  const masked =
+    text.slice(0, m.index) + " ".repeat(m.raw.length) + text.slice(m.index + m.raw.length);
   const model = modelFor(m, masked, facts);
   if (model && facts.models[model].priceUsd !== value) {
-    return [violation("hard", "fact-price-model", `${m.raw} is not the price of the ${facts.models[model].name}.`, m.raw)];
+    return [
+      violation(
+        "hard",
+        "fact-price-model",
+        `${m.raw} is not the price of the ${facts.models[model].name}.`,
+        m.raw,
+      ),
+    ];
   }
   if (/^US\$/i.test(m.raw)) return [];
   return [violation("soft", "currency-label", "Label prices as US$ (USD list price).", m.raw)];
@@ -86,13 +110,31 @@ function checkSimple(m: NumericMention, facts: FactTable): Violation[] {
   const s = facts.shared;
   const n = Number(m.value);
   const rules: Partial<Record<NumericMention["kind"], { ok: boolean; message: string }>> = {
-    minutes: { ok: n === s.quickChargeMinutes, message: `Only "${s.quickChargeMinutes} minutes = about ${s.quickChargeHours} hour" is supported.` },
-    percent: { ok: [s.recycledContentPercent, s.fiberBasedPackagingPercent].includes(n), message: "Percentage is not in facts.json." },
-    grams: { ok: n === s.weightPerEarbudGrams, message: `Weight must be ${s.weightPerEarbudGrams} g per earbud.` },
-    ip: { ok: `IP${m.value}`.toUpperCase() === s.ipRating, message: `Rating must be ${s.ipRating}.` },
+    minutes: {
+      ok: n === s.quickChargeMinutes,
+      message: `Only "${s.quickChargeMinutes} minutes = about ${s.quickChargeHours} hour" is supported.`,
+    },
+    percent: {
+      ok: [s.recycledContentPercent, s.fiberBasedPackagingPercent].includes(n),
+      message: "Percentage is not in facts.json.",
+    },
+    grams: {
+      ok: n === s.weightPerEarbudGrams,
+      message: `Weight must be ${s.weightPerEarbudGrams} g per earbud.`,
+    },
+    ip: {
+      ok: `IP${m.value}`.toUpperCase() === s.ipRating,
+      message: `Rating must be ${s.ipRating}.`,
+    },
     chip: { ok: `H${m.value}` === s.chip, message: `Chip must be ${s.chip}.` },
-    bluetooth: { ok: m.value === s.bluetooth, message: `Bluetooth version must be ${s.bluetooth}.` },
-    "local-price": { ok: false, message: "Singapore pricing is not in the knowledge base; use US$ list prices only." },
+    bluetooth: {
+      ok: m.value === s.bluetooth,
+      message: `Bluetooth version must be ${s.bluetooth}.`,
+    },
+    "local-price": {
+      ok: false,
+      message: "Singapore pricing is not in the knowledge base; use US$ list prices only.",
+    },
   };
   const r = rules[m.kind];
   return r && !r.ok ? [violation("hard", `fact-${m.kind}`, r.message, m.raw)] : [];

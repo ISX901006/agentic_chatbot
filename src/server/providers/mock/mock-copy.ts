@@ -12,13 +12,36 @@ const C = {
 };
 
 const SEASON_COPY: Record<Season, { subject: string; hook: string; line: string; tag: string }> = {
-  cny: { subject: "Fresh starts, calmer commutes this CNY", hook: "New year, new soundtrack for the ride.", line: "Between reunion dinners and visits across the island,", tag: "ChineseNewYear" },
-  school: { subject: "Focus mode for the new semester", hook: "New semester, same playlist, less noise.", line: "From lecture halls to late-night revision,", tag: "BackToSchool" },
-  travel: { subject: "Calmer journeys, gate to gate", hook: "Take-off sounds better with less cabin noise.", line: "From the departure hall to your seat,", tag: "TravelSeason" },
-  generic: { subject: "Meet AirPods 5: open-fit, with ANC", hook: "Open-fit comfort meets noise cancellation.", line: "Wherever your day takes you,", tag: "EverydayAudio" },
+  cny: {
+    subject: "Fresh starts, calmer commutes this CNY",
+    hook: "New year, new soundtrack for the ride.",
+    line: "Between reunion dinners and visits across the island,",
+    tag: "ChineseNewYear",
+  },
+  school: {
+    subject: "Focus mode for the new semester",
+    hook: "New semester, same playlist, less noise.",
+    line: "From lecture halls to late-night revision,",
+    tag: "BackToSchool",
+  },
+  travel: {
+    subject: "Calmer journeys, gate to gate",
+    hook: "Take-off sounds better with less cabin noise.",
+    line: "From the departure hall to your seat,",
+    tag: "TravelSeason",
+  },
+  generic: {
+    subject: "Meet AirPods 5: open-fit, with ANC",
+    hook: "Open-fit comfort meets noise cancellation.",
+    line: "Wherever your day takes you,",
+    tag: "EverydayAudio",
+  },
 };
 
-const BATTERY_CLAIM = { text: "up to 5 hours of listening with ANC on (Wireless Charging Case model)", citations: [C.battery] };
+const BATTERY_CLAIM = {
+  text: "up to 5 hours of listening with ANC on (Wireless Charging Case model)",
+  citations: [C.battery],
+};
 
 function email(season: Season, moment: string, flawed: boolean): DraftVariant {
   const s = SEASON_COPY[season];
@@ -32,11 +55,17 @@ function email(season: Season, moment: string, flawed: boolean): DraftVariant {
       cta: "Find your pair",
     },
     claims: [
-      { text: "Active Noise Cancellation and Transparency mode", citations: [C.anc, C.transparency] },
+      {
+        text: "Active Noise Cancellation and Transparency mode",
+        citations: [C.anc, C.transparency],
+      },
       BATTERY_CLAIM,
       { text: "up to 4 hours with the USB-C model", citations: [C.battery] },
       { text: "5 minutes in the case gives about 1 hour", citations: [C.quick] },
-      { text: "US$129 (USB-C model) or US$149 (Wireless Charging Case model)", citations: [C.price] },
+      {
+        text: "US$129 (USB-C model) or US$149 (Wireless Charging Case model)",
+        citations: [C.price],
+      },
     ],
   };
 }
@@ -52,7 +81,10 @@ function instagram(season: Season, moment: string, flawed: boolean): DraftVarian
       altText: "Illustration of two white earbuds on a warm gradient with a red festive circle.",
       cta: "Tap the link to compare both models",
     },
-    claims: [{ text: "Active Noise Cancellation with open-fit comfort", citations: [C.anc] }, BATTERY_CLAIM],
+    claims: [
+      { text: "Active Noise Cancellation with open-fit comfort", citations: [C.anc] },
+      BATTERY_CLAIM,
+    ],
   };
 }
 
@@ -66,7 +98,9 @@ function push(flawed: boolean): DraftVariant {
         : "AirPods 5 with ANC: up to 5 hours listening (Wireless Charging Case model).",
       cta: "Explore AirPods 5",
     },
-    claims: [{ text: "up to 5 hours listening (Wireless Charging Case model)", citations: [C.battery] }],
+    claims: [
+      { text: "up to 5 hours listening (Wireless Charging Case model)", citations: [C.battery] },
+    ],
   };
 }
 
@@ -79,7 +113,8 @@ export function mockDraft(input: DraftInput): CopywriterOutput {
   const season = detectSeason(input.goal);
   const moment = AUDIENCE_MOMENT[input.controls.audience];
   const order: Channel[] = ["instagram", "push", "email"];
-  const flawedChannel = input.attempt === 1 ? order.find((c) => input.controls.channels.includes(c)) : undefined;
+  const flawedChannel =
+    input.attempt === 1 ? order.find((c) => input.controls.channels.includes(c)) : undefined;
   const build: Record<Channel, (f: boolean) => DraftVariant> = {
     email: (f) => email(season, moment, f),
     instagram: (f) => instagram(season, moment, f),
@@ -93,7 +128,8 @@ export function mockJudge(input: JudgeInput): JudgeBatch {
   return {
     scores: input.variants.map((v) => {
       const bangs = (v.text.match(/!/g) ?? []).length;
-      const mentionsMoment = v.text.includes(AUDIENCE_MOMENT[input.controls.audience]) || v.channel === "push";
+      const mentionsMoment =
+        v.text.includes(AUDIENCE_MOMENT[input.controls.audience]) || v.channel === "push";
       return {
         channel: v.channel,
         brandVoice: bangs > 1 ? 3 : 4,
@@ -101,7 +137,9 @@ export function mockJudge(input: JudgeInput): JudgeBatch {
         clarity: v.text.length < 700 ? 5 : 4,
         reasons: [
           "Demo Mode heuristic judge (not an LLM): checks tone markers, audience moment and length.",
-          mentionsMoment ? "Speaks to the selected audience moment." : "Audience moment could be more specific.",
+          mentionsMoment
+            ? "Speaks to the selected audience moment."
+            : "Audience moment could be more specific.",
         ],
       };
     }),
