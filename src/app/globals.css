@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. White background, dark grey text, a single indigo accent.
+ * Contrast checked against WCAG 2.2 AA: foreground #1f2937 on #fff = 14.7:1,
+ * muted #4b5563 on #fff = 7.6:1, accent #4338ca on #fff = 7.9:1.
+ */
+:root {
+  --background: #ffffff;
+  --foreground: #1f2937;
+  --muted: #f8fafc;
+  --muted-foreground: #4b5563;
+  --border: #e5e7eb;
+  --accent: #4338ca;
+  --accent-soft: #eef2ff;
+  --accent-foreground: #ffffff;
+  --success: #047857;
+  --success-soft: #ecfdf5;
+  --warning: #92400e;
+  --warning-soft: #fffbeb;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --radius-lg: var(--radius);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Visible focus for keyboard users (WCAG 2.4.7 / 2.4.11). */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.prose-agent p { margin: 0.25rem 0; }
+.prose-agent ul { list-style: disc; padding-left: 1.25rem; }
+.prose-agent ol { list-style: decimal; padding-left: 1.25rem; }
+.prose-agent strong { font-weight: 600; }
+.prose-agent code { font-family: var(--font-mono); font-size: 0.85em; background: var(--muted); padding: 0 0.25rem; border-radius: 0.25rem; }

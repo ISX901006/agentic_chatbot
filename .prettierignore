@@ -1,0 +1,5 @@
+.next
+node_modules
+coverage
+knowledge/embeddings.json
+package-lock.json
