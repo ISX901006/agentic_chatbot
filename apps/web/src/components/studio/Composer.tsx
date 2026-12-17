@@ -4,8 +4,6 @@ import { Send, Square } from "lucide-react";
 import {
   AUDIENCE_LABELS,
   AUDIENCES,
-  CHANNEL_LABELS,
-  CHANNELS,
   DEFAULT_WORD_TARGET,
   PUSH_MAX_CHARS,
   TONE_LABELS,
@@ -19,6 +17,7 @@ import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { ChannelSelect } from "./ChannelSelect";
 
 export interface ComposerProps {
   state: ComposerState;
@@ -116,24 +115,11 @@ function QuickControls({
 }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <div role="group" aria-label="Channels" className="flex gap-1">
-        {CHANNELS.map((c) => {
-          const on = state.controls.channels.includes(c);
-          return (
-            <Button
-              key={c}
-              type="button"
-              size="sm"
-              variant={on ? "soft" : "outline"}
-              aria-pressed={on}
-              disabled={disabled}
-              onClick={() => dispatch({ type: "toggleChannel", channel: c })}
-            >
-              {CHANNEL_LABELS[c]}
-            </Button>
-          );
-        })}
-      </div>
+      <ChannelSelect
+        value={state.controls.channels}
+        disabled={disabled}
+        onToggle={(channel) => dispatch({ type: "toggleChannel", channel })}
+      />
       <ControlSelect
         label="Audience"
         value={state.controls.audience}

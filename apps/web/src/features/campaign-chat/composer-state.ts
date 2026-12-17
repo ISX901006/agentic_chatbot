@@ -40,10 +40,10 @@ export const initialComposerState: ComposerState = {
   error: null,
 };
 
+/** Toggle a channel, keeping at least one selected (the API requires one). */
 function toggle(channels: Channel[], channel: Channel): Channel[] {
-  return channels.includes(channel)
-    ? channels.filter((c) => c !== channel)
-    : [...channels, channel];
+  if (!channels.includes(channel)) return [...channels, channel];
+  return channels.length > 1 ? channels.filter((c) => c !== channel) : channels;
 }
 
 export function composerReducer(state: ComposerState, action: ComposerAction): ComposerState {
