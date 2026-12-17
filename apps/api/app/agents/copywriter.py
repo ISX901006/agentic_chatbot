@@ -8,9 +8,10 @@ from __future__ import annotations
 import json
 import uuid
 from collections.abc import Callable
+from dataclasses import dataclass
 
 from app.agents.deps import AgentDeps
-from app.agents.recorder import recorded_step
+from app.agents.recorder import audit, recorded_step
 from app.agents.researcher import format_evidence
 from app.agents.schemas import CopyDraft, EmailDraft, InstagramDraft, PushDraft
 from app.agents.structured import call_structured
@@ -28,6 +29,18 @@ from app.domain.models import (
     Variant,
 )
 from app.prompts import copywriter as prompt
+
+
+@dataclass(frozen=True)
+class Refinement:
+    """A reviewer's follow-up instruction plus the current latest version per channel
+    (reviewer edits included), which the Copywriter revises."""
+
+    instruction: str
+    current: dict[Channel, Variant]
+
+    def current_copy_json(self) -> str:
+        return json.dumps({c: v.copy_.model_dump(by_alias=True) for c, v in self.current.items()})
 
 
 def to_copy(channel: Channel, draft: CopyDraft) -> tuple[ChannelCopy, list[Claim]]:
@@ -67,6 +80,7 @@ def _variables(
     evidence: EvidencePack,
     channels: list[Channel],
     feedback: dict[str, list[str]],
+    refinement: Refinement | None = None,
 ) -> dict[str, str]:
     channel_plan = [p.model_dump(by_alias=True) for p in plan.channel_plan if p.channel in channels]
     return {
@@ -79,6 +93,8 @@ def _variables(
         "key_facts": json.dumps([k.model_dump() for k in evidence.key_facts]),
         "length_rules": length_brief(channels, controls.word_target),
         "feedback": json.dumps(feedback) if feedback else "none",
+        "current_copy": refinement.current_copy_json() if refinement else "none",
+        "instruction": refinement.instruction if refinement else "none",
     }
 
 
@@ -92,12 +108,14 @@ def run_copywriter(
     channels: list[Channel],
     attempt: int,
     feedback: dict[str, list[str]],
+    refinement: Refinement | None = None,
 ) -> list[Variant]:
     step_input = {
         "channels": channels,
         "attempt": attempt,
         "wordTarget": controls.word_target,
         "feedback": feedback,
+        "instruction": refinement.instruction if refinement else None,
         "promptVersion": prompt.VERSION,
     }
     with recorded_step(deps.repo, run_id, "draft", "Copywriter", attempt, step_input) as handle:
@@ -108,13 +126,15 @@ def run_copywriter(
             "channels": channels,
             "all_channels": controls.channels,
             "attempt": attempt,
+            "instruction": refinement.instruction if refinement else None,
+            "current": refinement.current if refinement else {},
         }
         draft = call_structured(
             deps.provider,
             handle,
             CopyDraft,
             prompt.PROMPT,
-            _variables(goal, controls, plan, evidence, channels, feedback),
+            _variables(goal, controls, plan, evidence, channels, feedback, refinement),
             context,
             validate=_validator(channels),
         )
@@ -137,4 +157,12 @@ def run_copywriter(
                 )
             )
         handle.set_output({"variants": [v.model_dump(by_alias=True) for v in variants]})
-        return variants
+    if refinement is not None:
+        audit(
+            deps.repo,
+            run_id,
+            "Copywriter",
+            "copy.revised",
+            f"Attempt {attempt}: revised {', '.join(channels)} from the reviewer instruction",
+        )
+    return variants

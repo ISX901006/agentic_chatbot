@@ -171,6 +171,29 @@ class RunService:
             self._execute(run_id, {"decision": "rejected"})
         return self.get(run_id)
 
+    def refine(self, run_id: str, instruction: str) -> RunDetail:
+        """Continue the same run: the Copywriter revises with the instruction, every
+        layer re-runs, and the run returns to the approval gate (never auto-publishes)."""
+        with self._decision_lock:
+            status = self.get(run_id).run.status
+            if status not in GATE_STATUSES:
+                raise ConflictError(f"Run is {status}; refine is available at the approval gate")
+
+            def mutate(d: RunDetail) -> None:
+                d.run.status = "running"
+                d.run.updated_at = now_iso()
+
+            self.repo.update(run_id, mutate)
+            audit(
+                self.repo, run_id, REVIEWER, "run.refine_requested", f"Instruction: {instruction}"
+            )
+        resume = {"decision": "refine", "instruction": instruction}
+        if self._background:
+            threading.Thread(target=self._execute, args=(run_id, resume), daemon=True).start()
+        else:
+            self._execute(run_id, resume)
+        return self.get(run_id)
+
     def _editable(self, detail: RunDetail, variant_id: str) -> Variant:
         if detail.run.status not in GATE_STATUSES:
             raise ConflictError(

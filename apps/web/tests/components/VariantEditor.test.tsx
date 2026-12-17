@@ -121,3 +121,11 @@ describe("VariantCard frame", () => {
     },
   );
 });
+
+describe("Human approval layer label", () => {
+  it("reads 'pending' (not 'skipped') while awaiting approval", () => {
+    render(<VariantCard variant={push} citations={[]} />);
+    expect(screen.getByText("L5 Human approval: pending")).toBeInTheDocument();
+    expect(screen.queryByText(/L5 Human approval: skipped/)).not.toBeInTheDocument();
+  });
+});

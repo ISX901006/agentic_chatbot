@@ -68,7 +68,7 @@ const pushVariant: Variant = {
       details: ["5 hours matches wireless model"],
     },
     { layer: 4, name: "Judge rubric", status: "pass", details: ["Average 4.67 >= 3.5"] },
-    { layer: 5, name: "Human approval", status: "skipped", details: ["Pending reviewer"] },
+    { layer: 5, name: "Human approval", status: "pending", details: ["Pending reviewer"] },
   ],
 };
 

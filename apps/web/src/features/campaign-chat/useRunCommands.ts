@@ -35,6 +35,10 @@ export function useRunCommands(onCreated: (detail: RunDetail) => void) {
     onSuccess: store,
   });
   const cancel = useMutation({ mutationFn: (id: string) => api.cancelRun(id), onSuccess: store });
+  const refine = useMutation({
+    mutationFn: (v: { id: string; instruction: string }) => api.refineRun(v.id, v.instruction),
+    onSuccess: store,
+  });
   const edit = useMutation({
     mutationFn: (v: { runId: string; variantId: string; copy: ChannelCopy }) =>
       api.editVariant(v.runId, v.variantId, v.copy),
@@ -47,5 +51,5 @@ export function useRunCommands(onCreated: (detail: RunDetail) => void) {
     if (runId) cancel.mutate(runId);
   };
 
-  return { create, approve, reject, cancel, edit, stop };
+  return { create, approve, reject, cancel, edit, refine, stop };
 }

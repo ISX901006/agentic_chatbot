@@ -78,6 +78,18 @@ export const rejectInputSchema = z.object({
 });
 export type RejectInput = z.infer<typeof rejectInputSchema>;
 
+/** Follow-up instruction that continues the same run (POST /api/runs/:id/refine). */
+export const REFINE_MIN_CHARS = 5;
+export const REFINE_MAX_CHARS = 500;
+export const refineInputSchema = z.object({
+  instruction: z
+    .string()
+    .trim()
+    .min(REFINE_MIN_CHARS, `Please write an instruction (min ${REFINE_MIN_CHARS} characters)`)
+    .max(REFINE_MAX_CHARS),
+});
+export type RefineInput = z.infer<typeof refineInputSchema>;
+
 export const RUN_STATUSES = [
   "queued",
   "running",

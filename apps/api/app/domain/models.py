@@ -40,7 +40,7 @@ ProviderMode = Literal["openai", "demo"]
 RetrievalMode = Literal["hybrid", "bm25"]
 StepName = Literal["plan", "research", "draft", "guard", "estimate", "approval", "publish"]
 StepStatus = Literal["running", "succeeded", "failed", "skipped", "waiting"]
-LayerStatus = Literal["pass", "fail", "warn", "skipped"]
+LayerStatus = Literal["pass", "fail", "warn", "skipped", "pending"]
 VariantStatus = Literal["passed", "failed", "approved", "rejected", "published"]
 
 
@@ -75,6 +75,14 @@ class CreateRunInput(CamelModel):
 
 class RejectInput(CamelModel):
     reason: Annotated[str, StringConstraints(strip_whitespace=True, min_length=5, max_length=500)]
+
+
+class RefineInput(CamelModel):
+    """A reviewer's follow-up instruction for the Copywriter (continues the same run)."""
+
+    instruction: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=5, max_length=500)
+    ]
 
 
 # ---------- agent outputs ----------

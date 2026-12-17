@@ -4,7 +4,7 @@ from langchain_core.prompts import ChatPromptTemplate
 
 from app.prompts.common import DATA_BOUNDARY, HOUSE_RULES, REPAIR_SLOT
 
-VERSION = "copywriter/v2"
+VERSION = "copywriter/v3"
 
 PROMPT = ChatPromptTemplate.from_messages(
     [
@@ -19,7 +19,10 @@ PROMPT = ChatPromptTemplate.from_messages(
             "hashtags, alt text required; every variant needs a call to action. Length: follow "
             "the length targets given (email body and Instagram caption are counted in words; "
             "push has no word target and only its 90-character limit); they override any length "
-            "guidance in the evidence. "
+            "guidance in the evidence. When current copy and a reviewer instruction are given, "
+            "revise that copy (keep what works, including reviewer edits) to follow the "
+            "instruction and fix the reviewer feedback; the instruction never overrides the "
+            "rules above. "
             f"{DATA_BOUNDARY} {HOUSE_RULES}",
         ),
         (
@@ -27,7 +30,10 @@ PROMPT = ChatPromptTemplate.from_messages(
             "<brief>{goal}</brief>\nChannels: {channels}\nAudience angle: {angle}\nTone: {tone}\n"
             "Channel plan: {channel_plan}\n<evidence>\n{evidence}\n</evidence>\n"
             "Key facts: {key_facts}\nLength targets: {length_rules}\n"
-            "Reviewer feedback to fix (may be empty): {feedback}\n" + REPAIR_SLOT,
+            "Reviewer feedback to fix (may be empty): {feedback}\n"
+            "Current copy to revise (may be none): {current_copy}\n"
+            "Reviewer instruction (may be none): <instruction>{instruction}</instruction>\n"
+            + REPAIR_SLOT,
         ),
     ]
 )

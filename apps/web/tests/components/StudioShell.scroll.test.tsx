@@ -28,6 +28,7 @@ const client: ApiClient = {
   rejectRun: vi.fn(async () => fixtureRunDetail),
   cancelRun: vi.fn(async () => fixtureRunDetail),
   editVariant: vi.fn(async () => fixtureRunDetail),
+  refineRun: vi.fn(async () => fixtureRunDetail),
 };
 
 beforeAll(() => {

@@ -97,5 +97,5 @@ def judge_layer(
 
 
 def human_layer(status: str, detail: str) -> ValidationLayerResult:
-    mapped = {"pending": "skipped", "approved": "pass", "rejected": "fail"}[status]
+    mapped = {"pending": "pending", "approved": "pass", "rejected": "fail"}[status]
     return ValidationLayerResult(layer=5, name="Human approval", status=mapped, details=[detail])

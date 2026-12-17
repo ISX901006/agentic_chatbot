@@ -17,6 +17,7 @@ export interface MessageStreamProps {
   onEditVariant: (variantId: string, copy: ChannelCopy) => Promise<boolean>;
   onApprove: () => void;
   onReject: (reason: string) => void;
+  onRefine: (instruction: string) => void;
   onRegenerate: () => void;
 }
 
@@ -79,6 +80,7 @@ function StreamItemView(props: MessageStreamProps & { item: StreamItem }) {
           canApprove={item.canApprove}
           onApprove={onApprove}
           onReject={onReject}
+          onRefine={props.onRefine}
           onRegenerate={onRegenerate}
         />
       );

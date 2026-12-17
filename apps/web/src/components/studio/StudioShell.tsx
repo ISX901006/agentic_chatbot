@@ -135,6 +135,7 @@ function MainPanel({ vm }: { vm: CampaignChatViewModel }) {
       onEditVariant={vm.actions.editVariant}
       onApprove={vm.actions.approve}
       onReject={vm.actions.reject}
+      onRefine={vm.actions.refine}
       onRegenerate={vm.actions.regenerate}
     />
   );

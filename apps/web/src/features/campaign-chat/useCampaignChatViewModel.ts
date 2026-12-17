@@ -52,6 +52,7 @@ export function useCampaignChatViewModel() {
   );
 
   const mutationError =
+    commands.refine.error ??
     commands.edit.error ??
     commands.create.error ??
     commands.approve.error ??
@@ -72,7 +73,7 @@ export function useCampaignChatViewModel() {
     composer,
     dispatch,
     error: mutationError ? mutationError.message : null,
-    deciding: commands.approve.isPending || commands.reject.isPending,
+    deciding: commands.approve.isPending || commands.reject.isPending || commands.refine.isPending,
     savingEdit: commands.edit.isPending,
     actions: {
       submit,
@@ -84,6 +85,8 @@ export function useCampaignChatViewModel() {
       reject: (reason: string) =>
         selectedRunId && commands.reject.mutate({ id: selectedRunId, reason }),
       editVariant,
+      refine: (instruction: string) =>
+        selectedRunId && commands.refine.mutate({ id: selectedRunId, instruction }),
     },
   };
 }
