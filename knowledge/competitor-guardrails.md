@@ -1,0 +1,22 @@
+---
+id: competitor-guardrails
+title: Competitor guardrails
+category: policy
+source: Self-authored policy for this prototype
+sourceUrl: https://support.apple.com/en-us/148760
+updatedAt: 2026-12-16
+---
+
+# Competitor guardrails
+
+## Rule
+
+Never name or disparage competitors or their products. No "unlike brand X", "better than brand X", or claims that other products are worse.
+
+## Comparisons
+
+Only compare within the AirPods lineup, and only with figures that exist in facts.json. Position on fit preference and convenience, not on attacking alternatives.
+
+## Why
+
+Disparaging claims are hard to substantiate, create legal risk, and conflict with truthful advertising.

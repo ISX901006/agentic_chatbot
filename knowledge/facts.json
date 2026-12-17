@@ -1,0 +1,49 @@
+{
+  "version": "2026-12-16",
+  "product": "AirPods 5",
+  "launch": "September 2026",
+  "currency": "USD",
+  "pricingNote": "US list prices only. Singapore pricing is not in this knowledge base; do not state SGD prices.",
+  "sources": [
+    { "title": "Apple Support — AirPods 5 Technical Specifications", "url": "https://support.apple.com/en-us/148760" },
+    { "title": "MacRumors — AirPods 5 roundup", "url": "https://www.macrumors.com/roundup/airpods/" }
+  ],
+  "models": {
+    "standard": {
+      "name": "AirPods 5 with USB-C Charging Case",
+      "aliases": ["USB-C", "USB-C case", "USB-C Charging Case", "standard model"],
+      "priceUsd": 129,
+      "battery": { "ancOnHours": 4, "ancOnWithCaseHours": 20, "ancOffHours": 6 },
+      "caseFeatures": ["USB-C charging"]
+    },
+    "wireless": {
+      "name": "AirPods 5 with Wireless Charging Case",
+      "aliases": ["Wireless Charging Case", "wireless case", "wireless charging", "wireless model"],
+      "priceUsd": 149,
+      "battery": { "ancOnHours": 5, "ancOnWithCaseHours": 22, "ancOffHours": 7 },
+      "caseFeatures": ["USB-C charging", "Wireless charging", "Find My case speaker", "On-stem volume swipe"]
+    }
+  },
+  "shared": {
+    "chip": "H2",
+    "design": "Open-fit, tipless",
+    "ipRating": "IP57",
+    "ipRatingScope": "Dust, sweat and water resistant. Not for swimming or water sports.",
+    "weightPerEarbudGrams": 4.3,
+    "bluetooth": "5.3",
+    "quickChargeMinutes": 5,
+    "quickChargeHours": 1,
+    "recycledContentPercent": 40,
+    "fiberBasedPackagingPercent": 100,
+    "features": [
+      "Active Noise Cancellation",
+      "Adaptive Audio",
+      "Transparency mode",
+      "Conversation Awareness",
+      "Voice Isolation",
+      "Personalized Spatial Audio with dynamic head tracking",
+      "Live Translation",
+      "Siri"
+    ]
+  }
+}
