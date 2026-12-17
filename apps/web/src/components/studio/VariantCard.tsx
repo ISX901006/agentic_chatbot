@@ -31,7 +31,12 @@ export function VariantCard({ variant, citations, editable, saving, onSave }: Va
   );
   const canEdit = Boolean(editable && onSave);
   return (
-    <Card data-testid={`variant-${variant.channel}`}>
+    // 2px near-black frame so each copy block stands out from the agent stream;
+    // fixed (not status-coloured) so it stays visible in every approval state.
+    <Card
+      data-testid={`variant-${variant.channel}`}
+      className="rounded-xl border-2 border-neutral-900"
+    >
       <CardHeader className="flex-wrap">
         <h3 className="text-sm font-semibold">{CHANNEL_LABELS[variant.channel]}</h3>
         <OriginBadge variant={variant} />

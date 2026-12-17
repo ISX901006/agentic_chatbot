@@ -107,3 +107,17 @@ describe("VariantCard inline edit", () => {
     expect(screen.getByText(/battery_mismatch/)).toBeInTheDocument();
   });
 });
+
+describe("VariantCard frame", () => {
+  it.each(["passed", "approved", "published", "failed"] as const)(
+    "keeps a 2px near-black rounded border when %s",
+    (status) => {
+      render(<VariantCard variant={{ ...push, status }} citations={[]} />);
+      const card = screen.getByTestId("variant-push");
+      expect(card.className.split(" ")).toEqual(
+        expect.arrayContaining(["border-2", "border-neutral-900", "rounded-xl"]),
+      );
+      expect(card.className).not.toMatch(/\bborder-border\b/);
+    },
+  );
+});
