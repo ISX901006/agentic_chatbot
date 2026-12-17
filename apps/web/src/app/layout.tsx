@@ -13,8 +13,10 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="h-full font-sans">
+    // The document never scrolls: the app shell is locked to the dynamic
+    // viewport and scrolling happens only inside its regions.
+    <html lang="en" className="h-full overflow-hidden overscroll-none antialiased">
+      <body className="h-dvh overflow-hidden overscroll-none font-sans">
         <a
           href="#brief"
           className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-background focus:p-2"
