@@ -1,8 +1,10 @@
 # Campaign Agent Studio
 
-> **Live app:** `<DEPLOYED_WEB_URL>` (fill in after deploying) · **API:** `<DEPLOYED_API_URL>/health`
-> **Source:** https://github.com/ISX901006/agentic_chatbot · **Owner:** `<YOUR NAME>` (GitHub: ISX901006)
-> Works with no login and no API key (Demo Mode); better with an OpenAI key configured.
+> **Live app:** https://campaign-agent-studio-lemon.vercel.app · **API:** https://agentic-chatbot-zfct.onrender.com/health
+> **Source:** https://github.com/ISX901006/agentic_chatbot · **Owner:** Isaac (GitHub: ISX901006)
+> No login needed. Production runs with an OpenAI model; without an API key the same app runs in
+> Demo Mode. The API is on Render's free tier: the first request after idle can take about 30 s,
+> so open `/health` first.
 
 A chat-first, multi-agent marketing studio. A marketer states a campaign goal, for example:
 
@@ -131,19 +133,49 @@ What the tests prove:
 
 ---
 
-## Deploy
+## Deployment
 
-**API on Render** (free tier). Use the `render.yaml` blueprint: New → Blueprint, then pick this repo.
+Two services, both auto-deployed on every push to `main`:
 
-- Set `CORS_ORIGINS` to the Vercel URL.
-- Optionally set `OPENAI_API_KEY`, `OPENAI_MODEL` and `DATABASE_URL`.
-- Health check: `/health`.
-- Free instances sleep after inactivity. The first request can take about 30-60 s to wake the instance, and the UI shows a "may be waking up" error with a retry. Open `/health` before recording a demo.
-- Demo Mode itself is fast: about 0.7 s simulated latency per agent call.
+| Service | URL | Platform | Settings |
+|---|---|---|---|
+| Web (Next.js, `apps/web`) | https://campaign-agent-studio-lemon.vercel.app | Vercel | Root Directory `apps/web` |
+| API (FastAPI, `apps/api`) | https://agentic-chatbot-zfct.onrender.com | Render, Python web service | Root Directory `apps/api`, uv-managed |
 
-**Web on Vercel**: import the repo, set **Root Directory** to `apps/web` and the env var `NEXT_PUBLIC_API_BASE_URL=<Render URL>`, then deploy. Security headers and the CSP `connect-src` are derived from that URL in `next.config.ts`.
+**Why two services.** The OpenAI key must never reach the browser. The frontend is static UI plus
+a typed API client; every model call, retrieval, validation rule and the approval gate run in the
+Python API, which is the only place secrets exist. It also keeps the LangChain/LangGraph stack in
+Python without a Node runtime on the server path.
 
-Railway works the same way for the API: root `apps/api`, start command `uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
+**Environment variables (names only; values live in each platform's dashboard, never in git).**
+
+| Service | Variable | Value / purpose |
+|---|---|---|
+| Vercel | `NEXT_PUBLIC_API_BASE_URL` | `https://agentic-chatbot-zfct.onrender.com`. The only frontend variable; it is public by design and holds no secret |
+| Render | `OPENAI_API_KEY` | Secret, set in Render only. Blank = Demo Mode |
+| Render | `OPENAI_MODEL` | `gpt-6.1-terra` |
+| Render | `CORS_ORIGINS` | `https://campaign-agent-studio-lemon.vercel.app` (the Vercel origin) |
+| Render | `DATABASE_URL` | Optional Postgres. Blank = in-memory repository |
+| Render | `PYTHON_VERSION` | `3.12.3` |
+
+**Service wiring.** The browser calls the API at `NEXT_PUBLIC_API_BASE_URL`; the API only accepts
+cross-origin requests from `CORS_ORIGINS`. The CSP `connect-src` in `next.config.ts` is derived
+from the same URL, so a wrong value fails loudly in the browser console instead of silently.
+
+**Render commands** (also in [`render.yaml`](render.yaml), usable as a Blueprint):
+
+- Build: `pip install uv && uv sync --frozen --no-dev`
+- Start: `uv run --no-dev uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- Health check path: `/health`, which returns `{"status":"ok","providerMode":"openai"}` in production
+  (`"demo"` when no key or model is set).
+
+**Free-tier cold starts.** Render's free instances sleep when idle. The first request afterwards
+takes about 30 s while the instance wakes; the UI shows a "may be waking up" error with a retry.
+Warm it up by opening `/health` before a demo or review.
+
+**Demo Mode fallback.** If `OPENAI_API_KEY` or `OPENAI_MODEL` is blank, the API switches to the
+deterministic mock provider and BM25-only retrieval, and the UI shows a Demo Mode badge. The full
+workflow (Guardian, approval gate, audit log) still works, so a reviewer never needs a key.
 
 ---
 
@@ -257,7 +289,8 @@ How they were adapted rather than pasted:
 - **Demo Mode copy is templated.** It is deterministic, and it seeds one superlative on the first attempt so the revision loop is visible. The judge in Demo Mode is a labelled heuristic, not a model.
 - **Live re-verification against Apple pages was not possible from the build sandbox.** Product facts come only from the brief's verified data (ADR-005). There is no Singapore pricing.
 - **Rate limiting is per process.** Multiple instances would need Redis.
-- **The OpenAI path was not exercised live during the build.** No key was available in the build environment. It is covered by the same agents and validation as Demo Mode, and by typed structured-output schemas.
+- **The OpenAI path is verified on the deployed app, not in CI.** CI and the build sandbox run in Demo Mode with no key; the owner tested the production OpenAI mode on the live deployment.
+- **Runs are lost on an API restart without `DATABASE_URL`.** The default repository is in memory, so a Render restart or redeploy clears the conversation list.
 
 ## Production path
 
@@ -268,10 +301,25 @@ How they were adapted rather than pasted:
 - **Evaluation:** a golden-brief regression suite for prompts (prompt versions are already recorded per step).
 - **Content:** a legal and brand review workflow for `knowledge/`, with scheduled re-verification of `facts.json`.
 
-## AI use disclosure
+## AI-assisted development
 
-This project was built with an AI coding assistant (Claude Code), as the brief permits. The owner
-directed the work phase by phase, reviewed the output, and validated it with tests, type checks
-and manual end-to-end runs. See [`docs/AI_WORKFLOW.md`](docs/AI_WORKFLOW.md) for the instructions
-given, the review checklist and the validation steps. Copy generated inside the app is AI-generated
-or templated, and the UI labels it as such.
+AI tools were used openly, as the assessment allows. Full detail is in
+[`docs/AI_WORKFLOW.md`](docs/AI_WORKFLOW.md).
+
+- **Isaac (owner, human)** made the product decisions and did the validation: the AirPods 5
+  agentic campaign theme, the Python/FastAPI + Next.js + LangChain/LangGraph stack, the three
+  channels and the word-count options. He created the repo and the deployment accounts, entered
+  the API keys himself, tested every deployed build and reported issues (refresh persistence,
+  scroll chaining, the Guardian false positive on the disclaimer).
+- **Muse (Meta AI assistant)** was the design and review partner: co-designed the agent workflow,
+  MVVM architecture, hybrid RAG and five-layer validation; wrote the phased build prompts and PR
+  instructions; guided the Vercel and Render setup; checked the live API and frontend; diagnosed
+  production errors from screenshots and logs; reviewed generated copy, citations and compliance
+  output; prepared the demo script and submission materials.
+- **Claude Code** implemented the code from those prompts in phased commits and PRs, including
+  tests and fixes.
+- **Validation loop.** Every AI-generated change was checked by Isaac on the deployed app, by CI
+  (frontend tests, lint, typecheck, build; backend pytest, ruff, mypy, function-length check) and
+  by live API checks before merging. Isaac can explain and defend the architecture and decisions.
+
+Copy generated inside the app is AI-generated or templated, and the UI labels it as such.
