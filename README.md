@@ -1,7 +1,10 @@
 # Campaign Agent Studio
 
-> **Live app:** https://campaign-agent-studio-lemon.vercel.app · **API:** https://agentic-chatbot-zfct.onrender.com/health
-> **Source:** https://github.com/ISX901006/agentic_chatbot · **Owner:** Isaac (GitHub: ISX901006)
+> - **Live app:** https://campaign-agent-studio-lemon.vercel.app
+> - **API:** https://agentic-chatbot-zfct.onrender.com/health
+> - **Source:** https://github.com/ISX901006/agentic_chatbot
+> - **Owner:** Isaac Shih
+
 > No login needed. Production runs with an OpenAI model; without an API key the same app runs in
 > Demo Mode. The API is on Render's free tier: the first request after idle can take about 30 s,
 > so open `/health` first.
@@ -37,25 +40,6 @@ Responsible AI mapping (Accenture principles → feature → test/doc): [`docs/R
 
 ---
 
-## Demo script (60-90 seconds, no setup needed)
-
-Open the deployed app (or run locally). Demo Mode needs no key; the mock provider is deterministic,
-so the recording is repeatable.
-
-| Time | Do | Say / point at |
-|---|---|---|
-| 0:00 | Show the empty state, header **Demo Mode** badge and footer disclaimer | "AI drafts, a human decides. No personal data is collected." |
-| 0:08 | Click the **CNY on the MRT** example chip, show Email / Instagram / Push, audience and tone controls; **Send brief** | "Brief length is capped and checked for personal data." |
-| 0:15 | Watch step cards: **Planning → Searching knowledge → Drafting copy → Checking claims** (spinners, durations) | "This is a LangGraph state machine, not an LLM choosing the route." |
-| 0:25 | Expand **Searching knowledge**: read-only tool calls, then **retrieved sources** with keyword / semantic scores | "Hybrid retrieval; in Demo Mode it is BM25-only and says so." |
-| 0:35 | First **Checking claims** card shows L3 **fail**: Instagram used "The best AirPods ever" | "Deterministic checks catch an unsupported superlative; the judge is skipped, it can never override a hard failure." |
-| 0:45 | Second **Drafting copy (attempt 2)** fixes only Instagram; checks pass | "Revision loop, max 2, then escalate to a human." |
-| 0:52 | Scroll the variant cards: email / Instagram / push mockups, compliance badge, judge scores, cited claims with chunk IDs, five validation layers | "Every number is cited and matched against the fact table." |
-| 1:05 | Show the estimate line and its assumptions | "Deterministic estimate, labelled as assumptions, not a forecast." |
-| 1:10 | **Approve and publish (simulated)** → summary with audit reference; open **Audit log** | "A single-use approval token is verified server-side before the write tool runs." |
-| 1:20 | Optional: start another brief and press **Stop**; or **Reject** with a reason | "Stop cancels the server run; rejections need a reason and are audited." |
-
----
 
 ## Run locally
 
