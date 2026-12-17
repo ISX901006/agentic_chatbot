@@ -10,6 +10,8 @@ verification: "Facts cross-checked against the brief-supplied verified data (App
 
 # Channel playbooks
 
+Assumptions: channel guidance is original analysis for this prototype, not platform policy. Hard limits enforced in code (push body 90 characters, email subject 60 characters, Instagram hook line, CTA) are design choices of this prototype.
+
 ## Email
 
 Subject line of 60 characters or fewer. A preheader that adds information rather than repeating the subject. One headline, a short body (under 120 words), and exactly one clear call to action. Include product facts with model names when figures differ by model.

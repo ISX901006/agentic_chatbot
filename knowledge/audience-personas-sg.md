@@ -10,7 +10,8 @@ verification: "Facts cross-checked against the brief-supplied verified data (App
 
 # Singapore audience personas
 
-Illustrative personas written for this prototype. They describe situations and needs, not demographics, and are not market research.
+Assumptions: these personas are original, illustrative analysis (not market research or customer data). They describe situations and needs, not demographics, and must not be used to stereotype anyone by age, gender, race, nationality or income.
+
 
 ## MRT commuter
 

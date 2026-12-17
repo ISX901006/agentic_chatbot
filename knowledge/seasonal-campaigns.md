@@ -10,6 +10,8 @@ verification: "Facts cross-checked against the brief-supplied verified data (App
 
 # Seasonal campaign moments
 
+Assumptions: seasonal guidance is original analysis for this prototype; it contains no real promotions, dates of offers, discounts or sales data.
+
 ## Chinese New Year
 
 Themes: reunion, fresh starts, gifting, visiting relatives across the island. Tone: warm and celebratory, respectful of tradition. Avoid stereotypes and avoid implying everyone celebrates the same way. Gifting angle works well; never pressure with countdowns that are not real.

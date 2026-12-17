@@ -12,9 +12,9 @@ os.environ.update(
     {"OPENAI_API_KEY": "", "OPENAI_MODEL": "", "DATABASE_URL": "", "DEMO_LATENCY_MS": "0"}
 )
 
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
-from app.main import create_app  # noqa: E402
+from app.main import create_app
 
 OUT = Path(__file__).resolve().parents[2] / "web" / "tests" / "fixtures"
 BRIEF = {

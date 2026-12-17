@@ -10,6 +10,8 @@ verification: "Facts cross-checked against the brief-supplied verified data (App
 
 # Brand voice
 
+Assumptions: this is an original interpretation of a calm, premium voice for this prototype. It does not quote or reproduce official brand guidelines or marketing copy.
+
 Self-authored guidance for this prototype. It is not an official style guide.
 
 ## Principles

@@ -10,6 +10,8 @@ verification: "Facts cross-checked against the brief-supplied verified data (App
 
 # Competitor guardrails
 
+Assumptions: these guardrails are original policy for this prototype, not legal advice.
+
 ## Rule
 
 Never name or disparage competitors or their products. No "unlike brand X", "better than brand X", or claims that other products are worse.
